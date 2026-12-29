@@ -205,7 +205,8 @@
   .btn-next:disabled{opacity:.5}
   .btn-wide{width:100%;margin-top:20px;padding:16px!important;font-size:16px!important;border-radius:14px!important}
   /* единая кнопка перехода между разделами: не мелкая и не огромная */
-  .btn-action{flex:1;padding:16px 18px!important;font-size:16px!important;border-radius:14px!important;min-height:54px}
+  .btn-action{flex:0 0 200px!important;max-width:200px;padding:15px 10px!important;font-size:16px!important;border-radius:14px!important;min-height:52px;margin-left:auto}
+  .btn-action-single{margin-left:0;margin-right:auto}
 
   /* шапка после первого экрана скрывается — сразу идёт продолжение формы */
   .hide-header .ornament,.hide-header .head,.hide-header .tree-wrap,.hide-header .torn{display:none!important}
@@ -266,8 +267,9 @@
     box-shadow:0 18px 48px rgba(110,20,35,.3);
   }
   #downloadBtn{
-    display:inline-block;margin-top:16px;padding:15px 26px;border-radius:14px;text-decoration:none;
+    display:inline-block;margin-top:16px;padding:16px 28px;border-radius:14px;border:none;cursor:pointer;font-family:inherit;
     background:var(--burgundy);color:#f9ecd2;font-size:16px;font-weight:800;
+    box-shadow:0 12px 26px rgba(110,20,35,.32);
   }
   .small-note{font-size:13px;color:var(--muted);line-height:1.55;margin-top:10px}
   canvas{display:none}
@@ -340,7 +342,7 @@
         <li><span class="num">IV</span><span><b>Желание может быть чётким или абстрактным.</b> Чёткое — назовите конкретно: квартира, сумма, поездка. Абстрактное — опишите своё состояние в момент получения желаемого: спокойствие, лёгкость, радость, тепло рядом с близкими.</span></li>
         <li><span class="num">V</span><span><b>Пишите от себя и по-доброму.</b> Своими словами, без «надо» и критики. Одно желание — одна мысль: так его легче представить и легче запомнить.</span></li>
       </ol>
-      <button type="button" class="btn-next nav-next btn-wide btn-action">Вспомним 2026</button>
+      <button type="button" class="btn-next nav-next btn-action btn-action-single">🌟 Вспомним 2026</button>
     </section>
 
     <!-- ТЕСТ ПО ПРОШЛОМУ ГОДУ -->
@@ -417,7 +419,7 @@
           <button type="button" class="chip" data-target="past_best" data-text="Самое классное — поездка, которая запомнилась надолго. ">✈️ незабываемая поездка</button>
           <button type="button" class="chip" data-target="past_best" data-text="Самое классное — момент, когда я почувствовала гордость за себя. ">🏆 гордость за себя</button>
         </div>
-        <div class="nav"><button type="button" class="btn-back nav-prev arrow-btn" aria-label="Назад">←</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next btn-action">К мечтам</button></div>
+        <div class="nav"><button type="button" class="btn-back nav-prev arrow-btn" aria-label="Назад">←</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next btn-action">💭 К мечтам</button></div>
       </section>
     </div>
 
@@ -464,7 +466,7 @@
         <button type="button" class="chip" data-target="dreamsText" data-text="У меня стабильный доход, финансовая подушка и свобода путешествовать. ">💰 финансовая свобода</button>
         <button type="button" class="chip" data-target="dreamsText" data-text="Рядом любимый человек и близкие, между нами тепло и поддержка. ">💖 любовь и близкие рядом</button>
       </div>
-      <div class="nav"><button type="button" class="btn-back nav-prev arrow-btn" aria-label="Назад">←</button><button type="button" class="btn-next nav-next btn-action" id="freeToEmailBtn">Создать коллаж</button></div>
+      <div class="nav"><button type="button" class="btn-back nav-prev arrow-btn" aria-label="Назад">←</button><button type="button" class="btn-next nav-next btn-action" id="freeToEmailBtn">🖼️ Создать коллаж</button></div>
     </section>
 
     <!-- СФЕРЫ-ТЕСТ (режим по сферам вместо свободного текста) -->
@@ -545,7 +547,7 @@
           <button type="button" class="chip" data-target="family" data-text="Дома гармония, тепло и поддержка между всеми близкими. ">🏠 гармония дома</button>
           <button type="button" class="chip" data-target="family" data-text="У нас появились добрые семейные традиции. ">✨ семейные традиции</button>
         </div>
-        <div class="nav"><button type="button" class="btn-back nav-prev arrow-btn" aria-label="Назад">←</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next btn-action">К письму</button></div>
+        <div class="nav"><button type="button" class="btn-back nav-prev arrow-btn" aria-label="Назад">←</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next btn-action">💌 К письму</button></div>
       </section>
     </div>
 
@@ -567,6 +569,7 @@
       <span class="field-label" style="margin-top:20px">✦ Фраза для коллажа</span>
       <div class="optional-note" style="margin:0 0 8px">Выберите цитату из списка или напишите свою — она встанет белой карточкой в центр коллажа.</div>
       <select id="quoteSelect" style="width:100%;border-radius:14px;border:1.5px solid var(--line);background:#fffdf8;color:var(--ink);padding:13px;font-size:15px;font-family:inherit">
+        <option value="__NONE__">🚫 Без цитаты — только фото</option>
         <option value="">— своя фраза (впишите ниже) —</option>
       </select>
       <textarea id="quoteCustom" rows="3" style="margin-top:10px" placeholder="Или напишите свою фразу для центра коллажа…"></textarea>
@@ -593,8 +596,8 @@
     <h2>🎉 Ваш коллаж готов!</h2>
     <img id="previewImg" alt="Ваш коллаж желаний на 2027 год">
     <br>
-    <a id="downloadBtn" href="#" download="dreams-2027-collage.png">⬇ Сохранить обои-коллаж</a>
-    <div class="small-note">Поставьте это изображение обоями на телефон — пусть мечты будут перед глазами каждый день. Если кнопка не сохранила файл, нажмите на картинку, удерживайте и выберите «Сохранить изображение».</div>
+    <button type="button" id="downloadBtn">⬇️ Сохранить обои-коллаж</button>
+    <div class="small-note">📱 <b>Как сохранить:</b> нажмите кнопку выше — файл «dreams-2027-collage.png» скачается на телефон. На iPhone кнопка может открыть картинку: тогда удерживайте её пальцем и выберите «Сохранить изображение» / «В фото». Потом поставьте картинку обоями — пусть мечты будут перед глазами каждый день ✨</div>
   </div>
 
   <p class="footer-note">may your dreams come true</p>
@@ -903,20 +906,20 @@ function validate() {
   return '';
 }
 
-/* фраза года: выбирается по хэшу текста мечт, чтобы у одного человека была «своя» цитата */
+/* фразы года: простые и живые. Пользователь может выбрать одну, написать свою или отказаться («без цитаты»). */
 var QUOTES = [
-  'Загадывайте смело — вселенная любит смелые желания.',
-  'То, во что вы верите, становится вашей дорогой.',
-  'Удача приходит к тем, кто готов действовать.',
-  'Ваша мечта уже началась — вы просто ещё не заметили.',
-  'Маленькие шаги каждый день ведут к большой жизни.',
-  'Вы достойны всего, о чём осмелились подумать.',
-  'Счастье любит тех, кто не боится мечтать вслух.',
-  'Пусть 2027 станет годом, когда мечты сбываются одна за другой.',
-  'Вера в себя — первый шаг к чуду.',
-  'Что вы напишете сегодня с верой, то встретите завтра.',
-  'Пусть удача идёт рядом, а старания делают остальное.',
-  'Мечтайте так, будто это уже случилось, — и идите навстречу.'
+  'Всё получится.',
+  'Мечты сбываются.',
+  'Мой год — мой успех.',
+  'Всё, о чём мечтаю, уже рядом.',
+  'Я верю в себя.',
+  'У меня всё получится.',
+  '2027 — мой год!',
+  'Пусть сбудется самое заветное.',
+  'Я иду к своей мечте.',
+  'Счастье рядом.',
+  'Удача со мной.',
+  'Всё будет хорошо.'
 ];
 function pickQuote(text) {
   var s = String(text || '');
@@ -945,10 +948,11 @@ function collectPayload() {
   var allText = spheresMode
     ? [els.love.value, els.health.value, els.finances.value, els.environment.value, els.family.value].join(' ')
     : els.dreamsText.value;
-  /* Цитата: своя из поля — в приоритете, иначе выбранная из списка, иначе автоматическая по хэшу */
+  /* Цитата: своя из поля — в приоритете; «без цитаты» — пустая строка;
+     иначе выбранная из списка; если ничего не выбрано — автоматическая по хэшу */
   var customQuote = document.getElementById('quoteCustom').value.trim();
   var selectQuote = document.getElementById('quoteSelect').value.trim();
-  var chosenQuote = customQuote || selectQuote || pickQuote(allText);
+  var chosenQuote = customQuote || (selectQuote === '__NONE__' ? '' : (selectQuote || pickQuote(allText)));
   return {
     initData: tg ? (tg.initData || '') : '',
     mode: spheresMode ? 'spheres' : 'free',
@@ -969,14 +973,50 @@ function collectPayload() {
   };
 }
 
-/* ---------- Фото для коллажа: запросы к GAS/Pexels по сферам + запасной список ---------- */
-var SPHERE_QUERIES = [
-  'couple in love sunset golden hour',
-  'healthy glowing skin morning yoga sunrise',
-  'city sunrise success lifestyle travel',
-  'beautiful cozy home interior sunlight',
-  'happy family together warm home'
+/* ---------- Фото для коллажа: подбираем по словам из текста желаний ----------
+   Человек написал «BMW», «беременность», «спорт» — коллаж получит именно машины,
+   будущую маму и тренировки, а не случайные горы. Работает без ИИ и без ключа:
+   сначала пробуем Pexels через GAS (если ключ задан), потом — тематические
+   стоковые фото Unsplash CDN из словаря ниже, потом — общий запасной список. */
+function uPhoto(id) {
+  return 'https://images.unsplash.com/photo-' + id + '?q=80&w=1080&h=1920&fit=crop';
+}
+var THEME_PHOTOS = {
+  car:      ['1555215695-3004980ad54e','1503376780353-7e6692767b70','1494976388531-d1058494cdd8','1552519507-da3b142c6e3d','1580273916550-e323be2ae537','1542362567-b07e54358753','1583121274602-3e2820c69888','1553440569-bcc63803a83d'].map(uPhoto),
+  pregnancy:['1555252333-9f8e92e65df9','1493894473891-10fc1e5dbd22','1519689680058-324335c77eba','1531983412531-1f49a365ffed','1555009393-f20bdb245c4d','1566004100631-35d015d6a491'].map(uPhoto),
+  sport:    ['1517836357463-d25dfeac3438','1534438327276-14e5300c3a48','1574680096145-d05b474e2155','1541534741688-6078c6bfb5c5','1476480862126-209bfaa8edc8'].map(uPhoto),
+  beauty:   ['1570172619644-dfd03ed5d881','1487412947147-5cebf100ffc2','1522335789203-aabd1fc54bc9','1596704017254-9b121068fb31'].map(uPhoto),
+  home:     ['1600210492486-724fe5c67fb0','1616486338812-3dadae4b4ace','1522708323590-d24dbb6b0267','1560448204-e02f11c3d0e2','1600585154340-be6161a56a0c','1600607687939-ce8a6c25118c','1512917774080-9991f1c4c750','1493809842364-78817add7ffb'].map(uPhoto),
+  love:     ['1476703993599-0035a21b17a9','1529333166437-7750a6dd5a70','1494774157365-9e04c6720e47'].map(uPhoto),
+  family:   ['1478146896981-b80fe463b330','1609220136736-443140cffec6'].map(uPhoto),
+  pets:     ['1543466835-00a7907e9de1','1514888286974-6c03e2ca1dba','1583511655857-d19b40a7a54e','1425082661705-1834bfd09dca'].map(uPhoto),
+  study:    ['1481627834876-b7833e8f5570','1456513080510-7bf3a84b82f8','1503676260728-1c00da094a0b','1434030216411-0b793f4b4173'].map(uPhoto)
+};
+var THEME_KEYWORDS = [
+  ['car',       /bmw|бмв|машин|авто|mercedes|мерседес|audi|ауди|toyota|тойота|kia|hyundai|land cruiser|крузак|porsche|порше|volkswagen|фольксваген|nissan|ниссан|skoda|шкода|tesla|тесла|lexus|лексус|range rover|рендж/i],
+  ['pregnancy', /беремен|ребён|ребен|малыш|дочк|сыноч|доч[ьюи]|сын[ауе]|роды|родить|младен|крох|пуз|детк[аиу]|дети|детей|детям|мама|мамой|мать/i],
+  ['sport',     /спорт|трениров|фитнес|зал|йога|бег|бегаю|бегать|похуд|сброш|вес |веса|мышц|сильная|сильный|вынослив|марафон|плаван|теннис|растяж|пилатес/i],
+  ['beauty',    /кож[аиу]|красив|сияющ|ухожен|космет|макияж|стрижк|причёс|причес|волос|ногт|лицо|лицом|внешн|моложе|молодая|молодо/i],
+  ['home',      /квартир|дом[ауе]|комнат|ремонт|переезд|переехал|переехала|жив[её]м|жив[её]т|интерьер|уют|сво[её] жиль|ипотека|дачу|дача|загородн/i],
+  ['love',      /любл|любов|отношен|партн[её]р|муж|муж[ау]|жена|жен[ау]|свадьб|встреч[аиу]|романтик|вместе с ним|вместе с ней|супруг/i],
+  ['family',    /семь|семь[яи]|родител|мама|папа|бабушк|дедушк|близкие|близких|родствен|сестр|брат|всей семь/i],
+  ['pets',      /кот|кошк|кошеч|собак|щенок|щенка|питом|животн|хомяк|попугай/i],
+  ['study',     /уч[её]б|учеб|университет|институт|школ|экзамен|диплом|язык|английск|курс|обучени|диссертац|поступ/i]
 ];
+function detectThemes(text) {
+  var t = String(text || '').toLowerCase();
+  var found = [];
+  THEME_KEYWORDS.forEach(function (pair) {
+    if (pair[1].test(t) && found.indexOf(pair[0]) === -1) found.push(pair[0]);
+  });
+  return found;
+}
+var THEME_QUERIES = {
+  car: 'luxury car', pregnancy: 'pregnant woman', sport: 'gym workout fitness',
+  beauty: 'beauty skincare woman', home: 'cozy home interior',
+  love: 'couple in love', family: 'happy family', pets: 'cute dog cat',
+  study: 'student studying books'
+};
 var FALLBACK_PHOTOS_FRONT = [
   'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?q=80&w=1080&h=1920&fit=crop',
   'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=1080&h=1920&fit=crop',
@@ -1028,29 +1068,37 @@ function loadImage(url) {
   });
 }
 
-function fetchCollageImages(count) {
-  /* Запрашиваем стоковые фото по желаниям: сначала по сферам, затем общий запрос.
-     Если Pexels недоступен — добираем из FALLBACK_PHOTOS_FRONT (Unsplash CDN).
-     Файлы никуда загружать не нужно: URL отдаёт GAS-прокси, картинки грузятся
-     прямо в браузер телефона и сразу рисуются на canvas. */
-  var queries = SPHERE_QUERIES.concat(['new year sunrise dreams', 'beautiful lifestyle aesthetic']);
+function shuffleArr(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  return a;
+}
+
+function fetchCollageImages(count, dreamsText) {
+  /* 1) Фото по словам из желаний (машина, беременность, спорт и т.д.) —
+        из THEME_PHOTOS, без ожидания сети и без ключа.
+     2) Если задан Pexels-ключ в GAS — добавляем фото по тем же запросам.
+     3) Остаток сетки добирает общий список FALLBACK_PHOTOS_FRONT. */
   var seen = {};
-  var urlPromises = queries.map(function (q) {
-    return fetchPhotoUrl(q).then(function (url) {
-      if (url && !seen[url]) { seen[url] = true; return url; }
-      return '';
-    });
+  var urls = [];
+  function pushUrl(u) {
+    if (u && !seen[u]) { seen[u] = true; urls.push(u); }
+  }
+  var themes = detectThemes(dreamsText);
+  themes.forEach(function (theme) {
+    shuffleArr(THEME_PHOTOS[theme] || []).forEach(pushUrl);
   });
-  return Promise.all(urlPromises).then(function (urls) {
-    var good = urls.filter(Boolean);
-    var i = 0;
-    while (good.length < count && FALLBACK_PHOTOS_FRONT.length) {
-      var fb = FALLBACK_PHOTOS_FRONT[i % FALLBACK_PHOTOS_FRONT.length];
-      if (!seen[fb]) { seen[fb] = true; good.push(fb); }
-      i++;
-      if (i > 30) break;
-    }
-    return Promise.all(good.slice(0, count).map(loadImage));
+  var queries = themes.map(function (theme) { return THEME_QUERIES[theme]; }).filter(Boolean);
+  var pexelsPromises = queries.map(function (q) {
+    return fetchPhotoUrl(q).then(function (url) { if (url) pushUrl(url); });
+  });
+  return Promise.all(pexelsPromises).then(function () {
+    shuffleArr(FALLBACK_PHOTOS_FRONT).forEach(pushUrl);
+    var chosen = urls.slice(0, count);
+    return Promise.all(chosen.map(loadImage));
   }).then(function (imgs) {
     return imgs.filter(Boolean);
   });
@@ -1140,34 +1188,37 @@ function generateCollage(payload, fetchedImgs, userImgs) {
       t.w * W - gap, t.h * H - gap);
   }
 
-  /* белая карточка с цитатой в центре — как на референсе */
-  var cardW = Math.round(W * 0.52), cardH = Math.round(H * 0.20);
-  var cardX = Math.round((W - cardW) / 2), cardY = Math.round(H * 0.42);
-  ctx.save();
-  ctx.shadowColor = 'rgba(0,0,0,0.22)';
-  ctx.shadowBlur = 36;
-  ctx.shadowOffsetY = 10;
-  ctx.fillStyle = '#ffffff';
-  roundRectPath(ctx, cardX, cardY, cardW, cardH, 10);
-  ctx.fill();
-  ctx.restore();
-
-  ctx.textAlign = 'center';
-  ctx.fillStyle = '#6e1423';
-  ctx.font = '700 72px Georgia, serif';
-  ctx.fillText('”', cardX + cardW - 78, cardY + 92);
-
+  /* белая карточка с цитатой в центре — только если пользователь выбрал цитату.
+     Если выбрал «без цитаты» — чистая мозаика из фото, карточки нет. */
   var quoteText = String(payload.quote || '').trim();
-  var qSize = quoteText.length > 90 ? 40 : (quoteText.length > 55 ? 46 : 52);
-  ctx.fillStyle = '#6e1423';
-  ctx.font = '700 ' + qSize + 'px Georgia, "Times New Roman", serif';
-  wrapText(ctx, quoteText, cardX + cardW / 2, cardY + 118, cardW - 110, qSize + 14, cardY + cardH - 46);
+  if (quoteText) {
+    var cardW = Math.round(W * 0.52), cardH = Math.round(H * 0.20);
+    var cardX = Math.round((W - cardW) / 2), cardY = Math.round(H * 0.42);
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.22)';
+    ctx.shadowBlur = 36;
+    ctx.shadowOffsetY = 10;
+    ctx.fillStyle = '#ffffff';
+    roundRectPath(ctx, cardX, cardY, cardW, cardH, 10);
+    ctx.fill();
+    ctx.restore();
 
-  ctx.fillStyle = '#b8912f';
-  ctx.font = 'italic 600 34px Georgia, serif';
-  ctx.fillText('Dreams 2027', cardX + cardW / 2, cardY + cardH - 34);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#6e1423';
+    ctx.font = '700 72px Georgia, serif';
+    ctx.fillText('”', cardX + cardW - 78, cardY + 92);
 
-  return canvas.toDataURL('image/png');
+    var qSize = quoteText.length > 90 ? 40 : (quoteText.length > 55 ? 46 : 52);
+    ctx.fillStyle = '#6e1423';
+    ctx.font = '700 ' + qSize + 'px Georgia, "Times New Roman", serif';
+    wrapText(ctx, quoteText, cardX + cardW / 2, cardY + 118, cardW - 110, qSize + 14, cardY + cardH - 46);
+
+    ctx.fillStyle = '#b8912f';
+    ctx.font = 'italic 600 34px Georgia, serif';
+    ctx.fillText('Dreams 2027', cardX + cardW / 2, cardY + cardH - 34);
+  }
+
+  return canvas;
 }
 
 /* ---------- Отправка ---------- */
@@ -1187,12 +1238,36 @@ document.getElementById('dreamsForm').addEventListener('submit', function (ev) {
   var userImgPromises = state.photos.map(function (url) { return loadImage(url); });
 
   var neededStock = Math.max(0, MOSAIC_TILES.length - state.photos.length);
-  Promise.all([fetchCollageImages(neededStock), Promise.all(userImgPromises)])
+  var dreamsForPhotos = state.mode === 'spheres'
+    ? [els.love.value, els.health.value, els.finances.value, els.environment.value, els.family.value].join(' ')
+    : els.dreamsText.value;
+  Promise.all([fetchCollageImages(neededStock, dreamsForPhotos), Promise.all(userImgPromises)])
     .then(function (results) {
-      var dataUrl = generateCollage(payload, results[0], results[1].filter(Boolean));
-      els.previewImg.src = dataUrl;
-      els.downloadBtn.href = dataUrl;
-      els.result.classList.add('show');
+      var canvas = generateCollage(payload, results[0], results[1].filter(Boolean));
+      canvas.toBlob(function (blob) {
+        if (!blob) {
+          showStatus('err', 'Не удалось собрать файл коллажа. Попробуйте ещё раз.');
+          finishSubmit();
+          return;
+        }
+        var fileUrl = URL.createObjectURL(blob);
+        els.previewImg.src = fileUrl;
+        els.result.classList.add('show');
+        els.downloadBtn.onclick = function () {
+          var a = document.createElement('a');
+          a.href = fileUrl;
+          a.download = 'dreams-2027-collage.png';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          /* iOS может не скачать, а открыть картинку — тогда человек сохранит её удержанием */
+          setTimeout(function () { if (document.visibilityState === 'visible') window.open(fileUrl, '_blank'); }, 600);
+        };
+        els.previewImg.onclick = function () { window.open(fileUrl, '_blank'); };
+        continueAfterCollage();
+      }, 'image/png');
+
+      function continueAfterCollage() {
 
       if (!isGasConfigured()) {
         showStatus('err', 'Коллаж готов ниже! Но GAS_URL ещё не вставлен в index.html — заявка в таблицу не отправилась. См. инструкцию.');
@@ -1221,9 +1296,10 @@ document.getElementById('dreamsForm').addEventListener('submit', function (ev) {
           finishSubmit();
         })
         .catch(function () {
-          showStatus('err', 'Коллаж готов ниже, но отправить заявку не удалось (сеть/GAS). Проверьте GAS_URL и доступ Web App «Всем».');
+          showStatus('err', 'Коллаж готов ниже, но отправить заявку не удалось (сеть/GAS). Попробуйте ещё раз.');
           finishSubmit();
         });
+      }
     })
     .catch(function () {
       showStatus('err', 'Не удалось собрать коллаж. Попробуйте ещё раз.');
