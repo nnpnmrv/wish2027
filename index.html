@@ -191,13 +191,35 @@
   .chip:active{background:var(--burgundy);color:#f7ead0}
   .chips-label{font-size:12.5px;color:var(--muted);margin:14px 0 0}
 
-  .nav{display:flex;gap:10px;margin-top:20px}
+  .nav{display:flex;gap:10px;margin-top:20px;align-items:center}
   .nav button{flex:1;padding:15px;border-radius:14px;cursor:pointer;font-size:15.5px;font-weight:800;font-family:inherit}
-  .btn-back{background:#fff;color:var(--burgundy);border:1.5px solid var(--burgundy)!important;flex:0 0 34%!important}
-  .btn-skip{background:transparent;color:var(--muted);border:none!important;flex:0 0 auto!important;padding-left:4px!important;padding-right:4px!important;font-weight:700!important}
+  /* круглые кнопки-стрелки */
+  .arrow-btn{
+    width:56px!important;height:56px!important;flex:0 0 56px!important;border-radius:50%!important;
+    padding:0!important;font-size:24px!important;line-height:1;display:flex;align-items:center;justify-content:center;
+  }
+  .btn-back{background:#fff;color:var(--burgundy);border:1.5px solid var(--burgundy)!important}
+  .btn-skip{background:transparent;color:var(--muted);border:none!important;flex:1 1 auto!important;padding-left:4px!important;padding-right:4px!important;font-weight:700!important;font-size:14px!important}
   .btn-next{background:var(--burgundy);color:#f9ecd2;border:none;box-shadow:0 10px 22px rgba(110,20,35,.3)}
   .btn-next:active{background:var(--burgundy2)}
   .btn-next:disabled{opacity:.5}
+  .btn-wide{width:100%;margin-top:20px}
+
+  /* шапка после первого экрана скрывается — сразу идёт продолжение формы */
+  .hide-header .ornament,.hide-header .head,.hide-header .tree-wrap,.hide-header .torn{display:none!important}
+  .wrap{transition:opacity .25s ease}
+
+  /* карточки выбора способа мечт */
+  .choice-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+  .choice-card{
+    text-align:left;padding:18px 14px;border-radius:18px;cursor:pointer;font-family:inherit;
+    background:#fffdf8;border:1.5px solid var(--line);color:var(--ink);
+    box-shadow:0 8px 22px rgba(110,20,35,.08);
+  }
+  .choice-card:active{border-color:var(--burgundy)}
+  .choice-card .cc-icon{display:block;font-size:30px;margin-bottom:8px}
+  .choice-card .cc-title{display:block;font-family:"Playfair Display",Georgia,serif;font-size:19px;font-weight:800;color:var(--burgundy);margin-bottom:6px}
+  .choice-card .cc-desc{display:block;font-size:12.5px;line-height:1.5;color:var(--muted)}
 
   .consent{
     display:none;align-items:flex-start;gap:10px;margin-top:14px;
@@ -221,12 +243,13 @@
 
   /* загрузка своих фото для коллажа */
   .photo-drop{
-    border:2px dashed var(--gold);border-radius:16px;padding:16px;text-align:center;
-    background:#fdf6e3;cursor:pointer;margin-top:6px;
+    display:block;width:100%;border:2px dashed var(--gold);border-radius:16px;padding:18px 16px;text-align:center;
+    background:#fdf6e3;cursor:pointer;margin-top:6px;font-family:inherit;
   }
   .photo-drop:active{background:#f8ecd0}
-  .photo-drop .pd-title{font-weight:800;color:var(--burgundy);font-size:15px}
-  .photo-drop .pd-sub{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+  .photo-drop .pd-icon{display:block;font-size:30px;margin-bottom:6px}
+  .photo-drop .pd-title{display:block;font-weight:800;color:var(--burgundy);font-size:15px}
+  .photo-drop .pd-sub{display:block;font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.5}
   #photoPreview{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
   #photoPreview img{width:64px;height:64px;object-fit:cover;border-radius:12px;border:2px solid var(--line)}
 
@@ -315,7 +338,7 @@
         <li><span class="num">IV</span><span><b>Желание может быть чётким или абстрактным.</b> Чёткое — назовите конкретно: квартира, сумма, поездка. Абстрактное — опишите своё состояние в момент получения желаемого: спокойствие, лёгкость, радость, тепло рядом с близкими.</span></li>
         <li><span class="num">V</span><span><b>Пишите от себя и по-доброму.</b> Своими словами, без «надо» и критики. Одно желание — одна мысль: так его легче представить и легче запомнить.</span></li>
       </ol>
-      <div class="nav"><button type="button" class="btn-next nav-next">OK, поняла(понял) → К мечтам ✨</button></div>
+      <button type="button" class="btn-next nav-next btn-wide">Вспомним 2026</button>
     </section>
 
     <!-- ТЕСТ ПО ПРОШЛОМУ ГОДУ -->
@@ -332,7 +355,7 @@
           <button type="button" class="chip" data-target="past_good" data-text="В этом году я встретила замечательных людей. ">🤝 хорошие люди</button>
           <button type="button" class="chip" data-target="past_good" data-text="Были радостные поездки и яркие впечатления. ">🌅 яркие впечатления</button>
         </div>
-        <div class="nav"><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next">Далее →</button></div>
+        <div class="nav"><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next arrow-btn" aria-label="Далее">→</button></div>
       </section>
 
       <section class="screen" data-past="past_proud">
@@ -347,7 +370,7 @@
           <button type="button" class="chip" data-target="past_proud" data-text="Я горжусь тем, что стала смелее и увереннее в себе. ">✨ стала увереннее</button>
           <button type="button" class="chip" data-target="past_proud" data-text="Я горжусь тем, что позаботилась о себе и своём здоровье. ">🌿 позаботилась о себе</button>
         </div>
-        <div class="nav"><button type="button" class="btn-back nav-prev">← Назад</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next">Далее →</button></div>
+        <div class="nav"><button type="button" class="btn-back nav-prev arrow-btn" aria-label="Назад">←</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next arrow-btn" aria-label="Далее">→</button></div>
       </section>
 
       <section class="screen" data-past="past_success">
@@ -362,7 +385,7 @@
           <button type="button" class="chip" data-target="past_success" data-text="У меня получилось сделать важное дело, которое долго откладывала. ">🎯 важное дело сделано</button>
           <button type="button" class="chip" data-target="past_success" data-text="У меня получилось стать спокойнее и увереннее. ">🧘 спокойствие и уверенность</button>
         </div>
-        <div class="nav"><button type="button" class="btn-back nav-prev">← Назад</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next">Далее →</button></div>
+        <div class="nav"><button type="button" class="btn-back nav-prev arrow-btn" aria-label="Назад">←</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next arrow-btn" aria-label="Далее">→</button></div>
       </section>
 
       <section class="screen" data-past="past_failed">
@@ -377,7 +400,7 @@
           <button type="button" class="chip" data-target="past_failed" data-text="Это научило меня бережнее относиться к себе. ">💛 бережнее к себе</button>
           <button type="button" class="chip" data-target="past_failed" data-text="Я поняла, что мне нужен план маленькими шагами. ">👣 план маленькими шагами</button>
         </div>
-        <div class="nav"><button type="button" class="btn-back nav-prev">← Назад</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next">Далее →</button></div>
+        <div class="nav"><button type="button" class="btn-back nav-prev arrow-btn" aria-label="Назад">←</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next arrow-btn" aria-label="Далее">→</button></div>
       </section>
 
       <section class="screen" data-past="past_best">
@@ -392,15 +415,35 @@
           <button type="button" class="chip" data-target="past_best" data-text="Самое классное — поездка, которая запомнилась надолго. ">✈️ незабываемая поездка</button>
           <button type="button" class="chip" data-target="past_best" data-text="Самое классное — момент, когда я почувствовала гордость за себя. ">🏆 гордость за себя</button>
         </div>
-        <div class="nav"><button type="button" class="btn-back nav-prev">← Назад</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next">Далее → К мечтам 💭</button></div>
+        <div class="nav"><button type="button" class="btn-back nav-prev arrow-btn" aria-label="Назад">←</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next">К мечтам</button></div>
       </section>
     </div>
 
-    <!-- МЕЧТЫ: СВОБОДНЫЙ ТЕКСТ (всегда сохраняется, не исчезает) -->
+    <!-- ВЫБОР СПОСОБА МЕЧТ: свободный текст ИЛИ сферы (взаимоисключающе) -->
+    <section class="screen" id="screenChoice">
+      <div class="icon">💭</div>
+      <h2>Как запишем мечты?<span class="en">Your Dreams · 2027</span></h2>
+      <p class="help">Выберите один способ. Дальше можно будет вернуться и поменять выбор кнопкой «←».</p>
+      <div class="choice-cards">
+        <button type="button" class="choice-card" id="choiceFreeBtn">
+          <span class="cc-icon">🌊</span>
+          <span class="cc-title">Свободный текст</span>
+          <span class="cc-desc">Одно большое поле «Мои мечты» — пишите потоком, как чувствуете.</span>
+        </button>
+        <button type="button" class="choice-card" id="choiceSpheresBtn">
+          <span class="cc-icon">🧭</span>
+          <span class="cc-title">По сферам</span>
+          <span class="cc-desc">Пройдём по 5 сферам жизни по шагам: любовь, здоровье, финансы, дом, семья.</span>
+        </button>
+      </div>
+      <div class="nav"><button type="button" class="btn-back nav-prev arrow-btn" aria-label="Назад">←</button></div>
+    </section>
+
+    <!-- МЕЧТЫ: СВОБОДНЫЙ ТЕКСТ -->
     <section class="screen" id="screenFree">
       <div class="icon">💭</div>
       <h2>Мои мечты<span class="en">My Dreams · 2027</span></h2>
-      <p class="help">Представьте вечер 31 декабря 2027 года. Что уже сбылось? Напишите так, будто это случилось — в настоящем времени. Этот текст сохранится всегда, даже если ниже вы заполните сферы.</p>
+      <p class="help">Представьте вечер 31 декабря 2027 года. Что уже сбылось? Напишите так, будто это случилось — в настоящем времени.</p>
       <div class="hint-box">
         <b>💡 Не знаете, с чего начать? Вот примеры, можно своими словами:</b>
         <ul>
@@ -419,7 +462,7 @@
         <button type="button" class="chip" data-target="dreamsText" data-text="У меня стабильный доход, финансовая подушка и свобода путешествовать. ">💰 финансовая свобода</button>
         <button type="button" class="chip" data-target="dreamsText" data-text="Рядом любимый человек и близкие, между нами тепло и поддержка. ">💖 любовь и близкие рядом</button>
       </div>
-      <div class="nav"><button type="button" class="btn-back nav-prev">← Назад</button><button type="button" class="btn-next nav-next">Далее → По сферам 🧭</button></div>
+      <div class="nav"><button type="button" class="btn-back nav-prev arrow-btn" aria-label="Назад">←</button><button type="button" class="btn-next nav-next">По сферам</button></div>
     </section>
 
     <!-- СФЕРЫ-ТЕСТ (дополнение к свободному тексту, можно пропустить) -->
@@ -436,7 +479,7 @@
           <button type="button" class="chip" data-target="love" data-text="Мы часто проводим время вместе: прогулки, поездки, свидания. ">🌅 время вместе</button>
           <button type="button" class="chip" data-target="love" data-text="Мы счастливы вместе и строим планы на будущее. ">✨ счастливы вместе</button>
         </div>
-        <div class="nav"><button type="button" class="btn-back nav-prev">← Назад</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next">Далее →</button></div>
+        <div class="nav"><button type="button" class="btn-back nav-prev arrow-btn" aria-label="Назад">←</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next arrow-btn" aria-label="Далее">→</button></div>
       </section>
 
       <section class="screen" data-sphere="health">
@@ -452,7 +495,7 @@
           <button type="button" class="chip" data-target="health" data-text="Я занимаюсь спортом 3 раза в неделю и чувствую тело сильным и лёгким. ">🏃 спорт и лёгкость</button>
           <button type="button" class="chip" data-target="health" data-text="Я здорова, спокойна и полна сил. ">🌿 здоровье и спокойствие</button>
         </div>
-        <div class="nav"><button type="button" class="btn-back nav-prev">← Назад</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next">Далее →</button></div>
+        <div class="nav"><button type="button" class="btn-back nav-prev arrow-btn" aria-label="Назад">←</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next arrow-btn" aria-label="Далее">→</button></div>
       </section>
 
       <section class="screen" data-sphere="finances">
@@ -468,7 +511,7 @@
           <button type="button" class="chip" data-target="finances" data-text="Я спокойно езжу в путешествия и не считаю каждый рубль. ">✈️ путешествия без тревоги</button>
           <button type="button" class="chip" data-target="finances" data-text="Я купила то, о чём давно мечтала. ">🎁 покупка мечты</button>
         </div>
-        <div class="nav"><button type="button" class="btn-back nav-prev">← Назад</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next">Далее →</button></div>
+        <div class="nav"><button type="button" class="btn-back nav-prev arrow-btn" aria-label="Назад">←</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next arrow-btn" aria-label="Далее">→</button></div>
       </section>
 
       <section class="screen" data-sphere="environment">
@@ -484,7 +527,7 @@
           <button type="button" class="chip" data-target="environment" data-text="Рядом много природы, я часто гуляю и дышу свежим воздухом. ">🌳 природа рядом</button>
           <button type="button" class="chip" data-target="environment" data-text="Я переехала туда, где мне по-настоящему хорошо. ">📍 переезд мечты</button>
         </div>
-        <div class="nav"><button type="button" class="btn-back nav-prev">← Назад</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next">Далее →</button></div>
+        <div class="nav"><button type="button" class="btn-back nav-prev arrow-btn" aria-label="Назад">←</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next arrow-btn" aria-label="Далее">→</button></div>
       </section>
 
       <section class="screen" data-sphere="family">
@@ -500,7 +543,7 @@
           <button type="button" class="chip" data-target="family" data-text="Дома гармония, тепло и поддержка между всеми близкими. ">🏠 гармония дома</button>
           <button type="button" class="chip" data-target="family" data-text="У нас появились добрые семейные традиции. ">✨ семейные традиции</button>
         </div>
-        <div class="nav"><button type="button" class="btn-back nav-prev">← Назад</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next">Далее → К письму 💌</button></div>
+        <div class="nav"><button type="button" class="btn-back nav-prev arrow-btn" aria-label="Назад">←</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next">К письму</button></div>
       </section>
     </div>
 
@@ -510,11 +553,12 @@
       <h2>Письмо и коллаж<span class="en">A Letter &amp; Your Collage</span></h2>
       <p class="help">Хотите получить свои мечты письмом <b>31 декабря 2027 года</b>? Укажите email ниже. Это необязательно: без email вы всё равно получите коллаж, просто письмо не придёт.</p>
 
-      <label class="field-label" for="photoInput">📸 Свои фотокарточки для коллажа</label>
-      <label class="photo-drop" for="photoInput">
+      <span class="field-label" id="photoLabel">📸 Свои фотокарточки для коллажа</span>
+      <button type="button" class="photo-drop" id="photoDropBtn">
+        <span class="pd-icon">🖼️</span>
         <span class="pd-title">Нажмите, чтобы выбрать фото</span>
         <span class="pd-sub">Можно несколько (до 6). Фото останутся только на вашем телефоне и используются только для вашего коллажа — на сервер они не отправляются.</span>
-      </label>
+      </button>
       <input type="file" id="photoInput" accept="image/*" multiple style="display:none">
       <div id="photoPreview"></div>
 
@@ -530,7 +574,7 @@
       <div class="recap" id="recap"></div>
 
       <div class="nav">
-        <button type="button" class="btn-back nav-prev">← Назад</button>
+        <button type="button" class="btn-back nav-prev arrow-btn" aria-label="Назад">←</button>
       </div>
       <button type="submit" id="submitBtn">✨ Получить коллаж</button>
     </section>
@@ -595,7 +639,7 @@ if (tg) { tg.ready(); tg.expand(); }
   }
 })();
 
-var state = { step: 0, formOpen: null, submitting: false, photos: [] };
+var state = { step: 0, mode: 'free', formOpen: null, submitting: false, photos: [] };
 
 var els = {
   dreamsText: document.getElementById('dreamsText'),
@@ -627,13 +671,18 @@ var els = {
   photoPreview: document.getElementById('photoPreview')
 };
 
-/* Порядок экранов: Правила → Прошлый год (5) → Мечты (свободный текст) → Сферы (5) → Письмо/коллаж.
-   Свободный текст и сферы НЕ взаимоисключают друг друга: сферы дополняют свободный текст. */
+/* Порядок экранов: Правила → Прошлый год (5) → Выбор способа мечт →
+   (свободный текст ИЛИ сферы по выбранному режиму) → Письмо/коллаж.
+   Режимы взаимоисключающие: при выборе сфер свободный текст очищается и не отправляется. */
 function screensList() {
   var list = [document.getElementById('screenRules')];
   list = list.concat(Array.prototype.slice.call(document.querySelectorAll('#pastScreens .screen')));
-  list.push(document.getElementById('screenFree'));
-  list = list.concat(Array.prototype.slice.call(document.querySelectorAll('#sphereScreens .screen')));
+  list.push(document.getElementById('screenChoice'));
+  if (state.mode === 'spheres') {
+    list = list.concat(Array.prototype.slice.call(document.querySelectorAll('#sphereScreens .screen')));
+  } else {
+    list.push(document.getElementById('screenFree'));
+  }
   list.push(document.getElementById('screenEmail'));
   return list;
 }
@@ -643,6 +692,7 @@ var SPHERE_NAMES = { love: '💖 Любовь', health: '🌿 Здоровье',
 
 function screenTitle(screen) {
   if (screen.id === 'screenRules') return 'Правила желаний ✨';
+  if (screen.id === 'screenChoice') return '💭 Как запишем мечты?';
   if (screen.id === 'screenFree') return '💭 Мои мечты';
   if (screen.id === 'screenEmail') return '💌 Письмо и коллаж';
   var past = screen.getAttribute('data-past');
@@ -662,15 +712,16 @@ function updateRecap() {
   });
   if (pastLines.length) parts.push('🌿 Прошлый год:\n' + pastLines.join('\n'));
 
-  parts.push('💭 Мои мечты:\n' + (els.dreamsText.value.trim() || '— пока пусто —'));
-
-  var sphereLines = [];
-  [['love', '💖 Любовь'], ['health', '🌿 Здоровье'], ['finances', '💰 Финансы'],
-   ['environment', '🏡 Окружение и дом'], ['family', '👨‍👩‍👧 Семья']].forEach(function (pair) {
-    var v = els[pair[0]].value.trim();
-    if (v) sphereLines.push(pair[1] + ': ' + v);
-  });
-  if (sphereLines.length) parts.push('🧭 По сферам:\n' + sphereLines.join('\n'));
+  if (state.mode === 'spheres') {
+    var sphereLines = [];
+    [['love', '💖 Любовь'], ['health', '🌿 Здоровье'], ['finances', '💰 Финансы'],
+     ['environment', '🏡 Окружение и дом'], ['family', '👨‍👩‍👧 Семья']].forEach(function (pair) {
+      sphereLines.push(pair[1] + ': ' + (els[pair[0]].value.trim() || '—'));
+    });
+    parts.push('🧭 Мечты по сферам:\n' + sphereLines.join('\n'));
+  } else {
+    parts.push('💭 Мои мечты:\n' + (els.dreamsText.value.trim() || '— пока пусто —'));
+  }
 
   if (state.photos.length) parts.push('📸 Своих фото для коллажа: ' + state.photos.length + ' (только на вашем телефоне)');
 
@@ -682,6 +733,8 @@ function showStep() {
   if (state.step < 0) state.step = 0;
   if (state.step > list.length - 1) state.step = list.length - 1;
   list.forEach(function (s, i) { s.classList.toggle('show', i === state.step); });
+  /* после первого экрана (Правила) шапка с ёлочкой скрывается — сразу идёт продолжение */
+  document.querySelector('.wrap').classList.toggle('hide-header', state.step > 0);
   els.progressFill.style.width = ((state.step + 1) / list.length * 100) + '%';
   var current = list[state.step];
   els.stepLabel.textContent = screenTitle(current);
@@ -694,8 +747,27 @@ function validateScreen(screen) {
   if (screen.id === 'screenFree' && !els.dreamsText.value.trim()) {
     return 'Напишите пару слов о своих мечтах — или нажмите пример ниже 💡';
   }
+  var sphereKey = screen.getAttribute('data-sphere');
+  if (sphereKey && state.mode === 'spheres' && !els[sphereKey].value.trim()) {
+    return 'Заполните эту сферу — хотя бы одной фразой. Нажмите пример ниже, если сложно придумать 💡';
+  }
   return '';
 }
+
+/* Выбор способа мечт: взаимоисключающе. При выборе сфер свободный текст очищается. */
+function chooseMode(mode) {
+  state.mode = mode;
+  if (mode === 'spheres') {
+    els.dreamsText.value = '';
+  } else {
+    ['love', 'health', 'finances', 'environment', 'family'].forEach(function (k) { els[k].value = ''; });
+  }
+  hideStatus();
+  state.step++;
+  showStep();
+}
+document.getElementById('choiceFreeBtn').addEventListener('click', function () { chooseMode('free'); });
+document.getElementById('choiceSpheresBtn').addEventListener('click', function () { chooseMode('spheres'); });
 
 document.querySelectorAll('.nav-next').forEach(function (btn) {
   btn.addEventListener('click', function () {
@@ -735,6 +807,9 @@ document.querySelectorAll('.chip').forEach(function (chip) {
 });
 
 /* свои фотографии для коллажа: читаются локально, на сервер НЕ отправляются */
+document.getElementById('photoDropBtn').addEventListener('click', function () {
+  els.photoInput.click();
+});
 els.photoInput.addEventListener('change', function () {
   var files = Array.prototype.slice.call(els.photoInput.files || []).slice(0, 6);
   state.photos = [];
@@ -799,7 +874,14 @@ if (isGasConfigured()) {
 
 function validate() {
   if (state.formOpen === false) return 'Форма сейчас закрыта. Загляните в даты открытия (30 декабря — 1 января, настраивается в свойствах скрипта).';
-  if (!els.dreamsText.value.trim()) return 'Заполните поле «Мои мечты» — вернитесь на шаг «Мои мечты» 💭';
+  if (state.mode === 'spheres') {
+    var names = [['love', 'Любовь'], ['health', 'Здоровье'], ['finances', 'Финансы'], ['environment', 'Окружение и дом'], ['family', 'Семья']];
+    for (var i = 0; i < names.length; i++) {
+      if (!els[names[i][0]].value.trim()) return 'Заполните все 5 сфер. Не заполнено: «' + names[i][1] + '». Вернитесь назад по шагам.';
+    }
+  } else if (!els.dreamsText.value.trim()) {
+    return 'Заполните поле «Мои мечты» — вернитесь на шаг «Мои мечты» 💭';
+  }
   var email = els.email.value.trim();
   if (email) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return 'Проверьте формат email.';
@@ -831,17 +913,19 @@ function pickQuote(text) {
 }
 
 function collectPayload() {
-  var anySphere = ['love', 'health', 'finances', 'environment', 'family'].some(function (k) { return els[k].value.trim(); });
-  var allText = [els.dreamsText.value, els.love.value, els.health.value, els.finances.value, els.environment.value, els.family.value].join(' ');
+  var spheresMode = state.mode === 'spheres';
+  var allText = spheresMode
+    ? [els.love.value, els.health.value, els.finances.value, els.environment.value, els.family.value].join(' ')
+    : els.dreamsText.value;
   return {
     initData: tg ? (tg.initData || '') : '',
-    mode: anySphere ? 'combined' : 'free',
-    dreams_text: els.dreamsText.value.trim(),
-    love: els.love.value.trim(),
-    health: els.health.value.trim(),
-    finances: els.finances.value.trim(),
-    environment: els.environment.value.trim(),
-    family: els.family.value.trim(),
+    mode: spheresMode ? 'spheres' : 'free',
+    dreams_text: spheresMode ? '' : els.dreamsText.value.trim(),
+    love: spheresMode ? els.love.value.trim() : '',
+    health: spheresMode ? els.health.value.trim() : '',
+    finances: spheresMode ? els.finances.value.trim() : '',
+    environment: spheresMode ? els.environment.value.trim() : '',
+    family: spheresMode ? els.family.value.trim() : '',
     past_good: els.past_good.value.trim(),
     past_proud: els.past_proud.value.trim(),
     past_success: els.past_success.value.trim(),
