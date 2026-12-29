@@ -192,7 +192,16 @@
   .chips-label{font-size:12.5px;color:var(--muted);margin:14px 0 0}
 
   .nav{display:flex;gap:10px;margin-top:20px;align-items:center}
-  .nav button{flex:1;padding:15px;border-radius:14px;cursor:pointer;font-size:15.5px;font-weight:800;font-family:inherit}
+  .nav button{flex:1;padding:12px 10px;border-radius:14px;cursor:pointer;font-size:14.5px;font-weight:800;font-family:inherit;min-height:46px}
+  /* на телефоне кнопки компактнее: аппка смотрят именно с телефона */
+  @media (max-width:480px){
+    .nav button{padding:9px 6px!important;font-size:13px!important;min-height:40px!important}
+    .btn-action{flex-basis:138px!important;max-width:138px!important;font-size:13px!important;min-height:40px!important}
+    .arrow-btn{width:44px!important;height:44px!important;flex-basis:44px!important}
+    #toPastBtn,#skipPastBtn{font-size:13px!important;padding:9px 4px!important;min-height:40px!important;white-space:nowrap}
+    #submitBtn{padding:14px!important;font-size:16px!important}
+    #downloadBtn{padding:13px 20px!important;font-size:15px!important}
+  }
   /* круглые кнопки-стрелки */
   .arrow-btn{
     width:56px!important;height:56px!important;flex:0 0 56px!important;border-radius:50%!important;
@@ -343,8 +352,8 @@
         <li><span class="num">V</span><span><b>Пишите от себя и по-доброму.</b> Своими словами, без «надо» и критики. Одно желание — одна мысль: так его легче представить и легче запомнить.</span></li>
       </ol>
       <div class="nav" style="margin-top:22px">
-        <button type="button" class="btn-next" id="toPastBtn" style="flex:1;padding:13px 10px;border-radius:14px;font-size:15px;font-weight:800;min-height:50px">🌟 Вспомним 2026</button>
-        <button type="button" class="btn-next" id="skipPastBtn" style="flex:1;padding:13px 10px;border-radius:14px;font-size:15px;font-weight:800;min-height:50px">💭 Сразу к мечтам</button>
+        <button type="button" class="btn-next" id="toPastBtn">🌟 Вспомним 2026</button>
+        <button type="button" class="btn-next" id="skipPastBtn">💭 Сразу к мечтам</button>
       </div>
       <div class="optional-note" style="text-align:center">🌿 «Вспомним 2026» — короткий приятный тест про прошлый год. Не хочется? Нажмите «Сразу к мечтам» — это нормально.</div>
     </section>
@@ -600,8 +609,8 @@
     <h2>🎉 Ваш коллаж готов!</h2>
     <img id="previewImg" alt="Ваш коллаж желаний на 2027 год">
     <br>
-    <button type="button" id="downloadBtn">⬇️ Сохранить обои-коллаж</button>
-    <div class="small-note">📱 <b>Как сохранить:</b> нажмите кнопку выше — файл «dreams-2027-collage.png» скачается на телефон. На iPhone кнопка может открыть картинку: тогда удерживайте её пальцем и выберите «Сохранить изображение» / «В фото». Потом поставьте картинку обоями — пусть мечты будут перед глазами каждый день ✨</div>
+    <button type="button" id="downloadBtn">💌 Отправить обои в бот</button>
+    <div class="small-note" id="saveNote">📱 <b>Как сохранить:</b> нажмите кнопку выше — готовый PNG придёт вам прямо в этот чат с ботом «Dreams 2027» (кнопка меню «Открыть приложение» / чат с ботом). Оттуда его легко сохранить в галерею и поставить обоями. Если кнопки бота рядом нет — удерживайте картинку выше пальцем и выберите «Сохранить изображение».</div>
   </div>
 
   <p class="footer-note">may your dreams come true</p>
@@ -1062,6 +1071,26 @@ var THEME_QUERIES = {
   love: 'couple in love', family: 'happy family', pets: 'cute dog cat',
   study: 'student studying books'
 };
+/* Точный запрос под конкретную марку/тему из текста человека:
+   написал «BMW» — ищем именно BMW, а не случайную красивую машину. */
+function exactThemeQuery(theme, dreamsText) {
+  var t = String(dreamsText || '').toLowerCase();
+  if (theme === 'car') {
+    var brands = [
+      ['bmw|бмв', 'BMW car'], ['mercedes|мерседес', 'Mercedes car'],
+      ['audi|ауди', 'Audi car'], ['porsche|порше', 'Porsche car'],
+      ['tesla|тесла', 'Tesla car'], ['toyota|тойота|land cruiser|крузак', 'Toyota Land Cruiser'],
+      ['lexus|лексус', 'Lexus car'], ['range rover|рендж', 'Range Rover'],
+      ['nissan|ниссан', 'Nissan car'], ['skoda|шкода', 'Skoda car'],
+      ['volkswagen|фольксваген', 'Volkswagen car'], ['kia|киа', 'KIA car'],
+      ['hyundai|хюндай|хёндэ', 'Hyundai car']
+    ];
+    for (var i = 0; i < brands.length; i++) {
+      if (new RegExp(brands[i][0], 'i').test(t)) return brands[i][1];
+    }
+  }
+  return THEME_QUERIES[theme] || '';
+}
 var FALLBACK_PHOTOS_FRONT = [
   'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?q=80&w=1080&h=1920&fit=crop',
   'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=1080&h=1920&fit=crop',
@@ -1158,8 +1187,13 @@ function fetchCollageImages(count, dreamsText) {
   /* не больше 6 тем, чтобы коллаж не превращался в винегрет */
   themes = themes.slice(0, 6);
 
+  /* Сначала — проверенные тематические Unsplash (всегда точные и красивые),
+     потом Openverse по точному запросу (BMW — значит BMW), потом Pexels. */
+  themes.forEach(function (theme) {
+    shuffleArr(THEME_PHOTOS[theme] || []).slice(0, 2).forEach(pushUrl);
+  });
   var openversePromises = themes.map(function (theme) {
-    var q = THEME_QUERIES[theme];
+    var q = exactThemeQuery(theme, dreamsText);
     if (!q) return Promise.resolve();
     return fetchOpenverseUrls(q, 2).then(function (list) {
       list.forEach(pushUrl);
@@ -1167,13 +1201,7 @@ function fetchCollageImages(count, dreamsText) {
   });
 
   return Promise.all(openversePromises).then(function () {
-    /* Добираем проверенными тематическими Unsplash до 2 на тему:
-       Openverse может дать меньше (фильтр по лицензии/размеру) или часть
-       фото не загрузится из-за CORS — тогда коллаж возьмёт запасные. */
-    themes.forEach(function (theme) {
-      shuffleArr(THEME_PHOTOS[theme] || []).slice(0, 2).forEach(pushUrl);
-    });
-    var queries = themes.map(function (theme) { return THEME_QUERIES[theme]; }).filter(Boolean);
+    var queries = themes.map(function (theme) { return exactThemeQuery(theme, dreamsText); }).filter(Boolean);
     var pexelsPromises = queries.map(function (q) {
       return fetchPhotoUrl(q).then(function (url) { if (url && urls.length < count) pushUrl(url); });
     });
@@ -1205,8 +1233,17 @@ function drawTile(ctx, img, x, y, w, h) {
   roundRectPath(ctx, x, y, w, h, 18);
   ctx.clip();
   if (img) {
-    var scale = Math.max(w / img.width, h / img.height);
-    var dw = img.width * scale, dh = img.height * scale;
+    /* Кадрирование без «отрезанных машин»: сначала мягкая блюр-подложка из этого
+       же фото на всю плитку, поверх — фото целиком (contain). Объект не режется,
+       края плитки выглядят как аккуратный размытый фон, а не как обрезка. */
+    var cover = Math.max(w / img.width, h / img.height);
+    var cw = img.width * cover, ch = img.height * cover;
+    ctx.save();
+    ctx.filter = 'blur(28px) brightness(1.04)';
+    ctx.drawImage(img, x + (w - cw) / 2 - 30, y + (h - ch) / 2 - 30, cw + 60, ch + 60);
+    ctx.restore();
+    var fit = Math.min(w / img.width, h / img.height);
+    var dw = img.width * fit, dh = img.height * fit;
     ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
   }
   ctx.restore();
@@ -1365,31 +1402,61 @@ document.getElementById('dreamsForm').addEventListener('submit', function (ev) {
         var fileUrl = URL.createObjectURL(blob);
         els.previewImg.src = fileUrl;
         els.result.classList.add('show');
-        /* Сохранение внутри Telegram: WebView не умеет <a download>, поэтому:
-           1) кнопка открывает картинку на весь экран — там её можно сохранить
-              удержанием пальца (iPhone и Android так умеют);
-           2) на Android дополнительно пробуем прямое скачивание файлом. */
-        var isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || '');
-        function openFullImage() {
-          var w = window.open(fileUrl, '_blank');
-          if (!w) {
-            /* всплывающее окно заблокировали — показываем картинку поверх страницы */
-            els.previewImg.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            showStatus('info', '📱 Картинка уже на экране: удерживайте её пальцем и выберите «Сохранить изображение».');
-          }
+        /* Сохранение = отправка PNG в бот: Telegram WebView не умеет качать
+           файлы, зато бот может прислать готовую картинку в чат. Человек
+           забирает её оттуда в галерею одним нажатием. */
+        var lastPayload = payload;
+        var saveNoteEl = document.getElementById('saveNote');
+        function blobToBase64(b) {
+          return new Promise(function (resolve) {
+            var reader = new FileReader();
+            reader.onload = function () {
+              var s = String(reader.result || '');
+              resolve(s.indexOf(',') >= 0 ? s.split(',').slice(1).join(',') : s);
+            };
+            reader.onerror = function () { resolve(''); };
+            reader.readAsDataURL(b);
+          });
         }
-        els.downloadBtn.onclick = function () {
-          if (!isIOS) {
-            var a = document.createElement('a');
-            a.href = fileUrl;
-            a.download = 'dreams-2027-collage.png';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-          }
-          openFullImage();
+        function sendCollageToBot() {
+          var btn = els.downloadBtn;
+          btn.disabled = true;
+          var oldText = btn.textContent;
+          btn.textContent = '⏳ Отправляем в бот…';
+          return blobToBase64(blob).then(function (b64) {
+            if (!b64) throw new Error('encode');
+            return fetch(GAS_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({
+                action: 'send_collage',
+                initData: lastPayload.initData || '',
+                filename: 'dreams-2027-collage.png',
+                mimeType: 'image/png',
+                image_b64: b64
+              })
+            }).then(function (r) { return r.json(); });
+          }).then(function (data) {
+            btn.disabled = false;
+            btn.textContent = oldText;
+            if (data && data.ok) {
+              if (saveNoteEl) saveNoteEl.innerHTML = '✅ <b>Готово!</b> PNG уже летит в чат с ботом «Dreams 2027». Откройте чат с ботом, удерживайте картинку и сохраните её в галерею — потом поставьте обоями ✨';
+              showStatus('ok', '💌 Готовый PNG отправлен в бот! Откройте чат с «Dreams 2027» — картинка уже там, сохраните её в галерею.');
+            } else {
+              showStatus('err', (data && data.error) ? data.error : 'Не удалось отправить картинку в бот. Попробуйте ещё раз или удерживайте картинку выше пальцем.');
+            }
+          }).catch(function () {
+            btn.disabled = false;
+            btn.textContent = oldText;
+            showStatus('err', 'Не удалось отправить PNG в бот (сеть/GAS). Удерживайте картинку выше пальцем и выберите «Сохранить изображение».');
+          });
+        }
+        els.downloadBtn.onclick = sendCollageToBot;
+        els.previewImg.onclick = function () {
+          /* запасной путь: тап по картинке открывает её на весь экран */
+          var w = window.open(fileUrl, '_blank');
+          if (!w) els.previewImg.scrollIntoView({ behavior: 'smooth', block: 'center' });
         };
-        els.previewImg.onclick = openFullImage;
         continueAfterCollage();
       }, 'image/png');
 
