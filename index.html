@@ -272,8 +272,7 @@
   #result.show{display:block}
   #result h2{font-family:"Playfair Display",Georgia,serif;font-size:25px;color:var(--burgundy);margin:0 0 14px}
   #result img{
-    width:100%;max-width:320px;border-radius:18px;border:1px solid var(--line);
-    box-shadow:0 18px 48px rgba(110,20,35,.3);
+    width:100%;max-width:320px;border-radius:0;border:0;box-shadow:none;
   }
   #downloadBtn{
     display:inline-block;margin-top:16px;padding:16px 28px;border-radius:14px;border:none;cursor:pointer;font-family:inherit;
@@ -616,9 +615,14 @@
     <div class="small-note" id="saveNote">Если скачивание не сработало, откройте изображение на весь экран и сохраните его вручную.</div>
   </div>
 
+  <section id="savedCollagesSection" style="margin:18px 0;text-align:center">
+    <button type="button" id="restoreCollagesBtn">🗂 Показать мои сохранённые коллажи</button>
+    <div id="collageHistory" class="small-note" style="margin-top:12px"></div>
+  </section>
+
   <p class="footer-note">may your dreams come true</p>
   <p class="year-note">✦ 2027 ✦</p>
-  <p class="year-note" id="appVersion" style="letter-spacing:1px">v2026-12-29 · adaptive collage · openverse</p>
+  <p class="year-note" id="appVersion" style="letter-spacing:1px">v2026-12-29 · collage history · private Drive</p>
 
   <canvas id="boardCanvas" width="1080" height="1920"></canvas>
 </div>
@@ -707,7 +711,9 @@ var els = {
   photoInput: document.getElementById('photoInput'),
   photoPreview: document.getElementById('photoPreview'),
   quoteSelect: document.getElementById('quoteSelect'),
-  quoteCustom: document.getElementById('quoteCustom')
+  quoteCustom: document.getElementById('quoteCustom'),
+  restoreCollagesBtn: document.getElementById('restoreCollagesBtn'),
+  collageHistory: document.getElementById('collageHistory')
 };
 
 /* Порядок экранов: Правила → (по желанию) Прошлый год (5) → Выбор способа мечт →
@@ -1096,6 +1102,12 @@ function exactThemeQuery(theme, dreamsText) {
       ['volkswagen|фольксваген', 'Volkswagen car'], ['kia|киа', 'KIA car'],
       ['hyundai|хюндай|хёндэ', 'Hyundai car']
     ];
+    if (/bmw|бмв/i.test(t)) {
+      var bmwModel = t.match(/(?:bmw|бмв)\s*(\d{1,2})\s*(?:series|серии|серия|серий)/i);
+      if (bmwModel) return 'BMW ' + bmwModel[1] + ' Series';
+      if (/\b2\s*(?:series|серии|серия)\b/i.test(t)) return 'BMW 2 Series';
+      return 'BMW car';
+    }
     for (var i = 0; i < brands.length; i++) {
       if (new RegExp(brands[i][0], 'i').test(t)) return brands[i][1];
     }
@@ -1201,7 +1213,8 @@ function fetchCollageImages(count, dreamsText) {
   /* Сначала — проверенные тематические Unsplash (всегда точные и красивые),
      потом Openverse по точному запросу (BMW — значит BMW), потом Pexels. */
   themes.forEach(function (theme) {
-    shuffleArr(THEME_PHOTOS[theme] || []).slice(0, 2).forEach(pushUrl);
+    var specificCar = theme === 'car' && /(?:bmw|бмв)\s*(?:\d{1,2}\s*(?:series|серии|серия|серий))/i.test(dreamsText);
+    if (!specificCar) shuffleArr(THEME_PHOTOS[theme] || []).slice(0, 2).forEach(pushUrl);
   });
   var openversePromises = themes.map(function (theme) {
     var q = exactThemeQuery(theme, dreamsText);
@@ -1240,24 +1253,12 @@ function roundRectPath(ctx, x, y, w, h, r) {
 }
 
 function drawTile(ctx, img, x, y, w, h) {
-  ctx.save();
-  roundRectPath(ctx, x, y, w, h, 18);
-  ctx.clip();
-  if (img) {
-    /* Кадрирование без «отрезанных машин»: сначала мягкая блюр-подложка из этого
-       же фото на всю плитку, поверх — фото целиком (contain). Объект не режется,
-       края плитки выглядят как аккуратный размытый фон, а не как обрезка. */
-    var cover = Math.max(w / img.width, h / img.height);
-    var cw = img.width * cover, ch = img.height * cover;
-    ctx.save();
-    ctx.filter = 'blur(28px) brightness(1.04)';
-    ctx.drawImage(img, x + (w - cw) / 2 - 30, y + (h - ch) / 2 - 30, cw + 60, ch + 60);
-    ctx.restore();
-    var fit = Math.min(w / img.width, h / img.height);
-    var dw = img.width * fit, dh = img.height * fit;
-    ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
-  }
-  ctx.restore();
+  if (!img) return;
+  // Заполняем плитку без растяжения и без размытой подложки.
+  // Для фото с другим соотношением сторон используется аккуратный center-crop.
+  var scale = Math.min(w / img.width, h / img.height);
+  var dw = img.width * scale, dh = img.height * scale;
+  ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
 }
 
 function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxY) {
@@ -1331,7 +1332,8 @@ function generateCollage(payload, fetchedImgs, userImgs) {
   var W = canvas.width, H = canvas.height;
   var ctx = canvas.getContext('2d');
 
-  /* фон между плитками — тёплый кремовый, как поля на референсе */
+  var darkTheme = state.collageTheme === 'dark';
+  /* Чистый фон без декоративных рамок и блюр-подложек. */
   ctx.fillStyle = darkTheme ? '#171923' : '#f3ead8';
   ctx.fillRect(0, 0, W, H);
 
@@ -1339,7 +1341,6 @@ function generateCollage(payload, fetchedImgs, userImgs) {
      Сетка строится ровно под число имеющихся фото: пустых плиток нет. */
   var tiles = userImgs.concat(fetchedImgs).slice(0, 20);
   window.__lastCollageData = { payload: payload, fetchedImgs: fetchedImgs, userImgs: userImgs };
-  var darkTheme = state.collageTheme === 'dark';
   var mosaic = buildMosaicTiles(tiles.length);
   var gap = 10;
   for (var i = 0; i < mosaic.length; i++) {
@@ -1382,6 +1383,49 @@ function generateCollage(payload, fetchedImgs, userImgs) {
   return canvas;
 }
 
+function blobToBase64(blob) {
+  return new Promise(function (resolve, reject) {
+    var reader = new FileReader();
+    reader.onload = function () { var value = String(reader.result || ''); resolve(value.split(',').pop()); };
+    reader.onerror = function () { reject(new Error('Не удалось прочитать PNG')); };
+    reader.readAsDataURL(blob);
+  });
+}
+function postGas(data) {
+  return fetch(GAS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) }).then(function (r) { return r.json(); });
+}
+function saveCollageToDrive(payload, number, blob) {
+  return blobToBase64(blob).then(function (b64) {
+    return postGas({ action: 'save_collage', initData: payload.initData, collage_number: number, image_b64: b64 });
+  });
+}
+function base64ToBlob(b64) {
+  var raw = atob(b64), bytes = new Uint8Array(raw.length);
+  for (var i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+  return new Blob([bytes], { type: 'image/png' });
+}
+function loadCollageHistory() {
+  if (!isGasConfigured() || !window.Telegram || !Telegram.WebApp || !Telegram.WebApp.initData) {
+    showStatus('err', 'Откройте приложение из Telegram, чтобы загрузить сохранённые варианты.'); return;
+  }
+  els.restoreCollagesBtn.disabled = true;
+  els.restoreCollagesBtn.textContent = '⏳ Загружаем…';
+  postGas({ action: 'list_collages', initData: Telegram.WebApp.initData }).then(function (data) {
+    if (!data || !data.ok) throw new Error(data && data.error || 'Не удалось загрузить историю');
+    els.collageHistory.innerHTML = '';
+    if (!data.collages.length) { els.collageHistory.textContent = 'Пока нет сохранённых PNG. Создайте коллаж — он появится здесь.'; return; }
+    data.collages.forEach(function (item) {
+      var wrap = document.createElement('div'); wrap.style.margin = '12px 0';
+      var heading = document.createElement('div'); heading.textContent = 'Вариант №' + item.number; heading.style.fontWeight = '700';
+      var img = document.createElement('img'); img.src = URL.createObjectURL(base64ToBlob(item.image_b64)); img.alt = 'Сохранённый коллаж №' + item.number; img.style.width = '100%'; img.style.maxWidth = '320px'; img.style.display = 'block'; img.style.margin = '8px auto'; img.style.borderRadius = '0';
+      var link = document.createElement('a'); link.href = img.src; link.download = 'dreams-2027-variant-' + item.number + '.png'; link.textContent = 'Скачать вариант №' + item.number;
+      wrap.appendChild(heading); wrap.appendChild(img); wrap.appendChild(link); els.collageHistory.appendChild(wrap);
+    });
+  }).catch(function (err) { showStatus('err', err.message || 'Ошибка загрузки сохранённых вариантов.'); })
+    .finally(function () { els.restoreCollagesBtn.disabled = false; els.restoreCollagesBtn.textContent = '🗂 Обновить сохранённые варианты'; });
+}
+els.restoreCollagesBtn.addEventListener('click', loadCollageHistory);
+
 /* ---------- Отправка ---------- */
 document.getElementById('dreamsForm').addEventListener('submit', function (ev) {
   ev.preventDefault();
@@ -1421,17 +1465,6 @@ document.getElementById('dreamsForm').addEventListener('submit', function (ev) {
            забирает её оттуда в галерею одним нажатием. */
         var lastPayload = payload;
         var saveNoteEl = document.getElementById('saveNote');
-        function blobToBase64(b) {
-          return new Promise(function (resolve) {
-            var reader = new FileReader();
-            reader.onload = function () {
-              var s = String(reader.result || '');
-              resolve(s.indexOf(',') >= 0 ? s.split(',').slice(1).join(',') : s);
-            };
-            reader.onerror = function () { resolve(''); };
-            reader.readAsDataURL(b);
-          });
-        }
         function sendCollageToBot() {
           var btn = els.downloadBtn;
           btn.disabled = true;
@@ -1468,31 +1501,46 @@ document.getElementById('dreamsForm').addEventListener('submit', function (ev) {
         els.downloadBtn.onclick = sendCollageToBot;
         els.newCollageBtn.disabled = true;
         els.newCollageBtn.onclick = function () {
-          var btn = els.newCollageBtn; btn.disabled = true; btn.textContent = '⏳ Создаём вариант…';
-          fetch(GAS_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({action:'reserve_collage', initData:lastPayload.initData, photo_count:Math.min(20, (window.__lastCollageData.userImgs.length + window.__lastCollageData.fetchedImgs.length)), theme:state.collageTheme || 'light', layout:'adaptive-1-20'})})
-            .then(function(r){return r.json();}).then(function(reserve){
-              if (!reserve || !reserve.ok) { showStatus('err', reserve && reserve.error ? reserve.error : 'Лимит коллажей исчерпан.'); btn.textContent = 'Лимит — 3 коллажа'; return; }
-              var saved = window.__lastCollageData;
-              var nextTheme = state.collageTheme === 'dark' ? 'light' : 'dark';
-              state.collageTheme = nextTheme; els.collageTheme.value = nextTheme;
-              var nextPayload = Object.assign({}, saved.payload, {quote: saved.payload.quote || (nextTheme === 'dark' ? 'Your dreams are worth the effort.' : 'Make room for what makes you happy.')});
-              var nextCanvas = generateCollage(nextPayload, shuffleArr(saved.fetchedImgs), shuffleArr(saved.userImgs));
-              nextCanvas.toBlob(function(nextBlob){
-                if (!nextBlob) { showStatus('err', 'Не удалось собрать новый PNG.'); return; }
-                if (fileUrl) URL.revokeObjectURL(fileUrl);
-                blob = nextBlob; fileUrl = URL.createObjectURL(nextBlob); els.previewImg.src = fileUrl;
-                btn.textContent = reserve.remaining > 0 ? '✨ Создать ещё один вариант (' + reserve.remaining + ' осталось)' : 'Лимит — 3 коллажа';
-                btn.disabled = reserve.remaining <= 0;
-                showStatus('ok', 'Создан коллаж №' + reserve.collageNumber + '. Осталось вариантов: ' + reserve.remaining + '.');
-              }, 'image/png');
-            }).catch(function(){ btn.disabled = false; btn.textContent = '✨ Создать ещё один вариант (до 3)'; showStatus('err', 'Не удалось создать вариант из-за ошибки сети.'); });
+          var btn = els.newCollageBtn;
+          btn.disabled = true; btn.textContent = '⏳ Создаём вариант…';
+          var saved = window.__lastCollageData;
+          var nextTheme = state.collageTheme === 'dark' ? 'light' : 'dark';
+          var nextPayload = Object.assign({}, saved.payload);
+          state.collageTheme = nextTheme; els.collageTheme.value = nextTheme;
+          // Не перемешиваем фотографии: второй вариант сохраняет релевантность и порядок.
+          var nextCanvas = generateCollage(nextPayload, saved.fetchedImgs, saved.userImgs);
+          nextCanvas.toBlob(function (nextBlob) {
+            if (!nextBlob) { btn.disabled = false; btn.textContent = '✨ Создать ещё один вариант'; showStatus('err', 'Не удалось собрать PNG. Попробуйте ещё раз.'); return; }
+            postGas({ action: 'reserve_collage', initData: lastPayload.initData, photo_count: Math.min(20, saved.userImgs.length + saved.fetchedImgs.length), theme: nextTheme, layout: 'clean-adaptive-1-20' })
+              .then(function (reserve) {
+                if (!reserve || !reserve.ok) throw new Error(reserve && reserve.error || 'Лимит коллажей исчерпан.');
+                return saveCollageToDrive(lastPayload, reserve.collageNumber, nextBlob).then(function (savedResult) {
+                  if (!savedResult || !savedResult.ok) throw new Error(savedResult && savedResult.error || 'PNG не удалось сохранить в Drive.');
+                  if (fileUrl) URL.revokeObjectURL(fileUrl);
+                  blob = nextBlob; fileUrl = URL.createObjectURL(nextBlob); els.previewImg.src = fileUrl;
+                  btn.textContent = reserve.remaining > 0 ? '✨ Создать ещё вариант (' + reserve.remaining + ' осталось)' : 'Лимит — 3 коллажа';
+                  btn.disabled = reserve.remaining <= 0;
+                  showStatus('ok', 'Вариант №' + reserve.collageNumber + ' сохранён. Его можно восстановить при следующем входе.');
+                  loadCollageHistory();
+                });
+              }).catch(function (err) {
+                btn.disabled = false; btn.textContent = '✨ Создать ещё один вариант';
+                showStatus('err', err.message || 'Не удалось сохранить новый вариант.');
+              });
+          }, 'image/png');
         };
         els.downloadFileBtn.onclick = function () {
+          trackDreamsEvent('collage_download_clicked', { format: 'png' });
+          // В Telegram WebView скачивание blob-ссылки часто блокируется:
+          // отправляем оригинальный PNG в чат, откуда его можно сохранить в галерею.
+          if (window.Telegram && Telegram.WebApp) {
+            sendCollageToBot();
+            return;
+          }
           var a = document.createElement('a');
           a.href = fileUrl; a.download = 'dreams-2027-collage.png';
           document.body.appendChild(a); a.click(); document.body.removeChild(a);
-          trackDreamsEvent('collage_download_clicked', { format: 'png' });
-          showStatus('info', 'Если файл не появился в загрузках, откройте картинку на весь экран и сохраните её вручную.');
+          showStatus('info', 'Если браузер не начал загрузку, нажмите на изображение и сохраните его.');
         };
         els.collageTheme.onchange = function () {
           state.collageTheme = els.collageTheme.value;
@@ -1540,11 +1588,17 @@ document.getElementById('dreamsForm').addEventListener('submit', function (ev) {
             return fetch(GAS_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
               body:JSON.stringify({action:'reserve_collage', initData:payload.initData, photo_count:Math.min(20, results[1].filter(Boolean).length + results[0].length), theme:state.collageTheme || 'light', layout:'adaptive-1-20'})
             }).then(function(r){return r.json();}).then(function(reserve){
-              if (!reserve || !reserve.ok) { showStatus('err', reserve && reserve.error ? reserve.error : 'Не удалось зарегистрировать коллаж.'); }
-              else { els.newCollageBtn.disabled = reserve.remaining <= 0; els.newCollageBtn.textContent = reserve.remaining > 0 ? '✨ Создать ещё один вариант (' + reserve.remaining + ' осталось)' : 'Лимит — 3 коллажа'; showStatus('ok', payload.email
-                ? 'Заявка сохранена. Коллаж №' + reserve.collageNumber + ' готов. Письмо придёт на ' + payload.email + ' 31 декабря 2027 года 🎄'
-                : 'Заявка сохранена. Коллаж №' + reserve.collageNumber + ' готов — сохраните его на телефон ✨'); }
-              finishSubmit();
+              if (!reserve || !reserve.ok) { showStatus('err', reserve && reserve.error ? reserve.error : 'Не удалось зарегистрировать коллаж.'); finishSubmit(); return; }
+              return saveCollageToDrive(payload, reserve.collageNumber, blob).then(function(savedResult){
+                if (!savedResult || !savedResult.ok) throw new Error(savedResult && savedResult.error || 'PNG не удалось сохранить в закрытую папку Drive.');
+                els.newCollageBtn.disabled = reserve.remaining <= 0;
+                els.newCollageBtn.textContent = reserve.remaining > 0 ? '✨ Создать ещё один вариант (' + reserve.remaining + ' осталось)' : 'Лимит — 3 коллажа';
+                showStatus('ok', payload.email
+                  ? 'Заявка сохранена. Коллаж №' + reserve.collageNumber + ' сохранён. Письмо придёт на ' + payload.email + ' 31 декабря 2027 года 🎄'
+                  : 'Заявка сохранена. Коллаж №' + reserve.collageNumber + ' сохранён — скачайте его или отправьте в Telegram ✨');
+                loadCollageHistory();
+              }).catch(function(err){ showStatus('err', err.message || 'Не удалось сохранить PNG.'); })
+                .finally(finishSubmit);
             });
           } else {
             showStatus('err', (data && data.error) ? data.error : 'Не удалось отправить заявку. Попробуйте ещё раз.');
