@@ -203,7 +203,9 @@
   .btn-next{background:var(--burgundy);color:#f9ecd2;border:none;box-shadow:0 10px 22px rgba(110,20,35,.3)}
   .btn-next:active{background:var(--burgundy2)}
   .btn-next:disabled{opacity:.5}
-  .btn-wide{width:100%;margin-top:20px}
+  .btn-wide{width:100%;margin-top:20px;padding:16px!important;font-size:16px!important;border-radius:14px!important}
+  /* единая кнопка перехода между разделами: не мелкая и не огромная */
+  .btn-action{flex:1;padding:16px 18px!important;font-size:16px!important;border-radius:14px!important;min-height:54px}
 
   /* шапка после первого экрана скрывается — сразу идёт продолжение формы */
   .hide-header .ornament,.hide-header .head,.hide-header .tree-wrap,.hide-header .torn{display:none!important}
@@ -338,7 +340,7 @@
         <li><span class="num">IV</span><span><b>Желание может быть чётким или абстрактным.</b> Чёткое — назовите конкретно: квартира, сумма, поездка. Абстрактное — опишите своё состояние в момент получения желаемого: спокойствие, лёгкость, радость, тепло рядом с близкими.</span></li>
         <li><span class="num">V</span><span><b>Пишите от себя и по-доброму.</b> Своими словами, без «надо» и критики. Одно желание — одна мысль: так его легче представить и легче запомнить.</span></li>
       </ol>
-      <button type="button" class="btn-next nav-next btn-wide">Вспомним 2026</button>
+      <button type="button" class="btn-next nav-next btn-wide btn-action">Вспомним 2026</button>
     </section>
 
     <!-- ТЕСТ ПО ПРОШЛОМУ ГОДУ -->
@@ -415,7 +417,7 @@
           <button type="button" class="chip" data-target="past_best" data-text="Самое классное — поездка, которая запомнилась надолго. ">✈️ незабываемая поездка</button>
           <button type="button" class="chip" data-target="past_best" data-text="Самое классное — момент, когда я почувствовала гордость за себя. ">🏆 гордость за себя</button>
         </div>
-        <div class="nav"><button type="button" class="btn-back nav-prev arrow-btn" aria-label="Назад">←</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next">К мечтам</button></div>
+        <div class="nav"><button type="button" class="btn-back nav-prev arrow-btn" aria-label="Назад">←</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next btn-action">К мечтам</button></div>
       </section>
     </div>
 
@@ -462,15 +464,15 @@
         <button type="button" class="chip" data-target="dreamsText" data-text="У меня стабильный доход, финансовая подушка и свобода путешествовать. ">💰 финансовая свобода</button>
         <button type="button" class="chip" data-target="dreamsText" data-text="Рядом любимый человек и близкие, между нами тепло и поддержка. ">💖 любовь и близкие рядом</button>
       </div>
-      <div class="nav"><button type="button" class="btn-back nav-prev arrow-btn" aria-label="Назад">←</button><button type="button" class="btn-next nav-next">По сферам</button></div>
+      <div class="nav"><button type="button" class="btn-back nav-prev arrow-btn" aria-label="Назад">←</button><button type="button" class="btn-next nav-next btn-action" id="freeToEmailBtn">Создать коллаж</button></div>
     </section>
 
-    <!-- СФЕРЫ-ТЕСТ (дополнение к свободному тексту, можно пропустить) -->
+    <!-- СФЕРЫ-ТЕСТ (режим по сферам вместо свободного текста) -->
     <div id="sphereScreens">
       <section class="screen" data-sphere="love">
         <div class="numeral">I</div>
         <h2>Любовь<span class="en">Love</span></h2>
-        <p class="help">Какими вы хотите видеть отношения в 2027 году? Что чувствуете рядом с любимым человеком? Заполнять необязательно — свободный текст выше уже сохранён.</p>
+        <p class="help">Какими вы хотите видеть отношения в 2027 году? Что чувствуете рядом с любимым человеком?</p>
         <label class="field-label" for="love">Мои мечты о любви</label>
         <textarea id="love" rows="5" placeholder="Например: у нас тёплые, надёжные отношения, мы много времени проводим вместе…"></textarea>
         <div class="chips-label">Примеры — нажмите, чтобы добавить:</div>
@@ -543,7 +545,7 @@
           <button type="button" class="chip" data-target="family" data-text="Дома гармония, тепло и поддержка между всеми близкими. ">🏠 гармония дома</button>
           <button type="button" class="chip" data-target="family" data-text="У нас появились добрые семейные традиции. ">✨ семейные традиции</button>
         </div>
-        <div class="nav"><button type="button" class="btn-back nav-prev arrow-btn" aria-label="Назад">←</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next">К письму</button></div>
+        <div class="nav"><button type="button" class="btn-back nav-prev arrow-btn" aria-label="Назад">←</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next btn-action">К письму</button></div>
       </section>
     </div>
 
@@ -557,10 +559,17 @@
       <button type="button" class="photo-drop" id="photoDropBtn">
         <span class="pd-icon">🖼️</span>
         <span class="pd-title">Нажмите, чтобы выбрать фото</span>
-        <span class="pd-sub">Можно несколько (до 6). Фото останутся только на вашем телефоне и используются только для вашего коллажа — на сервер они не отправляются.</span>
+        <span class="pd-sub">Можно несколько (до 20, можно добавлять по одному). Фото останутся только на вашем телефоне и используются только для вашего коллажа — на сервер они не отправляются.</span>
       </button>
       <input type="file" id="photoInput" accept="image/*" multiple style="display:none">
       <div id="photoPreview"></div>
+
+      <span class="field-label" style="margin-top:20px">✦ Фраза для коллажа</span>
+      <div class="optional-note" style="margin:0 0 8px">Выберите цитату из списка или напишите свою — она встанет белой карточкой в центр коллажа.</div>
+      <select id="quoteSelect" style="width:100%;border-radius:14px;border:1.5px solid var(--line);background:#fffdf8;color:var(--ink);padding:13px;font-size:15px;font-family:inherit">
+        <option value="">— своя фраза (впишите ниже) —</option>
+      </select>
+      <textarea id="quoteCustom" rows="3" style="margin-top:10px" placeholder="Или напишите свою фразу для центра коллажа…"></textarea>
 
       <label class="field-label" for="email" style="margin-top:18px">Email для письма</label>
       <input type="email" id="email" placeholder="you@example.com" autocomplete="email" inputmode="email">
@@ -668,7 +677,9 @@ var els = {
   downloadBtn: document.getElementById('downloadBtn'),
   canvas: document.getElementById('boardCanvas'),
   photoInput: document.getElementById('photoInput'),
-  photoPreview: document.getElementById('photoPreview')
+  photoPreview: document.getElementById('photoPreview'),
+  quoteSelect: document.getElementById('quoteSelect'),
+  quoteCustom: document.getElementById('quoteCustom')
 };
 
 /* Порядок экранов: Правила → Прошлый год (5) → Выбор способа мечт →
@@ -811,9 +822,11 @@ document.getElementById('photoDropBtn').addEventListener('click', function () {
   els.photoInput.click();
 });
 els.photoInput.addEventListener('change', function () {
-  var files = Array.prototype.slice.call(els.photoInput.files || []).slice(0, 6);
-  state.photos = [];
-  els.photoPreview.innerHTML = '';
+  var files = Array.prototype.slice.call(els.photoInput.files || []);
+  /* НЕ обнуляем state.photos: фото накапливаются при повторной загрузке по одному.
+     Лимит — 20 штук суммарно. */
+  var room = Math.max(0, 20 - state.photos.length);
+  files = files.slice(0, room);
   files.forEach(function (file) {
     var reader = new FileReader();
     reader.onload = function (e) {
@@ -912,11 +925,30 @@ function pickQuote(text) {
   return QUOTES[h % QUOTES.length];
 }
 
+/* заполняем выпадающий список готовыми цитатами (пользователь выбирает сам) */
+QUOTES.forEach(function (q) {
+  var opt = document.createElement('option');
+  opt.value = q;
+  opt.textContent = '«' + q + '»';
+  els.quoteSelect.appendChild(opt);
+});
+/* если человек начал писать свою фразу — сбрасываем выбор из списка и наоборот */
+els.quoteCustom.addEventListener('input', function () {
+  if (els.quoteCustom.value.trim()) els.quoteSelect.value = '';
+});
+els.quoteSelect.addEventListener('change', function () {
+  if (els.quoteSelect.value) els.quoteCustom.value = '';
+});
+
 function collectPayload() {
   var spheresMode = state.mode === 'spheres';
   var allText = spheresMode
     ? [els.love.value, els.health.value, els.finances.value, els.environment.value, els.family.value].join(' ')
     : els.dreamsText.value;
+  /* Цитата: своя из поля — в приоритете, иначе выбранная из списка, иначе автоматическая по хэшу */
+  var customQuote = document.getElementById('quoteCustom').value.trim();
+  var selectQuote = document.getElementById('quoteSelect').value.trim();
+  var chosenQuote = customQuote || selectQuote || pickQuote(allText);
   return {
     initData: tg ? (tg.initData || '') : '',
     mode: spheresMode ? 'spheres' : 'free',
@@ -931,7 +963,7 @@ function collectPayload() {
     past_success: els.past_success.value.trim(),
     past_failed: els.past_failed.value.trim(),
     past_best: els.past_best.value.trim(),
-    quote: pickQuote(allText),
+    quote: chosenQuote,
     email: els.email.value.trim(),
     consent: !!els.consent.checked
   };
@@ -951,7 +983,30 @@ var FALLBACK_PHOTOS_FRONT = [
   'https://images.unsplash.com/photo-1472214103451-9374bd1c798e?q=80&w=1080&h=1920&fit=crop',
   'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=1080&h=1920&fit=crop',
   'https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1080&h=1920&fit=crop',
-  'https://images.unsplash.com/photo-1495616811223-4d98c6e9c869?q=80&w=1080&h=1920&fit=crop'
+  'https://images.unsplash.com/photo-1495616811223-4d98c6e9c869?q=80&w=1080&h=1920&fit=crop',
+  'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1080&h=1920&fit=crop',
+  'https://images.unsplash.com/photo-1493246507139-91e8fad9978e?q=80&w=1080&h=1920&fit=crop',
+  'https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?q=80&w=1080&h=1920&fit=crop',
+  'https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=1080&h=1920&fit=crop',
+  'https://images.unsplash.com/photo-1490750967868-88aa4486c946?q=80&w=1080&h=1920&fit=crop',
+  'https://images.unsplash.com/photo-1518495973542-4542c06a5843?q=80&w=1080&h=1920&fit=crop',
+  'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1080&h=1920&fit=crop',
+  'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=1080&h=1920&fit=crop',
+  'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1080&h=1920&fit=crop',
+  'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1080&h=1920&fit=crop',
+  'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1080&h=1920&fit=crop',
+  'https://images.unsplash.com/photo-1493809842364-78817add7ffb?q=80&w=1080&h=1920&fit=crop',
+  'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=1080&h=1920&fit=crop',
+  'https://images.unsplash.com/photo-1511895426328-dc8714191300?q=80&w=1080&h=1920&fit=crop',
+  'https://images.unsplash.com/photo-1543269865-cbf427effbad?q=80&w=1080&h=1920&fit=crop',
+  'https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=1080&h=1920&fit=crop',
+  'https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=1080&h=1920&fit=crop',
+  'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=1080&h=1920&fit=crop',
+  'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=1080&h=1920&fit=crop',
+  'https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=1080&h=1920&fit=crop',
+  'https://images.unsplash.com/photo-1490645935967-10de6ba17061?q=80&w=1080&h=1920&fit=crop',
+  'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1080&h=1920&fit=crop',
+  'https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1080&h=1920&fit=crop'
 ];
 
 function fetchPhotoUrl(query) {
@@ -973,20 +1028,38 @@ function loadImage(url) {
   });
 }
 
-function fetchCollageImages() {
-  var urlPromises = SPHERE_QUERIES.map(function (q, i) {
+function fetchCollageImages(count) {
+  /* Запрашиваем стоковые фото по желаниям: сначала по сферам, затем общий запрос.
+     Если Pexels недоступен — добираем из FALLBACK_PHOTOS_FRONT (Unsplash CDN).
+     Файлы никуда загружать не нужно: URL отдаёт GAS-прокси, картинки грузятся
+     прямо в браузер телефона и сразу рисуются на canvas. */
+  var queries = SPHERE_QUERIES.concat(['new year sunrise dreams', 'beautiful lifestyle aesthetic']);
+  var seen = {};
+  var urlPromises = queries.map(function (q) {
     return fetchPhotoUrl(q).then(function (url) {
-      return url || FALLBACK_PHOTOS_FRONT[i % FALLBACK_PHOTOS_FRONT.length];
+      if (url && !seen[url]) { seen[url] = true; return url; }
+      return '';
     });
   });
   return Promise.all(urlPromises).then(function (urls) {
-    return Promise.all(urls.map(loadImage));
+    var good = urls.filter(Boolean);
+    var i = 0;
+    while (good.length < count && FALLBACK_PHOTOS_FRONT.length) {
+      var fb = FALLBACK_PHOTOS_FRONT[i % FALLBACK_PHOTOS_FRONT.length];
+      if (!seen[fb]) { seen[fb] = true; good.push(fb); }
+      i++;
+      if (i > 30) break;
+    }
+    return Promise.all(good.slice(0, count).map(loadImage));
   }).then(function (imgs) {
     return imgs.filter(Boolean);
   });
 }
 
-/* ---------- Мудборд-КОЛЛАЖ 1080×1920: фото по желаниям + свои фото + цитата года ---------- */
+/* ---------- Мудборд-КОЛЛАЖ 1080×1920 (умная вёрстка, без ИИ) ----------
+   Плотная мозаика фото разных размеров на весь экран (как Pinterest-мудборд),
+   в центре — белая карточка с цитатой, выбранной пользователем.
+   Заголовка сверху и текста мечт словами НЕТ — только фото и фраза. */
 function roundRectPath(ctx, x, y, w, h, r) {
   ctx.beginPath();
   ctx.moveTo(x + r, y);
@@ -999,7 +1072,7 @@ function roundRectPath(ctx, x, y, w, h, r) {
 
 function drawTile(ctx, img, x, y, w, h) {
   ctx.save();
-  roundRectPath(ctx, x, y, w, h, 26);
+  roundRectPath(ctx, x, y, w, h, 18);
   ctx.clip();
   if (img) {
     var scale = Math.max(w / img.width, h / img.height);
@@ -1011,10 +1084,6 @@ function drawTile(ctx, img, x, y, w, h) {
     ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
   }
   ctx.restore();
-  ctx.strokeStyle = 'rgba(184,145,47,0.65)';
-  ctx.lineWidth = 3;
-  roundRectPath(ctx, x, y, w, h, 26);
-  ctx.stroke();
 }
 
 function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxY) {
@@ -1035,87 +1104,68 @@ function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxY) {
   return y;
 }
 
+/* Мозаичная сетка в стиле референса: плитки разных размеров на весь холст 1080×1920.
+   Координаты заданы долями ширины/высоты, пробелы между плитками — 10px. */
+var MOSAIC_TILES = [
+  {x:0.00, y:0.00, w:0.30, h:0.16}, {x:0.305, y:0.00, w:0.24, h:0.13},
+  {x:0.55, y:0.00, w:0.24, h:0.13}, {x:0.795, y:0.00, w:0.205, h:0.20},
+  {x:0.00, y:0.165, w:0.30, h:0.17}, {x:0.305, y:0.135, w:0.24, h:0.20},
+  {x:0.55, y:0.135, w:0.24, h:0.20}, {x:0.795, y:0.205, w:0.205, h:0.15},
+  {x:0.00, y:0.34, w:0.24, h:0.18}, {x:0.245, y:0.34, w:0.28, h:0.14},
+  {x:0.53, y:0.34, w:0.26, h:0.18}, {x:0.795, y:0.36, w:0.205, h:0.19},
+  {x:0.00, y:0.525, w:0.24, h:0.18}, {x:0.245, y:0.485, w:0.28, h:0.22},
+  {x:0.53, y:0.525, w:0.26, h:0.18}, {x:0.795, y:0.555, w:0.205, h:0.16},
+  {x:0.00, y:0.71, w:0.30, h:0.18}, {x:0.305, y:0.71, w:0.24, h:0.14},
+  {x:0.55, y:0.71, w:0.24, h:0.14}, {x:0.795, y:0.72, w:0.205, h:0.16},
+  {x:0.00, y:0.895, w:0.30, h:0.105}, {x:0.305, y:0.855, w:0.24, h:0.145},
+  {x:0.55, y:0.855, w:0.24, h:0.145}, {x:0.795, y:0.885, w:0.205, h:0.115}
+];
+
 function generateCollage(payload, fetchedImgs, userImgs) {
   var canvas = els.canvas;
   var W = canvas.width, H = canvas.height;
   var ctx = canvas.getContext('2d');
 
-  ctx.fillStyle = '#f7f0e1';
+  /* фон между плитками — тёплый кремовый, как поля на референсе */
+  ctx.fillStyle = '#f3ead8';
   ctx.fillRect(0, 0, W, H);
 
-  /* шапка */
-  ctx.fillStyle = '#6e1423';
-  ctx.fillRect(0, 0, W, 300);
-  ctx.textAlign = 'center';
-  ctx.fillStyle = '#e9c46a';
-  ctx.font = 'italic 700 88px Georgia, "Times New Roman", serif';
-  ctx.fillText('Dreams 2027', W / 2, 140);
+  /* Свои фото человека — в приоритет, стоковые по желаниям добирают сетку до 24 плиток */
+  var tiles = userImgs.concat(fetchedImgs).slice(0, MOSAIC_TILES.length);
+  var gap = 10;
+  for (var i = 0; i < MOSAIC_TILES.length; i++) {
+    var t = MOSAIC_TILES[i];
+    drawTile(ctx, tiles[i] || null,
+      t.x * W + gap / 2, t.y * H + gap / 2,
+      t.w * W - gap, t.h * H - gap);
+  }
+
+  /* белая карточка с цитатой в центре — как на референсе */
+  var cardW = Math.round(W * 0.52), cardH = Math.round(H * 0.20);
+  var cardX = Math.round((W - cardW) / 2), cardY = Math.round(H * 0.42);
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,0.22)';
+  ctx.shadowBlur = 36;
+  ctx.shadowOffsetY = 10;
   ctx.fillStyle = '#ffffff';
-  ctx.font = 'italic 42px Georgia, "Times New Roman", serif';
-  ctx.fillText('Wish Your Dreams Come True', W / 2, 210);
-  ctx.strokeStyle = 'rgba(233,196,106,0.9)';
-  ctx.lineWidth = 4;
-  ctx.beginPath(); ctx.moveTo(W / 2 - 150, 248); ctx.lineTo(W / 2 + 150, 248); ctx.stroke();
-
-  /* коллаж: сначала свои фото человека, потом фото по сферам желаний */
-  var tiles = userImgs.concat(fetchedImgs).slice(0, 6);
-  while (tiles.length < 6) tiles.push(null);
-  var areaX = 48, areaY = 340, areaW = W - 96, areaH = 880, gap = 16;
-  var tileW = (areaW - gap) / 2, tileH = (areaH - gap * 2) / 3;
-  for (var i = 0; i < 6; i++) {
-    var col = i % 2, row = Math.floor(i / 2);
-    drawTile(ctx, tiles[i], areaX + col * (tileW + gap), areaY + row * (tileH + gap), tileW, tileH);
-  }
-
-  /* нижняя панель: цитата года + мечты */
-  var panelX = 48, panelY = 1252, panelW = W - 96, panelH = 600;
-  ctx.fillStyle = '#fffdf8';
-  roundRectPath(ctx, panelX, panelY, panelW, panelH, 36);
+  roundRectPath(ctx, cardX, cardY, cardW, cardH, 10);
   ctx.fill();
-  ctx.strokeStyle = '#b8912f';
-  ctx.lineWidth = 4;
-  roundRectPath(ctx, panelX, panelY, panelW, panelH, 36);
-  ctx.stroke();
+  ctx.restore();
 
-  var innerX = panelX + 64, innerW = panelW - 128;
-  var y = panelY + 78;
+  ctx.textAlign = 'center';
   ctx.fillStyle = '#6e1423';
-  ctx.font = '700 34px Arial, sans-serif';
-  ctx.fillText('✦ Ф Р А З А   Г О Д А ✦', W / 2, y);
-  y += 64;
-  ctx.fillStyle = '#7a1f2b';
-  ctx.font = 'italic 600 46px Georgia, serif';
-  y = wrapText(ctx, payload.quote, W / 2, y, innerW, 62, panelY + 300);
+  ctx.font = '700 72px Georgia, serif';
+  ctx.fillText('”', cardX + cardW - 78, cardY + 92);
 
-  y += 26;
-  ctx.fillStyle = '#b8912f';
-  ctx.font = '700 40px Arial, sans-serif';
-  ctx.fillText('Мои мечты', W / 2, y);
-  y += 58;
-  ctx.fillStyle = '#33241a';
-  ctx.font = '40px Arial, sans-serif';
-
-  var sphereLines = [
-    payload.love ? 'Любовь: ' + payload.love : '',
-    payload.health ? 'Здоровье: ' + payload.health : '',
-    payload.finances ? 'Финансы: ' + payload.finances : '',
-    payload.environment ? 'Окружение и дом: ' + payload.environment : '',
-    payload.family ? 'Семья: ' + payload.family : ''
-  ].filter(Boolean);
-
-  if (sphereLines.length) {
-    for (var s = 0; s < sphereLines.length; s++) {
-      if (y > panelY + panelH - 90) break;
-      y = wrapText(ctx, sphereLines[s], W / 2, y, innerW, 54, panelY + panelH - 70);
-      y += 14;
-    }
-  } else {
-    y = wrapText(ctx, payload.dreams_text, W / 2, y, innerW, 58, panelY + panelH - 70);
-  }
+  var quoteText = String(payload.quote || '').trim();
+  var qSize = quoteText.length > 90 ? 40 : (quoteText.length > 55 ? 46 : 52);
+  ctx.fillStyle = '#6e1423';
+  ctx.font = '700 ' + qSize + 'px Georgia, "Times New Roman", serif';
+  wrapText(ctx, quoteText, cardX + cardW / 2, cardY + 118, cardW - 110, qSize + 14, cardY + cardH - 46);
 
   ctx.fillStyle = '#b8912f';
-  ctx.font = 'italic 34px Georgia, serif';
-  ctx.fillText('may your dreams come true · 2027', W / 2, H - 36);
+  ctx.font = 'italic 600 34px Georgia, serif';
+  ctx.fillText('Dreams 2027', cardX + cardW / 2, cardY + cardH - 34);
 
   return canvas.toDataURL('image/png');
 }
@@ -1136,7 +1186,8 @@ document.getElementById('dreamsForm').addEventListener('submit', function (ev) {
 
   var userImgPromises = state.photos.map(function (url) { return loadImage(url); });
 
-  Promise.all([fetchCollageImages(), Promise.all(userImgPromises)])
+  var neededStock = Math.max(0, MOSAIC_TILES.length - state.photos.length);
+  Promise.all([fetchCollageImages(neededStock), Promise.all(userImgPromises)])
     .then(function (results) {
       var dataUrl = generateCollage(payload, results[0], results[1].filter(Boolean));
       els.previewImg.src = dataUrl;
