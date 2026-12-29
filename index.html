@@ -205,7 +205,7 @@
   .btn-next:disabled{opacity:.5}
   .btn-wide{width:100%;margin-top:20px;padding:16px!important;font-size:16px!important;border-radius:14px!important}
   /* единая кнопка перехода между разделами: не мелкая и не огромная */
-  .btn-action{flex:0 0 200px!important;max-width:200px;padding:15px 10px!important;font-size:16px!important;border-radius:14px!important;min-height:52px;margin-left:auto}
+  .btn-action{flex:0 0 168px!important;max-width:168px;padding:13px 8px!important;font-size:14.5px!important;border-radius:14px!important;min-height:50px;margin-left:auto;white-space:nowrap}
   .btn-action-single{margin-left:0;margin-right:auto}
 
   /* шапка после первого экрана скрывается — сразу идёт продолжение формы */
@@ -293,7 +293,7 @@
     </div>
     <div class="sparkles" aria-hidden="true"><span>✦</span><span>✦</span><span>✦</span></div>
     <p class="full-name">Wish Your Dreams Come True</p>
-    <p class="subtitle">Запишите свои мечты на 2027 год и получите элегантные обои-коллаж для телефона. Если укажете email — 31 декабря 2027 пришлём письмо с этими мечтами 💌</p>
+    <p class="subtitle">Запишите свои мечты на 2027 год и получите красивый коллаж-обои для телефона. Если укажете email — 31 декабря 2027 пришлём письмо с этими мечтами 💌</p>
     <p class="journey">✨ Правила &nbsp;·&nbsp; 🌿 Прошлый год &nbsp;·&nbsp; 💭 Мечты &nbsp;·&nbsp; 🧭 Сферы &nbsp;·&nbsp; 💌 Письмо и коллаж</p>
   </div>
 
@@ -342,7 +342,11 @@
         <li><span class="num">IV</span><span><b>Желание может быть чётким или абстрактным.</b> Чёткое — назовите конкретно: квартира, сумма, поездка. Абстрактное — опишите своё состояние в момент получения желаемого: спокойствие, лёгкость, радость, тепло рядом с близкими.</span></li>
         <li><span class="num">V</span><span><b>Пишите от себя и по-доброму.</b> Своими словами, без «надо» и критики. Одно желание — одна мысль: так его легче представить и легче запомнить.</span></li>
       </ol>
-      <button type="button" class="btn-next nav-next btn-action btn-action-single">🌟 Вспомним 2026</button>
+      <div class="nav" style="margin-top:22px">
+        <button type="button" class="btn-next" id="toPastBtn" style="flex:1;padding:16px;border-radius:14px;font-size:17px;font-weight:800">🌟 Вспомним 2026</button>
+        <button type="button" class="btn-next" id="skipPastBtn" style="flex:1;padding:16px;border-radius:14px;font-size:17px;font-weight:800">💭 Сразу к мечтам</button>
+      </div>
+      <div class="optional-note" style="text-align:center">🌿 «Вспомним 2026» — короткий приятный тест про прошлый год. Не хочется? Нажмите «Сразу к мечтам» — это нормально.</div>
     </section>
 
     <!-- ТЕСТ ПО ПРОШЛОМУ ГОДУ -->
@@ -651,7 +655,7 @@ if (tg) { tg.ready(); tg.expand(); }
   }
 })();
 
-var state = { step: 0, mode: 'free', formOpen: null, submitting: false, photos: [] };
+var state = { step: 0, mode: 'free', formOpen: null, submitting: false, photos: [], skipPast: false };
 
 var els = {
   dreamsText: document.getElementById('dreamsText'),
@@ -685,12 +689,14 @@ var els = {
   quoteCustom: document.getElementById('quoteCustom')
 };
 
-/* Порядок экранов: Правила → Прошлый год (5) → Выбор способа мечт →
+/* Порядок экранов: Правила → (по желанию) Прошлый год (5) → Выбор способа мечт →
    (свободный текст ИЛИ сферы по выбранному режиму) → Письмо/коллаж.
    Режимы взаимоисключающие: при выборе сфер свободный текст очищается и не отправляется. */
 function screensList() {
   var list = [document.getElementById('screenRules')];
-  list = list.concat(Array.prototype.slice.call(document.querySelectorAll('#pastScreens .screen')));
+  if (!state.skipPast) {
+    list = list.concat(Array.prototype.slice.call(document.querySelectorAll('#pastScreens .screen')));
+  }
   list.push(document.getElementById('screenChoice'));
   if (state.mode === 'spheres') {
     list = list.concat(Array.prototype.slice.call(document.querySelectorAll('#sphereScreens .screen')));
@@ -782,6 +788,20 @@ function chooseMode(mode) {
 }
 document.getElementById('choiceFreeBtn').addEventListener('click', function () { chooseMode('free'); });
 document.getElementById('choiceSpheresBtn').addEventListener('click', function () { chooseMode('spheres'); });
+
+/* Первый экран: вспомнить 2026 (по желанию) или сразу к мечтам */
+document.getElementById('toPastBtn').addEventListener('click', function () {
+  state.skipPast = false;
+  hideStatus();
+  state.step++;
+  showStep();
+});
+document.getElementById('skipPastBtn').addEventListener('click', function () {
+  state.skipPast = true;
+  hideStatus();
+  state.step++;
+  showStep();
+});
 
 document.querySelectorAll('.nav-next').forEach(function (btn) {
   btn.addEventListener('click', function () {
@@ -919,7 +939,21 @@ var QUOTES = [
   'Я иду к своей мечте.',
   'Счастье рядом.',
   'Удача со мной.',
-  'Всё будет хорошо.'
+  'Всё будет хорошо.',
+  'Шаг за шагом — к мечте.',
+  'Я достойна самого лучшего.',
+  'Мой 2027 будет ярким.',
+  'Dream it. Believe it. Live it.',
+  '2027 is my year.',
+  'Everything will work out.',
+  'I believe in myself.',
+  'My dreams are coming true.',
+  'This is my year to shine.',
+  'I am becoming who I want to be.',
+  'Luck is on my side.',
+  'I can do this.',
+  'The best is yet to come.',
+  'Small steps, big dreams.'
 ];
 function pickQuote(text) {
   var s = String(text || '');
@@ -935,13 +969,23 @@ QUOTES.forEach(function (q) {
   opt.textContent = '«' + q + '»';
   els.quoteSelect.appendChild(opt);
 });
-/* если человек начал писать свою фразу — сбрасываем выбор из списка и наоборот */
+/* Правила выбора цитаты:
+   — выбрана готовая из списка (или «без цитаты») → поле своей фразы блокируется;
+   — человек выбрал «своя фраза» → поле разблокируется, список сбрасывается. */
+function syncQuoteFields() {
+  var v = els.quoteSelect.value;
+  var hasReady = v !== '';
+  els.quoteCustom.disabled = hasReady;
+  els.quoteCustom.placeholder = hasReady
+    ? 'Свою фразу можно написать, только выбрав пункт «своя фраза» в списке выше'
+    : 'Или напишите свою фразу для центра коллажа…';
+  if (hasReady) els.quoteCustom.value = '';
+}
+els.quoteSelect.addEventListener('change', syncQuoteFields);
 els.quoteCustom.addEventListener('input', function () {
   if (els.quoteCustom.value.trim()) els.quoteSelect.value = '';
 });
-els.quoteSelect.addEventListener('change', function () {
-  if (els.quoteSelect.value) els.quoteCustom.value = '';
-});
+syncQuoteFields();
 
 function collectPayload() {
   var spheresMode = state.mode === 'spheres';
@@ -1078,25 +1122,28 @@ function shuffleArr(arr) {
 }
 
 function fetchCollageImages(count, dreamsText) {
-  /* 1) Фото по словам из желаний (машина, беременность, спорт и т.д.) —
-        из THEME_PHOTOS, без ожидания сети и без ключа.
-     2) Если задан Pexels-ключ в GAS — добавляем фото по тем же запросам.
-     3) Остаток сетки добирает общий список FALLBACK_PHOTOS_FRONT. */
+  /* Точность важнее плотности: на одно желание — 1–2 картинки по его словам.
+     «Машина» → 1–2 фото машины, а не восемь подряд. Общие фото (горы, лес)
+     НЕ подмешиваем впритык — пустые плитки зальёт градиент, это лучше,
+     чем чужие случайные картинки. Свои фото человека идут отдельно, первыми.
+     1) Тематические фото из THEME_PHOTOS по словам желаний.
+     2) Если задан Pexels-ключ в GAS — по 1 фото на тему оттуда же. */
   var seen = {};
   var urls = [];
   function pushUrl(u) {
     if (u && !seen[u]) { seen[u] = true; urls.push(u); }
   }
   var themes = detectThemes(dreamsText);
+  /* не больше 6 тем, чтобы коллаж не превращался в винегрет */
+  themes = themes.slice(0, 6);
   themes.forEach(function (theme) {
-    shuffleArr(THEME_PHOTOS[theme] || []).forEach(pushUrl);
+    shuffleArr(THEME_PHOTOS[theme] || []).slice(0, 2).forEach(pushUrl);
   });
   var queries = themes.map(function (theme) { return THEME_QUERIES[theme]; }).filter(Boolean);
   var pexelsPromises = queries.map(function (q) {
-    return fetchPhotoUrl(q).then(function (url) { if (url) pushUrl(url); });
+    return fetchPhotoUrl(q).then(function (url) { if (url && urls.length < count) pushUrl(url); });
   });
   return Promise.all(pexelsPromises).then(function () {
-    shuffleArr(FALLBACK_PHOTOS_FRONT).forEach(pushUrl);
     var chosen = urls.slice(0, count);
     return Promise.all(chosen.map(loadImage));
   }).then(function (imgs) {
