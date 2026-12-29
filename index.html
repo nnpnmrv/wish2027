@@ -10,7 +10,7 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
   :root{
-    --cream:#f7f0e1; --cream2:#fdf9f0; --ink:#33241a;
+    --cream:#f7f0e1; --ink:#33241a;
     --burgundy:#6e1423; --burgundy2:#8a2432; --gold:#b8912f; --gold-light:#d9b45b;
     --muted:#7d6a58; --line:#e0cfab; --error:#a4133c;
   }
@@ -24,7 +24,6 @@
   }
   .wrap{max-width:560px;margin:0 auto;padding-top:0;position:relative;z-index:1}
 
-  /* падающий снег */
   .snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
   .snow span{position:absolute;top:-24px;animation:snowFall linear infinite;will-change:transform}
   @keyframes snowFall{
@@ -33,7 +32,6 @@
     100%{transform:translate3d(-8px,108vh,0) rotate(340deg)}
   }
 
-  /* висячее украшение — качается как маятник */
   .ornament{display:flex;flex-direction:column;align-items:center;margin:0 auto;transform-origin:top center;animation:ornamentSwing 4.2s ease-in-out infinite}
   @keyframes ornamentSwing{0%,100%{transform:rotate(2.4deg)}50%{transform:rotate(-2.4deg)}}
   .ornament .string{width:2px;height:58px;background:var(--burgundy)}
@@ -47,38 +45,43 @@
 
   .head{text-align:center;margin-top:14px}
   .badge{
-    display:inline-block;padding:7px 16px;border-radius:999px;margin-bottom:12px;
+    display:inline-block;padding:7px 16px;border-radius:999px;margin-bottom:10px;
     border:1px solid var(--gold);color:var(--burgundy);background:rgba(255,255,255,.55);
     font-size:11px;font-weight:800;letter-spacing:2.6px;text-transform:uppercase;
   }
-  /* БЫСТРАЯ анимация заголовка: каждые ~0,65 сек меняется шрифт (20 вариантов),
-     цвет, курсив, размер и свечение. Классы tf0..tf19 выставляет JS по кругу. */
+  /* Фиксированная высота заголовка: шрифты меняются быстро, но экран НЕ прыгает.
+     Размер меняется через transform: scale() — он не влияет на вёрстку. */
+  .title-box{
+    height:84px;display:flex;align-items:center;justify-content:center;
+    overflow:hidden;margin:0 -8px;
+  }
   h1{
     font-family:"Playfair Display",Georgia,serif;font-weight:800;
-    font-size:52px;line-height:1.05;margin:0;color:var(--burgundy);letter-spacing:.5px;
-    min-height:1.15em;transition:color .18s ease, font-size .18s ease, letter-spacing .18s ease, text-shadow .18s ease;
+    font-size:46px;line-height:1.1;margin:0;color:var(--burgundy);letter-spacing:.5px;
+    white-space:nowrap;transform-origin:center center;
+    transition:color .18s ease, transform .18s ease, letter-spacing .18s ease, text-shadow .18s ease;
   }
   h1 .year{color:var(--ink);transition:color .18s ease}
-  h1.tf0{font-family:"Playfair Display",Georgia,serif;font-weight:800;font-style:normal;font-size:52px;color:#6e1423;letter-spacing:.5px;text-shadow:0 2px 14px rgba(184,145,47,.25)}
-  h1.tf1{font-family:"Great Vibes",cursive;font-weight:400;font-style:normal;font-size:64px;color:#8a2432;letter-spacing:1px;text-shadow:0 2px 16px rgba(184,145,47,.35)}
-  h1.tf2{font-family:"Dancing Script",cursive;font-weight:700;font-style:normal;font-size:58px;color:#b8912f;letter-spacing:.5px;text-shadow:0 2px 12px rgba(110,20,35,.25)}
-  h1.tf3{font-family:"Alex Brush",cursive;font-weight:400;font-style:normal;font-size:62px;color:#6e1423;letter-spacing:1px;text-shadow:0 2px 14px rgba(184,145,47,.3)}
-  h1.tf4{font-family:"Allura",cursive;font-weight:400;font-style:normal;font-size:66px;color:#a4133c;letter-spacing:1px;text-shadow:0 2px 16px rgba(184,145,47,.35)}
-  h1.tf5{font-family:"Pacifico",cursive;font-weight:400;font-style:normal;font-size:50px;color:#8a2432;letter-spacing:.5px;text-shadow:0 3px 12px rgba(184,145,47,.3)}
-  h1.tf6{font-family:"Lobster",cursive;font-weight:400;font-style:normal;font-size:54px;color:#6e1423;letter-spacing:.5px;text-shadow:0 3px 14px rgba(184,145,47,.28)}
-  h1.tf7{font-family:"Caveat",cursive;font-weight:700;font-style:normal;font-size:62px;color:#b8912f;letter-spacing:.5px;text-shadow:0 2px 12px rgba(110,20,35,.22)}
-  h1.tf8{font-family:"Marck Script",cursive;font-weight:400;font-style:normal;font-size:56px;color:#8a2432;letter-spacing:.5px;text-shadow:0 2px 14px rgba(184,145,47,.3)}
-  h1.tf9{font-family:"Bad Script",cursive;font-weight:400;font-style:normal;font-size:54px;color:#6e1423;letter-spacing:.5px;text-shadow:0 2px 12px rgba(184,145,47,.25)}
-  h1.tf10{font-family:"EB Garamond",Georgia,serif;font-weight:600;font-style:italic;font-size:56px;color:#7a1f2b;letter-spacing:1px;text-shadow:0 2px 14px rgba(184,145,47,.3)}
-  h1.tf11{font-family:"Merriweather",Georgia,serif;font-weight:900;font-style:normal;font-size:48px;color:#6e1423;letter-spacing:.5px;text-shadow:0 3px 12px rgba(184,145,47,.25)}
-  h1.tf12{font-family:"Cinzel",Georgia,serif;font-weight:900;font-style:normal;font-size:50px;color:#8a6d1f;letter-spacing:3px;text-shadow:0 2px 16px rgba(110,20,35,.25)}
-  h1.tf13{font-family:"Marcellus",Georgia,serif;font-weight:400;font-style:normal;font-size:54px;color:#6e1423;letter-spacing:2px;text-shadow:0 2px 14px rgba(184,145,47,.28)}
-  h1.tf14{font-family:"Forum",Georgia,serif;font-weight:400;font-style:normal;font-size:56px;color:#a4133c;letter-spacing:2px;text-shadow:0 2px 14px rgba(184,145,47,.3)}
-  h1.tf15{font-family:"Cormorant SC",Georgia,serif;font-weight:700;font-style:normal;font-size:52px;color:#6e1423;letter-spacing:2px;text-shadow:0 2px 16px rgba(184,145,47,.32)}
-  h1.tf16{font-family:"Playfair Display SC",Georgia,serif;font-weight:900;font-style:normal;font-size:48px;color:#8a2432;letter-spacing:1.5px;text-shadow:0 3px 14px rgba(184,145,47,.3)}
-  h1.tf17{font-family:"PT Serif",Georgia,serif;font-weight:700;font-style:italic;font-size:52px;color:#b8912f;letter-spacing:.5px;text-shadow:0 2px 14px rgba(110,20,35,.25)}
-  h1.tf18{font-family:"PT Sans Narrow",Arial,sans-serif;font-weight:700;font-style:normal;font-size:56px;color:#6e1423;letter-spacing:3px;text-shadow:0 2px 12px rgba(184,145,47,.25)}
-  h1.tf19{font-family:"Rubik Mono One",monospace;font-weight:400;font-style:normal;font-size:42px;color:#8a2432;letter-spacing:1px;text-shadow:0 3px 14px rgba(184,145,47,.3)}
+  h1.tf0{font-family:"Playfair Display",Georgia,serif;font-weight:800;font-style:normal;color:#6e1423;letter-spacing:.5px;transform:scale(1);text-shadow:0 2px 14px rgba(184,145,47,.25)}
+  h1.tf1{font-family:"Great Vibes",cursive;font-weight:400;font-style:normal;color:#8a2432;letter-spacing:1px;transform:scale(1.12);text-shadow:0 2px 16px rgba(184,145,47,.35)}
+  h1.tf2{font-family:"Dancing Script",cursive;font-weight:700;font-style:normal;color:#b8912f;letter-spacing:.5px;transform:scale(1.06);text-shadow:0 2px 12px rgba(110,20,35,.25)}
+  h1.tf3{font-family:"Alex Brush",cursive;font-weight:400;font-style:normal;color:#6e1423;letter-spacing:1px;transform:scale(1.1);text-shadow:0 2px 14px rgba(184,145,47,.3)}
+  h1.tf4{font-family:"Allura",cursive;font-weight:400;font-style:normal;color:#a4133c;letter-spacing:1px;transform:scale(1.14);text-shadow:0 2px 16px rgba(184,145,47,.35)}
+  h1.tf5{font-family:"Pacifico",cursive;font-weight:400;font-style:normal;color:#8a2432;letter-spacing:.5px;transform:scale(.94);text-shadow:0 3px 12px rgba(184,145,47,.3)}
+  h1.tf6{font-family:"Lobster",cursive;font-weight:400;font-style:normal;color:#6e1423;letter-spacing:.5px;transform:scale(1);text-shadow:0 3px 14px rgba(184,145,47,.28)}
+  h1.tf7{font-family:"Caveat",cursive;font-weight:700;font-style:normal;color:#b8912f;letter-spacing:.5px;transform:scale(1.08);text-shadow:0 2px 12px rgba(110,20,35,.22)}
+  h1.tf8{font-family:"Marck Script",cursive;font-weight:400;font-style:normal;color:#8a2432;letter-spacing:.5px;transform:scale(1.02);text-shadow:0 2px 14px rgba(184,145,47,.3)}
+  h1.tf9{font-family:"Bad Script",cursive;font-weight:400;font-style:normal;color:#6e1423;letter-spacing:.5px;transform:scale(1);text-shadow:0 2px 12px rgba(184,145,47,.25)}
+  h1.tf10{font-family:"EB Garamond",Georgia,serif;font-weight:600;font-style:italic;color:#7a1f2b;letter-spacing:1px;transform:scale(1.04);text-shadow:0 2px 14px rgba(184,145,47,.3)}
+  h1.tf11{font-family:"Merriweather",Georgia,serif;font-weight:900;font-style:normal;color:#6e1423;letter-spacing:.5px;transform:scale(.96);text-shadow:0 3px 12px rgba(184,145,47,.25)}
+  h1.tf12{font-family:"Cinzel",Georgia,serif;font-weight:900;font-style:normal;color:#8a6d1f;letter-spacing:3px;transform:scale(.94);text-shadow:0 2px 16px rgba(110,20,35,.25)}
+  h1.tf13{font-family:"Marcellus",Georgia,serif;font-weight:400;font-style:normal;color:#6e1423;letter-spacing:2px;transform:scale(1);text-shadow:0 2px 14px rgba(184,145,47,.28)}
+  h1.tf14{font-family:"Forum",Georgia,serif;font-weight:400;font-style:normal;color:#a4133c;letter-spacing:2px;transform:scale(1.02);text-shadow:0 2px 14px rgba(184,145,47,.3)}
+  h1.tf15{font-family:"Cormorant SC",Georgia,serif;font-weight:700;font-style:normal;color:#6e1423;letter-spacing:2px;transform:scale(1);text-shadow:0 2px 16px rgba(184,145,47,.32)}
+  h1.tf16{font-family:"Playfair Display SC",Georgia,serif;font-weight:900;font-style:normal;color:#8a2432;letter-spacing:1.5px;transform:scale(.94);text-shadow:0 3px 14px rgba(184,145,47,.3)}
+  h1.tf17{font-family:"PT Serif",Georgia,serif;font-weight:700;font-style:italic;color:#b8912f;letter-spacing:.5px;transform:scale(1);text-shadow:0 2px 14px rgba(110,20,35,.25)}
+  h1.tf18{font-family:"PT Sans Narrow",Arial,sans-serif;font-weight:700;font-style:normal;color:#6e1423;letter-spacing:3px;transform:scale(1.02);text-shadow:0 2px 12px rgba(184,145,47,.25)}
+  h1.tf19{font-family:"Rubik Mono One",monospace;font-weight:400;font-style:normal;color:#8a2432;letter-spacing:1px;transform:scale(.8);text-shadow:0 3px 14px rgba(184,145,47,.3)}
   h1.tf0 .year{color:#33241a} h1.tf1 .year{color:#b8912f} h1.tf2 .year{color:#6e1423}
   h1.tf3 .year{color:#b8912f} h1.tf4 .year{color:#6e1423} h1.tf5 .year{color:#b8912f}
   h1.tf6 .year{color:#b8912f} h1.tf7 .year{color:#6e1423} h1.tf8 .year{color:#b8912f}
@@ -86,26 +89,29 @@
   h1.tf12 .year{color:#6e1423} h1.tf13 .year{color:#b8912f} h1.tf14 .year{color:#6e1423}
   h1.tf15 .year{color:#b8912f} h1.tf16 .year{color:#b8912f} h1.tf17 .year{color:#6e1423}
   h1.tf18 .year{color:#b8912f} h1.tf19 .year{color:#b8912f}
-  .sparkles{text-align:center;color:var(--gold);font-size:15px;letter-spacing:14px;margin-top:2px}
+  .sparkles{text-align:center;color:var(--gold);font-size:15px;letter-spacing:14px;margin-top:0}
   .sparkles span{display:inline-block;animation:sparkleTwinkle 2.2s ease-in-out infinite}
   .sparkles span:nth-child(2){animation-delay:.7s}
   .sparkles span:nth-child(3){animation-delay:1.4s}
   @keyframes sparkleTwinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
   .full-name{
     font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;
-    font-size:21px;color:var(--gold);margin:6px 0 0;letter-spacing:.4px;
+    font-size:21px;color:var(--gold);margin:4px 0 0;letter-spacing:.4px;
   }
-  .subtitle{color:var(--muted);font-size:14.5px;line-height:1.6;margin:12px auto 0;max-width:450px}
+  .subtitle{color:var(--muted);font-size:14.5px;line-height:1.6;margin:10px auto 0;max-width:450px}
+  .journey{
+    text-align:center;color:var(--burgundy);font-size:12.5px;font-weight:700;letter-spacing:.4px;
+    margin:14px 0 2px;line-height:1.7;
+  }
+  .journey span{white-space:nowrap}
 
-  /* рваная лента как на мудборде */
   .torn{
-    margin:22px -6px 20px;background:var(--burgundy);color:#f7ead0;text-align:center;
+    margin:16px -6px 18px;background:var(--burgundy);color:#f7ead0;text-align:center;
     font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:19px;letter-spacing:1px;
     padding:13px 10px 15px;
     clip-path:polygon(0 18%,3% 8%,7% 20%,12% 6%,18% 18%,24% 8%,30% 20%,37% 7%,44% 18%,50% 9%,57% 20%,63% 7%,70% 18%,76% 9%,83% 20%,89% 7%,95% 18%,100% 10%,100% 84%,96% 94%,90% 82%,84% 95%,77% 83%,70% 94%,63% 82%,56% 95%,49% 83%,42% 94%,35% 82%,28% 95%,21% 83%,14% 94%,8% 82%,3% 93%,0 85%);
   }
 
-  /* ёлка с мигающими огоньками */
   .tree-wrap{display:flex;justify-content:center;margin:2px 0 4px;transform-origin:50% 100%;animation:treeSway 5s ease-in-out infinite}
   @keyframes treeSway{0%,100%{transform:rotate(-.8deg)}50%{transform:rotate(.8deg)}}
   .tree-star{transform-origin:110px 20px;animation:starPulse 1.8s ease-in-out infinite}
@@ -117,28 +123,6 @@
   .garland{stroke-dasharray:6 5;animation:garlandFlow 3s linear infinite}
   @keyframes garlandFlow{to{stroke-dashoffset:-22}}
 
-  /* правила желаний */
-  .rules{
-    background:rgba(255,253,247,.96);border:1px solid var(--line);border-top:4px solid var(--burgundy);
-    border-radius:20px;padding:20px 18px 10px;margin:14px 0 18px;
-    box-shadow:0 12px 32px rgba(110,20,35,.10);
-  }
-  .rules h3{
-    font-family:"Playfair Display",Georgia,serif;font-size:23px;font-weight:800;
-    color:var(--burgundy);margin:0;text-align:center;
-  }
-  .rules h3 .en{
-    display:block;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;
-    font-size:15px;color:var(--gold);letter-spacing:2.5px;text-transform:uppercase;margin-top:2px;
-  }
-  .rules ol{list-style:none;margin:14px 0 4px;padding:0}
-  .rules li{display:flex;gap:12px;margin:0 0 13px;font-size:14px;line-height:1.6;color:#5c4a33}
-  .rules .num{
-    font-family:"Playfair Display",Georgia,serif;font-weight:800;color:var(--gold);
-    font-size:17px;flex:0 0 28px;text-align:center;padding-top:1px;
-  }
-  .rules b{color:var(--burgundy)}
-
   .banner{
     display:none;border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:14px;line-height:1.5;
     background:#fff;border:1px solid var(--line);color:var(--ink);
@@ -146,26 +130,15 @@
   .banner.show{display:block}
   .banner.closed{border-color:#c98a94;color:var(--error)}
 
-  .mode-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
-  .mode-card{
-    text-align:left;padding:17px 14px;border-radius:18px;cursor:pointer;font-family:inherit;
-    background:rgba(255,253,247,.9);border:1.5px solid var(--line);color:var(--ink);
-    box-shadow:0 8px 22px rgba(110,20,35,.08);transition:border-color .2s, box-shadow .2s;
-  }
-  .mode-card.active{border-color:var(--burgundy);box-shadow:0 10px 26px rgba(110,20,35,.18)}
-  .mode-card .mc-kicker{display:block;font-size:10.5px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
-  .mode-card .mc-title{display:block;font-family:"Playfair Display",Georgia,serif;font-size:19px;font-weight:800;color:var(--burgundy);margin-bottom:6px}
-  .mode-card .mc-desc{display:block;font-size:12.5px;line-height:1.5;color:var(--muted)}
-
   .status{display:none;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.5;margin-bottom:14px;background:#fff;border:1px solid var(--line)}
   .status.show{display:block}
   .status.ok{border-color:#7ba05b;background:#f4f8ec}
   .status.err{border-color:#c98a94;background:#fbeeee;color:var(--error)}
   .status.info{border-color:var(--line)}
 
-  .progress-head{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted);margin:2px 2px 8px;letter-spacing:.4px}
+  .progress-head{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted);margin:8px 2px 8px;letter-spacing:.4px}
   .progress-head b{color:var(--burgundy)}
-  .progress-bar{height:7px;border-radius:99px;background:#e9dcbf;overflow:hidden;margin-bottom:18px}
+  .progress-bar{height:7px;border-radius:99px;background:#e9dcbf;overflow:hidden;margin-bottom:16px}
   .progress-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--burgundy));transition:width .35s ease}
 
   .screen{
@@ -192,6 +165,15 @@
   .hint-box ul{margin:6px 0 0;padding-left:18px}
   .hint-box li{margin:3px 0}
 
+  /* правила желаний — теперь отдельный первый экран */
+  .rules ol{list-style:none;margin:14px 0 4px;padding:0;text-align:left}
+  .rules li{display:flex;gap:12px;margin:0 0 13px;font-size:14px;line-height:1.6;color:#5c4a33}
+  .rules .num{
+    font-family:"Playfair Display",Georgia,serif;font-weight:800;color:var(--gold);
+    font-size:17px;flex:0 0 28px;text-align:center;padding-top:1px;
+  }
+  .rules b{color:var(--burgundy)}
+
   label.field-label{display:block;font-size:14px;font-weight:800;color:var(--burgundy);letter-spacing:.3px;margin:0 0 8px}
   textarea,input[type="email"]{
     width:100%;border-radius:14px;border:1.5px solid var(--line);
@@ -211,7 +193,8 @@
 
   .nav{display:flex;gap:10px;margin-top:20px}
   .nav button{flex:1;padding:15px;border-radius:14px;cursor:pointer;font-size:15.5px;font-weight:800;font-family:inherit}
-  .btn-back{background:#fff;color:var(--burgundy);border:1.5px solid var(--burgundy)!important;flex:0 0 38%!important}
+  .btn-back{background:#fff;color:var(--burgundy);border:1.5px solid var(--burgundy)!important;flex:0 0 34%!important}
+  .btn-skip{background:transparent;color:var(--muted);border:none!important;flex:0 0 auto!important;padding-left:4px!important;padding-right:4px!important;font-weight:700!important}
   .btn-next{background:var(--burgundy);color:#f9ecd2;border:none;box-shadow:0 10px 22px rgba(110,20,35,.3)}
   .btn-next:active{background:var(--burgundy2)}
   .btn-next:disabled{opacity:.5}
@@ -235,8 +218,20 @@
     font-size:13.5px;line-height:1.65;color:#5c4a33;background:#fffdf8;
     border:1px dashed var(--gold);border-radius:16px;padding:14px 16px;margin-top:16px;white-space:pre-wrap;
   }
+
+  /* загрузка своих фото для коллажа */
+  .photo-drop{
+    border:2px dashed var(--gold);border-radius:16px;padding:16px;text-align:center;
+    background:#fdf6e3;cursor:pointer;margin-top:6px;
+  }
+  .photo-drop:active{background:#f8ecd0}
+  .photo-drop .pd-title{font-weight:800;color:var(--burgundy);font-size:15px}
+  .photo-drop .pd-sub{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+  #photoPreview{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  #photoPreview img{width:64px;height:64px;object-fit:cover;border-radius:12px;border:2px solid var(--line)}
+
   .footer-note{text-align:center;margin-top:24px;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:16px;color:var(--gold)}
-  .goat-note{text-align:center;font-size:12.5px;color:var(--muted);margin-top:4px;letter-spacing:1.4px;text-transform:uppercase}
+  .year-note{text-align:center;font-size:12.5px;color:var(--muted);margin-top:4px;letter-spacing:3px}
 
   #result{display:none;margin-top:26px;text-align:center}
   #result.show{display:block}
@@ -253,7 +248,7 @@
   canvas{display:none}
 
   @media (prefers-reduced-motion: reduce){
-    .snow span,.ornament,h1,h1 .year,.sparkles span,.tree-wrap,.tree-star,.light-a,.light-b,.light-c,.garland{animation:none!important}
+    .snow span,.ornament,.sparkles span,.tree-wrap,.tree-star,.light-a,.light-b,.light-c,.garland{animation:none!important}
   }
 </style>
 </head>
@@ -266,13 +261,15 @@
 
   <div class="head">
     <span class="badge">New Year · 2027</span>
-    <h1 id="mainTitle">Dreams <span class="year">2027</span></h1>
+    <div class="title-box">
+      <h1 id="mainTitle" class="tf0">Dreams <span class="year">2027</span></h1>
+    </div>
     <div class="sparkles" aria-hidden="true"><span>✦</span><span>✦</span><span>✦</span></div>
     <p class="full-name">Wish Your Dreams Come True</p>
-    <p class="subtitle">Запишите свои мечты на 2027 год и получите элегантные обои-мудборд для телефона. Если укажете email — 31 декабря 2027 пришлём письмо с этими мечтами 💌</p>
+    <p class="subtitle">Запишите свои мечты на 2027 год и получите элегантные обои-коллаж для телефона. Если укажете email — 31 декабря 2027 пришлём письмо с этими мечтами 💌</p>
+    <p class="journey">✨ Правила &nbsp;·&nbsp; 🌿 Прошлый год &nbsp;·&nbsp; 💭 Мечты &nbsp;·&nbsp; 🧭 Сферы &nbsp;·&nbsp; 💌 Письмо и коллаж</p>
   </div>
 
-  <!-- ёлка с гирляндой -->
   <div class="tree-wrap" aria-hidden="true">
     <svg width="150" height="168" viewBox="0 0 220 250" role="img" aria-label="Новогодняя ёлка">
       <polygon class="tree-star" fill="#d9b45b" points="110,6 114.5,17.5 127,18 117,26 120.5,38 110,31 99.5,38 103,26 93,18 105.5,17.5"/>
@@ -298,44 +295,112 @@
 
   <div class="torn">happy new year · 2027</div>
 
-  <!-- правила желаний -->
-  <section class="rules" aria-label="Правила желаний">
-    <h3>Правила желаний<span class="en">How to Wish</span></h3>
-    <ol>
-      <li><span class="num">I</span><span><b>Пишите в настоящем времени.</b> Не «я хочу», а «у меня уже есть»: «У меня здоровая сияющая кожа», «Мы живём в светлой квартире». Так желание звучит как факт, а не как ожидание.</span></li>
-      <li><span class="num">II</span><span><b>Верьте, что желание исполнится.</b> Пишите так, будто вы уже в это поверили и не сомневаетесь. Вера — часть желания: она направляет ваши шаги лучше любых сомнений.</span></li>
-      <li><span class="num">III</span><span><b>Добавьте удачу — и свои старания.</b> Пусть сбудется то, в чём помогут везение и удача, а остальное вы сделаете сами. Желание — это не только «повезёт», это ещё и ваши собственные действия.</span></li>
-      <li><span class="num">IV</span><span><b>Желание может быть чётким или абстрактным.</b> Чёткое — назовите конкретно: квартира, сумма, поездка. Абстрактное — опишите своё состояние в момент получения желаемого: спокойствие, лёгкость, радость, тепло рядом с близкими.</span></li>
-      <li><span class="num">V</span><span><b>Пишите от себя и по-доброму.</b> Своими словами, без «надо» и критики. Одно желание — одна мысль: так его легче представить и легче запомнить.</span></li>
-    </ol>
-  </section>
-
   <div id="periodBanner" class="banner"></div>
   <div id="statusBox" class="status"></div>
 
-  <div class="mode-cards" role="tablist" aria-label="Способ заполнения">
-    <button type="button" class="mode-card active" id="modeFreeBtn">
-      <span class="mc-kicker">Free Text</span>
-      <span class="mc-title">Свободный текст</span>
-      <span class="mc-desc">Пишите одним потоком — как чувствуете. Для тех, у кого мечты уже в голове и хочется выплеснуть всё сразу.</span>
-    </button>
-    <button type="button" class="mode-card" id="modeSpheresBtn">
-      <span class="mc-kicker">By Spheres</span>
-      <span class="mc-title">По сферам · тест</span>
-      <span class="mc-desc">Пройдём по 5 сферам жизни по шагам, с вопросами-подсказками и примерами. Для тех, кто не знает, с чего начать.</span>
-    </button>
-  </div>
-
-  <div class="progress-head"><span id="stepLabel">Шаг 1 из 2</span><span id="stepHint"></span></div>
+  <div class="progress-head"><span id="stepLabel">Правила желаний</span><span id="stepHint">✨ с чего начнём</span></div>
   <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
 
   <form id="dreamsForm" novalidate>
 
-    <!-- СВОБОДНЫЙ ТЕКСТ -->
-    <section class="screen" id="screenFree">
+    <!-- 0. ПРАВИЛА ЖЕЛАНИЙ (первый экран, кнопка OK) -->
+    <section class="screen rules" id="screenRules">
       <div class="icon">✨</div>
-      <h2>Мои мечты<span class="en">My Dreams</span></h2>
-      <p class="help">Представьте вечер 31 декабря 2027 года. Что уже сбылось? Напишите так, будто это случилось — в настоящем времени.</p>
+      <h2>Правила желаний<span class="en">How to Wish</span></h2>
+      <p class="help">Прочтите — это займёт минуту. Дальше будет проще и приятнее писать свои мечты.</p>
+      <ol>
+        <li><span class="num">I</span><span><b>Пишите в настоящем времени.</b> Не «я хочу», а «у меня уже есть»: «У меня здоровая сияющая кожа», «Мы живём в светлой квартире». Так желание звучит как факт, а не как ожидание.</span></li>
+        <li><span class="num">II</span><span><b>Верьте, что желание исполнится.</b> Пишите так, будто вы уже в это поверили и не сомневаетесь. Вера — часть желания: она направляет ваши шаги лучше любых сомнений.</span></li>
+        <li><span class="num">III</span><span><b>Добавьте удачу — и свои старания.</b> Пусть сбудется то, в чём помогут везение и удача, а остальное вы сделаете сами. Желание — это не только «повезёт», это ещё и ваши собственные действия.</span></li>
+        <li><span class="num">IV</span><span><b>Желание может быть чётким или абстрактным.</b> Чёткое — назовите конкретно: квартира, сумма, поездка. Абстрактное — опишите своё состояние в момент получения желаемого: спокойствие, лёгкость, радость, тепло рядом с близкими.</span></li>
+        <li><span class="num">V</span><span><b>Пишите от себя и по-доброму.</b> Своими словами, без «надо» и критики. Одно желание — одна мысль: так его легче представить и легче запомнить.</span></li>
+      </ol>
+      <div class="nav"><button type="button" class="btn-next nav-next">OK, поняла(понял) → К мечтам ✨</button></div>
+    </section>
+
+    <!-- ТЕСТ ПО ПРОШЛОМУ ГОДУ -->
+    <div id="pastScreens">
+      <section class="screen" data-past="past_good">
+        <div class="icon">🌿</div>
+        <h2>Прошлый год<span class="en">2026 · What Was Good</span></h2>
+        <p class="help">Что было хорошего в 2026 году? Тёплые моменты, люди, события, за которые вы благодарны. Можно пропустить — это по желанию.</p>
+        <label class="field-label" for="past_good">Хорошее в прошлом году</label>
+        <textarea id="past_good" rows="4" placeholder="Например: в этом году было много тепла рядом с близкими, получилось съездить туда-то…"></textarea>
+        <div class="chips-label">Примеры — нажмите, чтобы добавить:</div>
+        <div class="chips">
+          <button type="button" class="chip" data-target="past_good" data-text="В 2026 году было много тёплых моментов рядом с близкими. ">💛 тёплые моменты</button>
+          <button type="button" class="chip" data-target="past_good" data-text="В этом году я встретила замечательных людей. ">🤝 хорошие люди</button>
+          <button type="button" class="chip" data-target="past_good" data-text="Были радостные поездки и яркие впечатления. ">🌅 яркие впечатления</button>
+        </div>
+        <div class="nav"><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next">Далее →</button></div>
+      </section>
+
+      <section class="screen" data-past="past_proud">
+        <div class="icon">🏆</div>
+        <h2>Чем я горжусь<span class="en">What I'm Proud Of</span></h2>
+        <p class="help">Чем вы гордитесь в прошлом году? Даже маленькое достижение важно — напишите его с гордостью.</p>
+        <label class="field-label" for="past_proud">Я горжусь тем, что…</label>
+        <textarea id="past_proud" rows="4" placeholder="Например: я горжусь тем, что не сдалась и довела дело до конца…"></textarea>
+        <div class="chips-label">Примеры — нажмите, чтобы добавить:</div>
+        <div class="chips">
+          <button type="button" class="chip" data-target="past_proud" data-text="Я горжусь тем, что не сдалась и довела дело до конца. ">💪 не сдалась</button>
+          <button type="button" class="chip" data-target="past_proud" data-text="Я горжусь тем, что стала смелее и увереннее в себе. ">✨ стала увереннее</button>
+          <button type="button" class="chip" data-target="past_proud" data-text="Я горжусь тем, что позаботилась о себе и своём здоровье. ">🌿 позаботилась о себе</button>
+        </div>
+        <div class="nav"><button type="button" class="btn-back nav-prev">← Назад</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next">Далее →</button></div>
+      </section>
+
+      <section class="screen" data-past="past_success">
+        <div class="icon">✅</div>
+        <h2>Что получилось<span class="en">What Worked Out</span></h2>
+        <p class="help">Что у вас получилось в прошлом году? Напишите свои победы — большие и маленькие.</p>
+        <label class="field-label" for="past_success">У меня получилось…</label>
+        <textarea id="past_success" rows="4" placeholder="Например: у меня получилось наладить сон, найти новую работу, купить то-то…"></textarea>
+        <div class="chips-label">Примеры — нажмите, чтобы добавить:</div>
+        <div class="chips">
+          <button type="button" class="chip" data-target="past_success" data-text="У меня получилось наладить режим и лучше спать. ">😴 лучше сон</button>
+          <button type="button" class="chip" data-target="past_success" data-text="У меня получилось сделать важное дело, которое долго откладывала. ">🎯 важное дело сделано</button>
+          <button type="button" class="chip" data-target="past_success" data-text="У меня получилось стать спокойнее и увереннее. ">🧘 спокойствие и уверенность</button>
+        </div>
+        <div class="nav"><button type="button" class="btn-back nav-prev">← Назад</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next">Далее →</button></div>
+      </section>
+
+      <section class="screen" data-past="past_failed">
+        <div class="icon">🌱</div>
+        <h2>Что не получилось<span class="en">What Didn't Work</span></h2>
+        <p class="help">Что не получилось — и чему это научило? Без самокритики: просто честно и по-доброму к себе.</p>
+        <label class="field-label" for="past_failed">Не получилось… но это научило меня…</label>
+        <textarea id="past_failed" rows="4" placeholder="Например: не получилось похудеть к лету, зато я поняла, что мне нужен мягкий режим, а не рывки…"></textarea>
+        <div class="chips-label">Примеры — нажмите, чтобы добавить:</div>
+        <div class="chips">
+          <button type="button" class="chip" data-target="past_failed" data-text="Не всё получилось с первого раза, зато я научилась не сдаваться. ">🌱 научилась не сдаваться</button>
+          <button type="button" class="chip" data-target="past_failed" data-text="Это научило меня бережнее относиться к себе. ">💛 бережнее к себе</button>
+          <button type="button" class="chip" data-target="past_failed" data-text="Я поняла, что мне нужен план маленькими шагами. ">👣 план маленькими шагами</button>
+        </div>
+        <div class="nav"><button type="button" class="btn-back nav-prev">← Назад</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next">Далее →</button></div>
+      </section>
+
+      <section class="screen" data-past="past_best">
+        <div class="icon">🌟</div>
+        <h2>Самое классное<span class="en">The Best Moment</span></h2>
+        <p class="help">Что было самым классным в прошлом году? Один момент, который хочется вспомнить с улыбкой.</p>
+        <label class="field-label" for="past_best">Самое лучшее в 2026-м — это…</label>
+        <textarea id="past_best" rows="4" placeholder="Например: самое классное — вечер у моря с близкими, когда было так легко и тепло…"></textarea>
+        <div class="chips-label">Примеры — нажмите, чтобы добавить:</div>
+        <div class="chips">
+          <button type="button" class="chip" data-target="past_best" data-text="Самое классное — тёплый вечер с близкими, когда было легко и радостно. ">💛 тёплый вечер</button>
+          <button type="button" class="chip" data-target="past_best" data-text="Самое классное — поездка, которая запомнилась надолго. ">✈️ незабываемая поездка</button>
+          <button type="button" class="chip" data-target="past_best" data-text="Самое классное — момент, когда я почувствовала гордость за себя. ">🏆 гордость за себя</button>
+        </div>
+        <div class="nav"><button type="button" class="btn-back nav-prev">← Назад</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next">Далее → К мечтам 💭</button></div>
+      </section>
+    </div>
+
+    <!-- МЕЧТЫ: СВОБОДНЫЙ ТЕКСТ (всегда сохраняется, не исчезает) -->
+    <section class="screen" id="screenFree">
+      <div class="icon">💭</div>
+      <h2>Мои мечты<span class="en">My Dreams · 2027</span></h2>
+      <p class="help">Представьте вечер 31 декабря 2027 года. Что уже сбылось? Напишите так, будто это случилось — в настоящем времени. Этот текст сохранится всегда, даже если ниже вы заполните сферы.</p>
       <div class="hint-box">
         <b>💡 Не знаете, с чего начать? Вот примеры, можно своими словами:</b>
         <ul>
@@ -354,16 +419,16 @@
         <button type="button" class="chip" data-target="dreamsText" data-text="У меня стабильный доход, финансовая подушка и свобода путешествовать. ">💰 финансовая свобода</button>
         <button type="button" class="chip" data-target="dreamsText" data-text="Рядом любимый человек и близкие, между нами тепло и поддержка. ">💖 любовь и близкие рядом</button>
       </div>
-      <div class="nav"><button type="button" class="btn-next nav-next">Далее → К письму 💌</button></div>
+      <div class="nav"><button type="button" class="btn-back nav-prev">← Назад</button><button type="button" class="btn-next nav-next">Далее → По сферам 🧭</button></div>
     </section>
 
-    <!-- СФЕРЫ-ТЕСТ -->
+    <!-- СФЕРЫ-ТЕСТ (дополнение к свободному тексту, можно пропустить) -->
     <div id="sphereScreens">
       <section class="screen" data-sphere="love">
         <div class="numeral">I</div>
         <h2>Любовь<span class="en">Love</span></h2>
-        <p class="help">Какими вы хотите видеть отношения в 2027 году? Что чувствуете рядом с любимым человеком?</p>
-        <label class="field-label" for="love">Мои мечты о любви *</label>
+        <p class="help">Какими вы хотите видеть отношения в 2027 году? Что чувствуете рядом с любимым человеком? Заполнять необязательно — свободный текст выше уже сохранён.</p>
+        <label class="field-label" for="love">Мои мечты о любви</label>
         <textarea id="love" rows="5" placeholder="Например: у нас тёплые, надёжные отношения, мы много времени проводим вместе…"></textarea>
         <div class="chips-label">Примеры — нажмите, чтобы добавить:</div>
         <div class="chips">
@@ -371,14 +436,14 @@
           <button type="button" class="chip" data-target="love" data-text="Мы часто проводим время вместе: прогулки, поездки, свидания. ">🌅 время вместе</button>
           <button type="button" class="chip" data-target="love" data-text="Мы счастливы вместе и строим планы на будущее. ">✨ счастливы вместе</button>
         </div>
-        <div class="nav"><button type="button" class="btn-back nav-prev">← Назад</button><button type="button" class="btn-next nav-next">Далее →</button></div>
+        <div class="nav"><button type="button" class="btn-back nav-prev">← Назад</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next">Далее →</button></div>
       </section>
 
       <section class="screen" data-sphere="health">
         <div class="numeral">II</div>
         <h2>Здоровье<span class="en">Health</span></h2>
         <p class="help">Как вы хотите себя чувствовать и выглядеть в 2027 году? Тело, кожа, энергия, сон.</p>
-        <label class="field-label" for="health">Мои мечты о здоровье *</label>
+        <label class="field-label" for="health">Мои мечты о здоровье</label>
         <textarea id="health" rows="5" placeholder="Например: у меня здоровая сияющая кожа, я бодрая, высыпаюсь и занимаюсь спортом…"></textarea>
         <div class="chips-label">Примеры — нажмите, чтобы добавить:</div>
         <div class="chips">
@@ -387,14 +452,14 @@
           <button type="button" class="chip" data-target="health" data-text="Я занимаюсь спортом 3 раза в неделю и чувствую тело сильным и лёгким. ">🏃 спорт и лёгкость</button>
           <button type="button" class="chip" data-target="health" data-text="Я здорова, спокойна и полна сил. ">🌿 здоровье и спокойствие</button>
         </div>
-        <div class="nav"><button type="button" class="btn-back nav-prev">← Назад</button><button type="button" class="btn-next nav-next">Далее →</button></div>
+        <div class="nav"><button type="button" class="btn-back nav-prev">← Назад</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next">Далее →</button></div>
       </section>
 
       <section class="screen" data-sphere="finances">
         <div class="numeral">III</div>
         <h2>Финансы<span class="en">Finances</span></h2>
         <p class="help">Какой доход и финансовую свободу вы хотите? Что сможете себе позволить без тревоги?</p>
-        <label class="field-label" for="finances">Мои мечты о финансах *</label>
+        <label class="field-label" for="finances">Мои мечты о финансах</label>
         <textarea id="finances" rows="5" placeholder="Например: у меня стабильный доход, есть финансовая подушка, я спокойно путешествую…"></textarea>
         <div class="chips-label">Примеры — нажмите, чтобы добавить:</div>
         <div class="chips">
@@ -403,14 +468,14 @@
           <button type="button" class="chip" data-target="finances" data-text="Я спокойно езжу в путешествия и не считаю каждый рубль. ">✈️ путешествия без тревоги</button>
           <button type="button" class="chip" data-target="finances" data-text="Я купила то, о чём давно мечтала. ">🎁 покупка мечты</button>
         </div>
-        <div class="nav"><button type="button" class="btn-back nav-prev">← Назад</button><button type="button" class="btn-next nav-next">Далее →</button></div>
+        <div class="nav"><button type="button" class="btn-back nav-prev">← Назад</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next">Далее →</button></div>
       </section>
 
       <section class="screen" data-sphere="environment">
         <div class="numeral">IV</div>
         <h2>Окружение и дом<span class="en">Home &amp; Surroundings</span></h2>
         <p class="help">Где и в какой обстановке вы хотите жить? Дом, квартира, район, природа, люди вокруг.</p>
-        <label class="field-label" for="environment">Мои мечты об окружении *</label>
+        <label class="field-label" for="environment">Мои мечты об окружении</label>
         <textarea id="environment" rows="5" placeholder="Например: мы живём в светлой квартире с большими окнами, рядом парк, дома тепло и уютно…"></textarea>
         <div class="chips-label">Примеры — нажмите, чтобы добавить:</div>
         <div class="chips">
@@ -419,14 +484,14 @@
           <button type="button" class="chip" data-target="environment" data-text="Рядом много природы, я часто гуляю и дышу свежим воздухом. ">🌳 природа рядом</button>
           <button type="button" class="chip" data-target="environment" data-text="Я переехала туда, где мне по-настоящему хорошо. ">📍 переезд мечты</button>
         </div>
-        <div class="nav"><button type="button" class="btn-back nav-prev">← Назад</button><button type="button" class="btn-next nav-next">Далее →</button></div>
+        <div class="nav"><button type="button" class="btn-back nav-prev">← Назад</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next">Далее →</button></div>
       </section>
 
       <section class="screen" data-sphere="family">
         <div class="numeral">V</div>
         <h2>Семья<span class="en">Family</span></h2>
         <p class="help">Что важного вы хотите делать с близкими в 2027 году? Время вместе, традиции, поддержка.</p>
-        <label class="field-label" for="family">Мои мечты о семье *</label>
+        <label class="field-label" for="family">Мои мечты о семье</label>
         <textarea id="family" rows="5" placeholder="Например: мы часто собираемся всей семьёй, ездим вместе в поездки, дома тепло и спокойно…"></textarea>
         <div class="chips-label">Примеры — нажмите, чтобы добавить:</div>
         <div class="chips">
@@ -435,19 +500,27 @@
           <button type="button" class="chip" data-target="family" data-text="Дома гармония, тепло и поддержка между всеми близкими. ">🏠 гармония дома</button>
           <button type="button" class="chip" data-target="family" data-text="У нас появились добрые семейные традиции. ">✨ семейные традиции</button>
         </div>
-        <div class="nav"><button type="button" class="btn-back nav-prev">← Назад</button><button type="button" class="btn-next nav-next">Далее → К письму 💌</button></div>
+        <div class="nav"><button type="button" class="btn-back nav-prev">← Назад</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next">Далее → К письму 💌</button></div>
       </section>
     </div>
 
-    <!-- EMAIL / ФИНАЛ -->
+    <!-- EMAIL / ФОТО / ФИНАЛ -->
     <section class="screen" id="screenEmail">
       <div class="icon">💌</div>
-      <h2>Письмо из будущего<span class="en">A Letter From the Future</span></h2>
-      <p class="help">Хотите получить свои мечты письмом <b>31 декабря 2027 года</b>? Укажите email ниже. Это необязательно: без email вы всё равно получите мудборд, просто письмо не придёт.</p>
+      <h2>Письмо и коллаж<span class="en">A Letter &amp; Your Collage</span></h2>
+      <p class="help">Хотите получить свои мечты письмом <b>31 декабря 2027 года</b>? Укажите email ниже. Это необязательно: без email вы всё равно получите коллаж, просто письмо не придёт.</p>
 
-      <label class="field-label" for="email">Email для письма</label>
+      <label class="field-label" for="photoInput">📸 Свои фотокарточки для коллажа</label>
+      <label class="photo-drop" for="photoInput">
+        <span class="pd-title">Нажмите, чтобы выбрать фото</span>
+        <span class="pd-sub">Можно несколько (до 6). Фото останутся только на вашем телефоне и используются только для вашего коллажа — на сервер они не отправляются.</span>
+      </label>
+      <input type="file" id="photoInput" accept="image/*" multiple style="display:none">
+      <div id="photoPreview"></div>
+
+      <label class="field-label" for="email" style="margin-top:18px">Email для письма</label>
       <input type="email" id="email" placeholder="you@example.com" autocomplete="email" inputmode="email">
-      <div class="optional-note">Оставьте пустым, если не хотите письмо, — мудборд всё равно будет готов ✨</div>
+      <div class="optional-note">Оставьте пустым, если не хотите письмо, — коллаж всё равно будет готов ✨</div>
 
       <label class="consent" id="consentLabel">
         <input type="checkbox" id="consent">
@@ -459,20 +532,20 @@
       <div class="nav">
         <button type="button" class="btn-back nav-prev">← Назад</button>
       </div>
-      <button type="submit" id="submitBtn">✨ Получить мудборд</button>
+      <button type="submit" id="submitBtn">✨ Получить коллаж</button>
     </section>
   </form>
 
   <div id="result">
-    <h2>🎉 Ваш мудборд готов!</h2>
-    <img id="previewImg" alt="Ваш мудборд на 2027 год">
+    <h2>🎉 Ваш коллаж готов!</h2>
+    <img id="previewImg" alt="Ваш коллаж желаний на 2027 год">
     <br>
-    <a id="downloadBtn" href="#" download="dreams-2027.png">⬇ Сохранить обои</a>
+    <a id="downloadBtn" href="#" download="dreams-2027-collage.png">⬇ Сохранить обои-коллаж</a>
     <div class="small-note">Поставьте это изображение обоями на телефон — пусть мечты будут перед глазами каждый день. Если кнопка не сохранила файл, нажмите на картинку, удерживайте и выберите «Сохранить изображение».</div>
   </div>
 
   <p class="footer-note">may your dreams come true</p>
-  <p class="goat-note">✦ 2027 ✦</p>
+  <p class="year-note">✦ 2027 ✦</p>
 
   <canvas id="boardCanvas" width="1080" height="1920"></canvas>
 </div>
@@ -489,8 +562,9 @@ var GAS_URL = 'ВСТАВЬТЕ_СЮДА_URL_GAS_WEBAPP';
 var tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
 if (tg) { tg.ready(); tg.expand(); }
 
-/* БЫСТРАЯ смена шрифтов заголовка «Dreams 2027»: 20 шрифтов по кругу,
-   каждый ~0,65 секунды. Классы tf0..tf19 — в CSS выше (шрифт, цвет, размер, курсив). */
+/* БЫСТРАЯ смена шрифтов заголовка «Dreams 2027»: 20 шрифтов по кругу каждые ~0,65 сек.
+   Экран не прыгает: высота заголовка фиксирована (.title-box), а «размер» меняется
+   через transform: scale() в классах .tf0–.tf19 — вёрстку это не двигает. */
 (function cycleTitleFonts(){
   var el = document.getElementById('mainTitle');
   if (!el) return;
@@ -504,12 +578,11 @@ if (tg) { tg.ready(); tg.expand(); }
   setInterval(apply, 650);
 })();
 
-/* падающий снег: создаём снежинки один раз при загрузке */
+/* падающий снег */
 (function makeSnow(){
   var box = document.getElementById('snow');
   if (!box) return;
-  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduceMotion) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   for (var i = 0; i < 26; i++) {
     var s = document.createElement('span');
     s.textContent = '❄';
@@ -522,17 +595,20 @@ if (tg) { tg.ready(); tg.expand(); }
   }
 })();
 
-var state = { mode: 'free', step: 0, formOpen: null, submitting: false };
+var state = { step: 0, formOpen: null, submitting: false, photos: [] };
 
 var els = {
-  freeBtn: document.getElementById('modeFreeBtn'),
-  spheresBtn: document.getElementById('modeSpheresBtn'),
   dreamsText: document.getElementById('dreamsText'),
   love: document.getElementById('love'),
   health: document.getElementById('health'),
   finances: document.getElementById('finances'),
   environment: document.getElementById('environment'),
   family: document.getElementById('family'),
+  past_good: document.getElementById('past_good'),
+  past_proud: document.getElementById('past_proud'),
+  past_success: document.getElementById('past_success'),
+  past_failed: document.getElementById('past_failed'),
+  past_best: document.getElementById('past_best'),
   email: document.getElementById('email'),
   consentLabel: document.getElementById('consentLabel'),
   consent: document.getElementById('consent'),
@@ -546,34 +622,59 @@ var els = {
   result: document.getElementById('result'),
   previewImg: document.getElementById('previewImg'),
   downloadBtn: document.getElementById('downloadBtn'),
-  canvas: document.getElementById('boardCanvas')
+  canvas: document.getElementById('boardCanvas'),
+  photoInput: document.getElementById('photoInput'),
+  photoPreview: document.getElementById('photoPreview')
 };
 
+/* Порядок экранов: Правила → Прошлый год (5) → Мечты (свободный текст) → Сферы (5) → Письмо/коллаж.
+   Свободный текст и сферы НЕ взаимоисключают друг друга: сферы дополняют свободный текст. */
 function screensList() {
-  if (state.mode === 'free') {
-    return [document.getElementById('screenFree'), document.getElementById('screenEmail')];
-  }
-  var list = Array.prototype.slice.call(document.querySelectorAll('#sphereScreens .screen'));
+  var list = [document.getElementById('screenRules')];
+  list = list.concat(Array.prototype.slice.call(document.querySelectorAll('#pastScreens .screen')));
+  list.push(document.getElementById('screenFree'));
+  list = list.concat(Array.prototype.slice.call(document.querySelectorAll('#sphereScreens .screen')));
   list.push(document.getElementById('screenEmail'));
   return list;
 }
 
-function sphereName(screen) {
-  var names = { love: 'Любовь', health: 'Здоровье', finances: 'Финансы', environment: 'Окружение и дом', family: 'Семья' };
-  return names[screen.getAttribute('data-sphere')] || '';
+var PAST_NAMES = { past_good: '🌿 Прошлый год: хорошее', past_proud: '🏆 Чем я горжусь', past_success: '✅ Что получилось', past_failed: '🌱 Что не получилось', past_best: '🌟 Самое классное' };
+var SPHERE_NAMES = { love: '💖 Любовь', health: '🌿 Здоровье', finances: '💰 Финансы', environment: '🏡 Окружение и дом', family: '👨‍👩‍👧 Семья' };
+
+function screenTitle(screen) {
+  if (screen.id === 'screenRules') return 'Правила желаний ✨';
+  if (screen.id === 'screenFree') return '💭 Мои мечты';
+  if (screen.id === 'screenEmail') return '💌 Письмо и коллаж';
+  var past = screen.getAttribute('data-past');
+  if (past) return PAST_NAMES[past] || 'Прошлый год';
+  var sphere = screen.getAttribute('data-sphere');
+  if (sphere) return SPHERE_NAMES[sphere] || 'Сферы';
+  return '';
 }
 
 function updateRecap() {
-  var lines = [];
-  if (state.mode === 'free') {
-    lines.push('🌊 Свободный текст:\n' + (els.dreamsText.value.trim() || '— пока пусто —'));
-  } else {
-    [['love', '💖 Любовь'], ['health', '🌿 Здоровье'], ['finances', '💰 Финансы'],
-     ['environment', '🏡 Окружение и дом'], ['family', '👨‍👩‍👧 Семья']].forEach(function (pair) {
-      lines.push(pair[1] + ':\n' + (els[pair[0]].value.trim() || '— пока пусто —'));
-    });
-  }
-  els.recap.textContent = '📝 Ваши мечты:\n\n' + lines.join('\n\n');
+  var parts = [];
+  var pastLines = [];
+  [['past_good', '🌿 Хорошее в 2026-м'], ['past_proud', '🏆 Горжусь'], ['past_success', '✅ Получилось'],
+   ['past_failed', '🌱 Не получилось / научило'], ['past_best', '🌟 Самое классное']].forEach(function (pair) {
+    var v = els[pair[0]].value.trim();
+    if (v) pastLines.push(pair[1] + ': ' + v);
+  });
+  if (pastLines.length) parts.push('🌿 Прошлый год:\n' + pastLines.join('\n'));
+
+  parts.push('💭 Мои мечты:\n' + (els.dreamsText.value.trim() || '— пока пусто —'));
+
+  var sphereLines = [];
+  [['love', '💖 Любовь'], ['health', '🌿 Здоровье'], ['finances', '💰 Финансы'],
+   ['environment', '🏡 Окружение и дом'], ['family', '👨‍👩‍👧 Семья']].forEach(function (pair) {
+    var v = els[pair[0]].value.trim();
+    if (v) sphereLines.push(pair[1] + ': ' + v);
+  });
+  if (sphereLines.length) parts.push('🧭 По сферам:\n' + sphereLines.join('\n'));
+
+  if (state.photos.length) parts.push('📸 Своих фото для коллажа: ' + state.photos.length + ' (только на вашем телефоне)');
+
+  els.recap.textContent = '📝 Что получится в итоге:\n\n' + parts.join('\n\n');
 }
 
 function showStep() {
@@ -583,21 +684,15 @@ function showStep() {
   list.forEach(function (s, i) { s.classList.toggle('show', i === state.step); });
   els.progressFill.style.width = ((state.step + 1) / list.length * 100) + '%';
   var current = list[state.step];
-  var label = 'Шаг ' + (state.step + 1) + ' из ' + list.length;
-  if (current.id === 'screenEmail') { label += ' · Письмо 💌'; updateRecap(); }
-  else if (current.getAttribute('data-sphere')) { label += ' · ' + sphereName(current); }
-  els.stepLabel.textContent = label;
-  els.stepHint.textContent = state.mode === 'spheres' ? 'тест по сферам 🧭' : 'свободный текст 🌊';
+  els.stepLabel.textContent = screenTitle(current);
+  els.stepHint.textContent = 'шаг ' + (state.step + 1) + ' из ' + list.length;
+  if (current.id === 'screenEmail') updateRecap();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function validateScreen(screen) {
-  if (screen.id === 'screenFree') {
-    if (!els.dreamsText.value.trim()) return 'Напишите пару слов о своих мечтах — или нажмите пример ниже 💡';
-  }
-  var key = screen.getAttribute('data-sphere');
-  if (key && !els[key].value.trim()) {
-    return 'Заполните эту сферу — хотя бы одной фразой. Нажмите пример ниже, если сложно придумать 💡';
+  if (screen.id === 'screenFree' && !els.dreamsText.value.trim()) {
+    return 'Напишите пару слов о своих мечтах — или нажмите пример ниже 💡';
   }
   return '';
 }
@@ -606,13 +701,19 @@ document.querySelectorAll('.nav-next').forEach(function (btn) {
   btn.addEventListener('click', function () {
     var screen = btn.closest('.screen');
     var err = validateScreen(screen);
-    if (err) { showStatus('err', errorText(err)); return; }
+    if (err) { showStatus('err', err); return; }
     hideStatus();
     state.step++;
     showStep();
   });
 });
-function errorText(t){ return t; }
+document.querySelectorAll('.nav-skip').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    hideStatus();
+    state.step++;
+    showStep();
+  });
+});
 document.querySelectorAll('.nav-prev').forEach(function (btn) {
   btn.addEventListener('click', function () {
     hideStatus();
@@ -633,18 +734,24 @@ document.querySelectorAll('.chip').forEach(function (chip) {
   });
 });
 
-function setMode(mode) {
-  state.mode = mode;
-  state.step = 0;
-  els.freeBtn.classList.toggle('active', mode === 'free');
-  els.spheresBtn.classList.toggle('active', mode === 'spheres');
-  document.getElementById('screenFree').style.display = '';
-  document.getElementById('sphereScreens').style.display = mode === 'spheres' ? 'block' : 'none';
-  hideStatus();
-  showStep();
-}
-els.freeBtn.addEventListener('click', function () { setMode('free'); });
-els.spheresBtn.addEventListener('click', function () { setMode('spheres'); });
+/* свои фотографии для коллажа: читаются локально, на сервер НЕ отправляются */
+els.photoInput.addEventListener('change', function () {
+  var files = Array.prototype.slice.call(els.photoInput.files || []).slice(0, 6);
+  state.photos = [];
+  els.photoPreview.innerHTML = '';
+  files.forEach(function (file) {
+    var reader = new FileReader();
+    reader.onload = function (e) {
+      state.photos.push(e.target.result);
+      var img = document.createElement('img');
+      img.src = e.target.result;
+      img.alt = 'Ваше фото для коллажа';
+      els.photoPreview.appendChild(img);
+      updateRecap();
+    };
+    reader.readAsDataURL(file);
+  });
+});
 
 els.email.addEventListener('input', function () {
   els.consentLabel.classList.toggle('show', els.email.value.trim().length > 0);
@@ -692,14 +799,7 @@ if (isGasConfigured()) {
 
 function validate() {
   if (state.formOpen === false) return 'Форма сейчас закрыта. Загляните в даты открытия (30 декабря — 1 января, настраивается в свойствах скрипта).';
-  if (state.mode === 'free') {
-    if (!els.dreamsText.value.trim()) return 'Заполните поле «Мои мечты».';
-  } else {
-    var names = [['love', 'Любовь'], ['health', 'Здоровье'], ['finances', 'Финансы'], ['environment', 'Окружение и дом'], ['family', 'Семья']];
-    for (var i = 0; i < names.length; i++) {
-      if (!els[names[i][0]].value.trim()) return 'Заполните все 5 сфер. Не заполнено: «' + names[i][1] + '». Вернитесь назад по шагам.';
-    }
-  }
+  if (!els.dreamsText.value.trim()) return 'Заполните поле «Мои мечты» — вернитесь на шаг «Мои мечты» 💭';
   var email = els.email.value.trim();
   if (email) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return 'Проверьте формат email.';
@@ -708,38 +808,67 @@ function validate() {
   return '';
 }
 
+/* фраза года: выбирается по хэшу текста мечт, чтобы у одного человека была «своя» цитата */
+var QUOTES = [
+  'Загадывайте смело — вселенная любит смелые желания.',
+  'То, во что вы верите, становится вашей дорогой.',
+  'Удача приходит к тем, кто готов действовать.',
+  'Ваша мечта уже началась — вы просто ещё не заметили.',
+  'Маленькие шаги каждый день ведут к большой жизни.',
+  'Вы достойны всего, о чём осмелились подумать.',
+  'Счастье любит тех, кто не боится мечтать вслух.',
+  'Пусть 2027 станет годом, когда мечты сбываются одна за другой.',
+  'Вера в себя — первый шаг к чуду.',
+  'Что вы напишете сегодня с верой, то встретите завтра.',
+  'Пусть удача идёт рядом, а старания делают остальное.',
+  'Мечтайте так, будто это уже случилось, — и идите навстречу.'
+];
+function pickQuote(text) {
+  var s = String(text || '');
+  var h = 0;
+  for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  return QUOTES[h % QUOTES.length];
+}
+
 function collectPayload() {
+  var anySphere = ['love', 'health', 'finances', 'environment', 'family'].some(function (k) { return els[k].value.trim(); });
+  var allText = [els.dreamsText.value, els.love.value, els.health.value, els.finances.value, els.environment.value, els.family.value].join(' ');
   return {
     initData: tg ? (tg.initData || '') : '',
-    mode: state.mode,
+    mode: anySphere ? 'combined' : 'free',
     dreams_text: els.dreamsText.value.trim(),
     love: els.love.value.trim(),
     health: els.health.value.trim(),
     finances: els.finances.value.trim(),
     environment: els.environment.value.trim(),
     family: els.family.value.trim(),
+    past_good: els.past_good.value.trim(),
+    past_proud: els.past_proud.value.trim(),
+    past_success: els.past_success.value.trim(),
+    past_failed: els.past_failed.value.trim(),
+    past_best: els.past_best.value.trim(),
+    quote: pickQuote(allText),
     email: els.email.value.trim(),
     consent: !!els.consent.checked
   };
 }
 
-/* ---------- Подбор фонового фото через GAS-прокси (ключ Pexels не виден браузеру) ---------- */
-var SPHERE_QUERIES = {
-  love: 'couple in love sunset',
-  health: 'morning yoga sunrise nature',
-  finances: 'city sunrise success lifestyle',
-  environment: 'beautiful cozy home interior',
-  family: 'happy family together'
-};
-
-function pickPhotoQuery(payload) {
-  if (payload.mode !== 'spheres') return 'new year sunrise mountains dreams';
-  var keys = ['love', 'health', 'finances', 'environment', 'family'];
-  for (var i = 0; i < keys.length; i++) {
-    if (payload[keys[i]]) return SPHERE_QUERIES[keys[i]];
-  }
-  return 'new year sunrise dreams';
-}
+/* ---------- Фото для коллажа: запросы к GAS/Pexels по сферам + запасной список ---------- */
+var SPHERE_QUERIES = [
+  'couple in love sunset golden hour',
+  'healthy glowing skin morning yoga sunrise',
+  'city sunrise success lifestyle travel',
+  'beautiful cozy home interior sunlight',
+  'happy family together warm home'
+];
+var FALLBACK_PHOTOS_FRONT = [
+  'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?q=80&w=1080&h=1920&fit=crop',
+  'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=1080&h=1920&fit=crop',
+  'https://images.unsplash.com/photo-1472214103451-9374bd1c798e?q=80&w=1080&h=1920&fit=crop',
+  'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=1080&h=1920&fit=crop',
+  'https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1080&h=1920&fit=crop',
+  'https://images.unsplash.com/photo-1495616811223-4d98c6e9c869?q=80&w=1080&h=1920&fit=crop'
+];
 
 function fetchPhotoUrl(query) {
   if (!isGasConfigured()) return Promise.resolve('');
@@ -760,25 +889,48 @@ function loadImage(url) {
   });
 }
 
-/* ---------- Canvas-мудборд 1080×1920 ---------- */
-function drawCover(ctx, img, w, h) {
-  var scale = Math.max(w / img.width, h / img.height);
-  var dw = img.width * scale, dh = img.height * scale;
-  ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
+function fetchCollageImages() {
+  var urlPromises = SPHERE_QUERIES.map(function (q, i) {
+    return fetchPhotoUrl(q).then(function (url) {
+      return url || FALLBACK_PHOTOS_FRONT[i % FALLBACK_PHOTOS_FRONT.length];
+    });
+  });
+  return Promise.all(urlPromises).then(function (urls) {
+    return Promise.all(urls.map(loadImage));
+  }).then(function (imgs) {
+    return imgs.filter(Boolean);
+  });
 }
 
-function drawGradientFallback(ctx, w, h) {
-  var g = ctx.createLinearGradient(0, 0, 0, h);
-  g.addColorStop(0, '#2a0f16');
-  g.addColorStop(0.55, '#6e1423');
-  g.addColorStop(1, '#1d2b22');
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, w, h);
-  ctx.fillStyle = 'rgba(255,255,255,0.85)';
-  for (var i = 0; i < 140; i++) {
-    var x = Math.random() * w, y = Math.random() * h * 0.7, r = Math.random() * 2.4 + 0.6;
-    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+/* ---------- Мудборд-КОЛЛАЖ 1080×1920: фото по желаниям + свои фото + цитата года ---------- */
+function roundRectPath(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y); ctx.arcTo(x + w, y, x + w, y + r, r);
+  ctx.lineTo(x + w, y + h - r); ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+  ctx.lineTo(x + r, y + h); ctx.arcTo(x, y + h, x, y + h - r, r);
+  ctx.lineTo(x, y + r); ctx.arcTo(x, y, x + r, y, r);
+  ctx.closePath();
+}
+
+function drawTile(ctx, img, x, y, w, h) {
+  ctx.save();
+  roundRectPath(ctx, x, y, w, h, 26);
+  ctx.clip();
+  if (img) {
+    var scale = Math.max(w / img.width, h / img.height);
+    var dw = img.width * scale, dh = img.height * scale;
+    ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+  } else {
+    var g = ctx.createLinearGradient(x, y, x + w, y + h);
+    g.addColorStop(0, '#6e1423'); g.addColorStop(1, '#b8912f');
+    ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
   }
+  ctx.restore();
+  ctx.strokeStyle = 'rgba(184,145,47,0.65)';
+  ctx.lineWidth = 3;
+  roundRectPath(ctx, x, y, w, h, 26);
+  ctx.stroke();
 }
 
 function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxY) {
@@ -799,69 +951,87 @@ function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxY) {
   return y;
 }
 
-function generateMoodboard(payload, img) {
+function generateCollage(payload, fetchedImgs, userImgs) {
   var canvas = els.canvas;
   var W = canvas.width, H = canvas.height;
   var ctx = canvas.getContext('2d');
 
-  if (img) drawCover(ctx, img, W, H); else drawGradientFallback(ctx, W, H);
-
-  var overlay = ctx.createLinearGradient(0, 0, 0, H);
-  overlay.addColorStop(0, 'rgba(20,4,10,0.66)');
-  overlay.addColorStop(0.35, 'rgba(20,4,10,0.40)');
-  overlay.addColorStop(1, 'rgba(20,4,10,0.80)');
-  ctx.fillStyle = overlay;
+  ctx.fillStyle = '#f7f0e1';
   ctx.fillRect(0, 0, W, H);
 
+  /* шапка */
+  ctx.fillStyle = '#6e1423';
+  ctx.fillRect(0, 0, W, 300);
   ctx.textAlign = 'center';
   ctx.fillStyle = '#e9c46a';
-  ctx.font = 'italic 600 92px Georgia, "Times New Roman", serif';
-  ctx.fillText('Dreams 2027', W / 2, 215);
-
+  ctx.font = 'italic 700 88px Georgia, "Times New Roman", serif';
+  ctx.fillText('Dreams 2027', W / 2, 140);
   ctx.fillStyle = '#ffffff';
-  ctx.font = 'italic 44px Georgia, "Times New Roman", serif';
-  ctx.fillText('Wish Your Dreams Come True', W / 2, 285);
-
+  ctx.font = 'italic 42px Georgia, "Times New Roman", serif';
+  ctx.fillText('Wish Your Dreams Come True', W / 2, 210);
   ctx.strokeStyle = 'rgba(233,196,106,0.9)';
   ctx.lineWidth = 4;
-  ctx.beginPath(); ctx.moveTo(W / 2 - 160, 330); ctx.lineTo(W / 2 + 160, 330); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(W / 2 - 150, 248); ctx.lineTo(W / 2 + 150, 248); ctx.stroke();
 
-  var marginX = 90;
-  var maxWidth = W - marginX * 2;
-  var y = 440;
-  var maxY = H - 190;
-  ctx.textAlign = 'left';
-
-  if (payload.mode === 'free') {
-    ctx.fillStyle = '#e9c46a';
-    ctx.font = '700 52px Arial, sans-serif';
-    ctx.fillText('Мои мечты', marginX, y);
-    y += 86;
-    ctx.fillStyle = '#ffffff';
-    ctx.font = '44px Arial, sans-serif';
-    y = wrapText(ctx, payload.dreams_text, marginX, y, maxWidth, 62, maxY);
-  } else {
-    var sections = [
-      ['Любовь', payload.love], ['Здоровье', payload.health], ['Финансы', payload.finances],
-      ['Окружение и дом', payload.environment], ['Семья', payload.family]
-    ];
-    for (var i = 0; i < sections.length; i++) {
-      if (y > maxY - 120) break;
-      ctx.fillStyle = '#e9c46a';
-      ctx.font = '700 50px Arial, sans-serif';
-      ctx.fillText(sections[i][0], marginX, y);
-      y += 70;
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '42px Arial, sans-serif';
-      y = wrapText(ctx, sections[i][1], marginX, y, maxWidth, 58, maxY);
-      y += 34;
-    }
+  /* коллаж: сначала свои фото человека, потом фото по сферам желаний */
+  var tiles = userImgs.concat(fetchedImgs).slice(0, 6);
+  while (tiles.length < 6) tiles.push(null);
+  var areaX = 48, areaY = 340, areaW = W - 96, areaH = 880, gap = 16;
+  var tileW = (areaW - gap) / 2, tileH = (areaH - gap * 2) / 3;
+  for (var i = 0; i < 6; i++) {
+    var col = i % 2, row = Math.floor(i / 2);
+    drawTile(ctx, tiles[i], areaX + col * (tileW + gap), areaY + row * (tileH + gap), tileW, tileH);
   }
 
-  ctx.textAlign = 'center';
-  ctx.fillStyle = 'rgba(255,255,255,0.78)';
-  ctx.font = 'italic 36px Georgia, serif';
-  ctx.fillText('may your dreams come true', W / 2, H - 80);
+  /* нижняя панель: цитата года + мечты */
+  var panelX = 48, panelY = 1252, panelW = W - 96, panelH = 600;
+  ctx.fillStyle = '#fffdf8';
+  roundRectPath(ctx, panelX, panelY, panelW, panelH, 36);
+  ctx.fill();
+  ctx.strokeStyle = '#b8912f';
+  ctx.lineWidth = 4;
+  roundRectPath(ctx, panelX, panelY, panelW, panelH, 36);
+  ctx.stroke();
+
+  var innerX = panelX + 64, innerW = panelW - 128;
+  var y = panelY + 78;
+  ctx.fillStyle = '#6e1423';
+  ctx.font = '700 34px Arial, sans-serif';
+  ctx.fillText('✦ Ф Р А З А   Г О Д А ✦', W / 2, y);
+  y += 64;
+  ctx.fillStyle = '#7a1f2b';
+  ctx.font = 'italic 600 46px Georgia, serif';
+  y = wrapText(ctx, payload.quote, W / 2, y, innerW, 62, panelY + 300);
+
+  y += 26;
+  ctx.fillStyle = '#b8912f';
+  ctx.font = '700 40px Arial, sans-serif';
+  ctx.fillText('Мои мечты', W / 2, y);
+  y += 58;
+  ctx.fillStyle = '#33241a';
+  ctx.font = '40px Arial, sans-serif';
+
+  var sphereLines = [
+    payload.love ? 'Любовь: ' + payload.love : '',
+    payload.health ? 'Здоровье: ' + payload.health : '',
+    payload.finances ? 'Финансы: ' + payload.finances : '',
+    payload.environment ? 'Окружение и дом: ' + payload.environment : '',
+    payload.family ? 'Семья: ' + payload.family : ''
+  ].filter(Boolean);
+
+  if (sphereLines.length) {
+    for (var s = 0; s < sphereLines.length; s++) {
+      if (y > panelY + panelH - 90) break;
+      y = wrapText(ctx, sphereLines[s], W / 2, y, innerW, 54, panelY + panelH - 70);
+      y += 14;
+    }
+  } else {
+    y = wrapText(ctx, payload.dreams_text, W / 2, y, innerW, 58, panelY + panelH - 70);
+  }
+
+  ctx.fillStyle = '#b8912f';
+  ctx.font = 'italic 34px Georgia, serif';
+  ctx.fillText('may your dreams come true · 2027', W / 2, H - 36);
 
   return canvas.toDataURL('image/png');
 }
@@ -877,24 +1047,25 @@ document.getElementById('dreamsForm').addEventListener('submit', function (ev) {
   var payload = collectPayload();
   state.submitting = true;
   els.submitBtn.disabled = true;
-  els.submitBtn.textContent = 'Создаём ваш мудборд…';
-  showStatus('info', 'Генерируем изображение и отправляем заявку…');
+  els.submitBtn.textContent = 'Собираем ваш коллаж…';
+  showStatus('info', 'Подбираем фото по вашим желаниям и собираем коллаж…');
 
-  fetchPhotoUrl(pickPhotoQuery(payload))
-    .then(loadImage)
-    .then(function (img) {
-      var dataUrl = generateMoodboard(payload, img);
+  var userImgPromises = state.photos.map(function (url) { return loadImage(url); });
+
+  Promise.all([fetchCollageImages(), Promise.all(userImgPromises)])
+    .then(function (results) {
+      var dataUrl = generateCollage(payload, results[0], results[1].filter(Boolean));
       els.previewImg.src = dataUrl;
       els.downloadBtn.href = dataUrl;
       els.result.classList.add('show');
 
       if (!isGasConfigured()) {
-        showStatus('err', 'Мудборд готов ниже! Но GAS_URL ещё не вставлен в index.html — заявка в таблицу не отправилась. См. инструкцию.');
+        showStatus('err', 'Коллаж готов ниже! Но GAS_URL ещё не вставлен в index.html — заявка в таблицу не отправилась. См. инструкцию.');
         finishSubmit();
         return null;
       }
       if (!payload.initData) {
-        showStatus('err', 'Мудборд готов ниже! Но страница открыта не из Telegram, поэтому заявку отправить нельзя — откройте Mini App из бота.');
+        showStatus('err', 'Коллаж готов ниже! Но страница открыта не из Telegram, поэтому заявку отправить нельзя — откройте Mini App из бота.');
         finishSubmit();
         return null;
       }
@@ -907,31 +1078,31 @@ document.getElementById('dreamsForm').addEventListener('submit', function (ev) {
         .then(function (data) {
           if (data && data.ok) {
             showStatus('ok', payload.email
-              ? 'Готово! Мудборд ниже — сохраните его. Письмо с мечтами придёт на ' + payload.email + ' 31 декабря 2027 года 🎄'
-              : 'Готово! Мудборд ниже — сохраните его на телефон ✨');
+              ? 'Готово! Коллаж ниже — сохраните его. Письмо с мечтами придёт на ' + payload.email + ' 31 декабря 2027 года 🎄'
+              : 'Готово! Коллаж ниже — сохраните его на телефон ✨');
           } else {
             showStatus('err', (data && data.error) ? data.error : 'Не удалось отправить заявку. Попробуйте ещё раз.');
           }
           finishSubmit();
         })
         .catch(function () {
-          showStatus('err', 'Мудборд готов ниже, но отправить заявку не удалось (сеть/GAS). Проверьте GAS_URL и доступ Web App «Всем».');
+          showStatus('err', 'Коллаж готов ниже, но отправить заявку не удалось (сеть/GAS). Проверьте GAS_URL и доступ Web App «Всем».');
           finishSubmit();
         });
     })
     .catch(function () {
-      showStatus('err', 'Не удалось создать мудборд. Попробуйте ещё раз.');
+      showStatus('err', 'Не удалось собрать коллаж. Попробуйте ещё раз.');
       finishSubmit();
     });
 
   function finishSubmit() {
     state.submitting = false;
     els.submitBtn.disabled = (state.formOpen === false);
-    els.submitBtn.textContent = '✨ Получить мудборд';
+    els.submitBtn.textContent = '✨ Получить коллаж';
   }
 });
 
-setMode('free');
+showStep();
 </script>
 </body>
 </html>
