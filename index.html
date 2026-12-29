@@ -606,6 +606,7 @@
 
   <p class="footer-note">may your dreams come true</p>
   <p class="year-note">✦ 2027 ✦</p>
+  <p class="year-note" id="appVersion" style="letter-spacing:1px">v2026-12-29 · adaptive collage · openverse</p>
 
   <canvas id="boardCanvas" width="1080" height="1920"></canvas>
 </div>
@@ -617,7 +618,7 @@
    ВАЖНО: если вы уже вставляли URL в старую версию index.html — скопируйте его
    оттуда в эту строку, иначе форма не найдёт таблицу и даты из свойств скрипта.
    ============================================================ */
-var GAS_URL = 'ВСТАВЬТЕ_СЮДА_URL_GAS_WEBAPP';
+var GAS_URL = 'https://script.google.com/macros/s/AKfycbwvCr_lgSuJB5kFACkUhl-r0i02VO0Zs36GW9v4QXXdtGAmhDtd150p8PRWa3DfQ2w_/exec';
 
 var tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
 if (tg) { tg.ready(); tg.expand(); }
@@ -1364,17 +1365,31 @@ document.getElementById('dreamsForm').addEventListener('submit', function (ev) {
         var fileUrl = URL.createObjectURL(blob);
         els.previewImg.src = fileUrl;
         els.result.classList.add('show');
+        /* Сохранение внутри Telegram: WebView не умеет <a download>, поэтому:
+           1) кнопка открывает картинку на весь экран — там её можно сохранить
+              удержанием пальца (iPhone и Android так умеют);
+           2) на Android дополнительно пробуем прямое скачивание файлом. */
+        var isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+        function openFullImage() {
+          var w = window.open(fileUrl, '_blank');
+          if (!w) {
+            /* всплывающее окно заблокировали — показываем картинку поверх страницы */
+            els.previewImg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            showStatus('info', '📱 Картинка уже на экране: удерживайте её пальцем и выберите «Сохранить изображение».');
+          }
+        }
         els.downloadBtn.onclick = function () {
-          var a = document.createElement('a');
-          a.href = fileUrl;
-          a.download = 'dreams-2027-collage.png';
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          /* iOS может не скачать, а открыть картинку — тогда человек сохранит её удержанием */
-          setTimeout(function () { if (document.visibilityState === 'visible') window.open(fileUrl, '_blank'); }, 600);
+          if (!isIOS) {
+            var a = document.createElement('a');
+            a.href = fileUrl;
+            a.download = 'dreams-2027-collage.png';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+          }
+          openFullImage();
         };
-        els.previewImg.onclick = function () { window.open(fileUrl, '_blank'); };
+        els.previewImg.onclick = openFullImage;
         continueAfterCollage();
       }, 'image/png');
 
