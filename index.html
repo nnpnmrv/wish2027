@@ -612,6 +612,7 @@
     <button type="button" id="downloadFileBtn">⬇️ Скачать PNG на устройство</button>
     <button type="button" id="downloadBtn">💌 Отправить обои в Telegram</button>
     <label class="small-note" style="display:block;margin:10px 0">Оформление коллажа: <select id="collageTheme"><option value="light">Светлое</option><option value="dark">Тёмное</option></select></label>
+    <div class="small-note" id="aiPlanNote">✨ ИИ Dreams 2027 анализирует желания и подбирает визуальное направление.</div>
     <div class="small-note" id="saveNote">Если скачивание не сработало, откройте изображение на весь экран и сохраните его вручную.</div>
   </div>
 
@@ -622,7 +623,7 @@
 
   <p class="footer-note">may your dreams come true</p>
   <p class="year-note">✦ 2027 ✦</p>
-  <p class="year-note" id="appVersion" style="letter-spacing:1px">v2026-12-29 · collage history · private Drive</p>
+  <p class="year-note" id="appVersion" style="letter-spacing:1px">v2026-12-29 · Gemini art direction · tester unlimited · collage history</p>
 
   <canvas id="boardCanvas" width="1080" height="1920"></canvas>
 </div>
@@ -1194,7 +1195,24 @@ function fetchOpenverseUrls(query, want) {
     .catch(function () { return []; });
 }
 
-function fetchCollageImages(count, dreamsText) {
+function getGeminiCollagePlan(dreamsText) {
+  if (!isGasConfigured() || !window.Telegram || !Telegram.WebApp || !Telegram.WebApp.initData) {
+    return Promise.resolve(null);
+  }
+  return postGas({ action: 'gemini_collage_plan', initData: Telegram.WebApp.initData, dreams: dreamsText })
+    .then(function (res) {
+      if (!res || !res.ok || !res.plan) {
+        console.warn('Gemini plan unavailable:', res && res.error);
+        return null;
+      }
+      return res.plan;
+    }).catch(function (err) {
+      console.warn('Gemini request failed:', err);
+      return null;
+    });
+}
+
+function fetchCollageImages(count, dreamsText, aiPlan) {
   /* Точность важнее плотности: на одно желание — 1–2 картинки по его словам.
      «Машина» → 1–2 фото машины, а не восемь подряд. Свои фото человека
      идут отдельно, первыми. Источники по приоритету:
@@ -1207,17 +1225,25 @@ function fetchCollageImages(count, dreamsText) {
     if (u && !seen[u]) { seen[u] = true; urls.push(u); }
   }
   var themes = detectThemes(dreamsText);
+  var aiQueries = aiPlan && Array.isArray(aiPlan.searchQueries) ? aiPlan.searchQueries.slice(0, 8).map(function(q){ return String(q || '').trim(); }).filter(Boolean) : [];
+  // Точный запрос из текста пользователя имеет приоритет над общими стоковыми темами.
+  var exactBmw = dreamsText.match(/(?:BMW|БМВ)\s*\d{1,2}\s*(?:Series|серии|серия|серий)?/i);
+  if (exactBmw) aiQueries.unshift(exactBmw[0] + ' car');
   /* не больше 6 тем, чтобы коллаж не превращался в винегрет */
   /* Обрабатываем все распознанные темы: не обрезаем список до шести. */
 
   /* Сначала — проверенные тематические Unsplash (всегда точные и красивые),
      потом Openverse по точному запросу (BMW — значит BMW), потом Pexels. */
-  themes.forEach(function (theme) {
-    var specificCar = theme === 'car' && /(?:bmw|бмв)\s*(?:\d{1,2}\s*(?:series|серии|серия|серий))/i.test(dreamsText);
-    if (!specificCar) shuffleArr(THEME_PHOTOS[theme] || []).slice(0, 2).forEach(pushUrl);
-  });
-  var openversePromises = themes.map(function (theme) {
-    var q = exactThemeQuery(theme, dreamsText);
+  // Если Gemini вернул конкретные запросы, не забиваем выдачу случайными
+  // встроенными стоковыми фото: сначала используем результаты точного поиска.
+  if (!aiQueries.length) {
+    themes.forEach(function (theme) {
+      var specificCar = theme === 'car' && /(?:bmw|бмв)\s*(?:\d{1,2}\s*(?:series|серии|серия|серий))/i.test(dreamsText);
+      if (!specificCar) shuffleArr(THEME_PHOTOS[theme] || []).slice(0, 2).forEach(pushUrl);
+    });
+  }
+  var searchQueries = aiQueries.length ? aiQueries : themes.map(function (theme) { return exactThemeQuery(theme, dreamsText); }).filter(Boolean);
+  var openversePromises = searchQueries.map(function (q) {
     if (!q) return Promise.resolve();
     return fetchOpenverseUrls(q, 2).then(function (list) {
       list.forEach(pushUrl);
@@ -1225,7 +1251,7 @@ function fetchCollageImages(count, dreamsText) {
   });
 
   return Promise.all(openversePromises).then(function () {
-    var queries = themes.map(function (theme) { return exactThemeQuery(theme, dreamsText); }).filter(Boolean);
+    var queries = searchQueries;
     var pexelsPromises = queries.map(function (q) {
       return fetchPhotoUrl(q).then(function (url) { if (url && urls.length < count) pushUrl(url); });
     });
@@ -1334,7 +1360,11 @@ function generateCollage(payload, fetchedImgs, userImgs) {
 
   var darkTheme = state.collageTheme === 'dark';
   /* Чистый фон без декоративных рамок и блюр-подложек. */
-  ctx.fillStyle = darkTheme ? '#171923' : '#f3ead8';
+  var aiPalette = window.__dreamsAiPlan && Array.isArray(window.__dreamsAiPlan.palette) ? window.__dreamsAiPlan.palette : [];
+  var aiBackground = aiPalette.length ? String(aiPalette[0]) : '';
+  // Принимаем только безопасные CSS-цвета; изображения остаются исходными.
+  if (!/^#[0-9a-f]{3,8}$/i.test(aiBackground) && !/^(?:ivory|beige|white|black|navy|sage|lavender|cream)$/i.test(aiBackground)) aiBackground = '';
+  ctx.fillStyle = aiBackground || (darkTheme ? '#171923' : '#f3ead8');
   ctx.fillRect(0, 0, W, H);
 
   /* Свои фото человека — в приоритет, дальше стоковые по желаниям.
@@ -1448,7 +1478,10 @@ document.getElementById('dreamsForm').addEventListener('submit', function (ev) {
   var dreamsForPhotos = state.mode === 'spheres'
     ? [els.love.value, els.health.value, els.finances.value, els.environment.value, els.family.value].join(' ')
     : els.dreamsText.value;
-  Promise.all([fetchCollageImages(neededStock, dreamsForPhotos), Promise.all(userImgPromises)])
+  getGeminiCollagePlan(dreamsForPhotos).then(function (aiPlan) {
+    window.__dreamsAiPlan = aiPlan;
+    return Promise.all([fetchCollageImages(neededStock, dreamsForPhotos, aiPlan), Promise.all(userImgPromises)]);
+  })
     .then(function (results) {
       var canvas = generateCollage(payload, results[0], results[1].filter(Boolean));
       canvas.toBlob(function (blob) {
@@ -1492,10 +1525,10 @@ document.getElementById('dreamsForm').addEventListener('submit', function (ev) {
             } else {
               showStatus('err', (data && data.error) ? data.error : 'Не удалось отправить картинку в бот. Попробуйте ещё раз или удерживайте картинку выше пальцем.');
             }
-          }).catch(function () {
+          }).catch(function (err) {
             btn.disabled = false;
             btn.textContent = oldText;
-            showStatus('err', 'Не удалось отправить PNG в бот (сеть/GAS). Удерживайте картинку выше пальцем и выберите «Сохранить изображение».');
+            showStatus('err', 'Не удалось отправить PNG в бот: ' + (err && err.message ? err.message : 'сеть/GAS') + '.');
           });
         }
         els.downloadBtn.onclick = sendCollageToBot;
@@ -1518,8 +1551,8 @@ document.getElementById('dreamsForm').addEventListener('submit', function (ev) {
                   if (!savedResult || !savedResult.ok) throw new Error(savedResult && savedResult.error || 'PNG не удалось сохранить в Drive.');
                   if (fileUrl) URL.revokeObjectURL(fileUrl);
                   blob = nextBlob; fileUrl = URL.createObjectURL(nextBlob); els.previewImg.src = fileUrl;
-                  btn.textContent = reserve.remaining > 0 ? '✨ Создать ещё вариант (' + reserve.remaining + ' осталось)' : 'Лимит — 3 коллажа';
-                  btn.disabled = reserve.remaining <= 0;
+                  btn.textContent = reserve.unlimited ? '✨ Создать ещё вариант (без лимита)' : (reserve.remaining > 0 ? '✨ Создать ещё вариант (' + reserve.remaining + ' осталось)' : 'Лимит — 3 коллажа');
+                  btn.disabled = !reserve.unlimited && reserve.remaining <= 0;
                   showStatus('ok', 'Вариант №' + reserve.collageNumber + ' сохранён. Его можно восстановить при следующем входе.');
                   loadCollageHistory();
                 });
@@ -1591,8 +1624,8 @@ document.getElementById('dreamsForm').addEventListener('submit', function (ev) {
               if (!reserve || !reserve.ok) { showStatus('err', reserve && reserve.error ? reserve.error : 'Не удалось зарегистрировать коллаж.'); finishSubmit(); return; }
               return saveCollageToDrive(payload, reserve.collageNumber, blob).then(function(savedResult){
                 if (!savedResult || !savedResult.ok) throw new Error(savedResult && savedResult.error || 'PNG не удалось сохранить в закрытую папку Drive.');
-                els.newCollageBtn.disabled = reserve.remaining <= 0;
-                els.newCollageBtn.textContent = reserve.remaining > 0 ? '✨ Создать ещё один вариант (' + reserve.remaining + ' осталось)' : 'Лимит — 3 коллажа';
+                els.newCollageBtn.disabled = !reserve.unlimited && reserve.remaining <= 0;
+                els.newCollageBtn.textContent = reserve.unlimited ? '✨ Создать ещё один вариант (без лимита)' : (reserve.remaining > 0 ? '✨ Создать ещё один вариант (' + reserve.remaining + ' осталось)' : 'Лимит — 3 коллажа');
                 showStatus('ok', payload.email
                   ? 'Заявка сохранена. Коллаж №' + reserve.collageNumber + ' сохранён. Письмо придёт на ' + payload.email + ' 31 декабря 2027 года 🎄'
                   : 'Заявка сохранена. Коллаж №' + reserve.collageNumber + ' сохранён — скачайте его или отправьте в Telegram ✨');
