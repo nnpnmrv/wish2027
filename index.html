@@ -1121,13 +1121,33 @@ function shuffleArr(arr) {
   return a;
 }
 
+/* Поиск живых фото по словам желания в Openverse (бесплатно, без ключа):
+   миллионы фото с открытой лицензией (Flickr, Wikimedia и др.), CORS открыт.
+   Берём только приличные по размеру (ширина от 500px) и с лицензией,
+   которую можно использовать: cc0, pdm, by, by-sa. */
+function fetchOpenverseUrls(query, want) {
+  var url = 'https://api.openverse.org/v1/images/?q=' + encodeURIComponent(query) +
+    '&page_size=12&fields=url,license,width,height';
+  return fetch(url)
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      var okLicenses = { 'cc0': 1, 'pdm': 1, 'by': 1, 'by-sa': 1 };
+      var results = (data && data.results) || [];
+      var good = results.filter(function (r) {
+        return r.url && (!r.width || r.width >= 500) && okLicenses[String(r.license || '').toLowerCase()] === 1;
+      });
+      return shuffleArr(good).slice(0, want).map(function (r) { return r.url; });
+    })
+    .catch(function () { return []; });
+}
+
 function fetchCollageImages(count, dreamsText) {
   /* Точность важнее плотности: на одно желание — 1–2 картинки по его словам.
-     «Машина» → 1–2 фото машины, а не восемь подряд. Общие фото (горы, лес)
-     НЕ подмешиваем впритык — пустые плитки зальёт градиент, это лучше,
-     чем чужие случайные картинки. Свои фото человека идут отдельно, первыми.
-     1) Тематические фото из THEME_PHOTOS по словам желаний.
-     2) Если задан Pexels-ключ в GAS — по 1 фото на тему оттуда же. */
+     «Машина» → 1–2 фото машины, а не восемь подряд. Свои фото человека
+     идут отдельно, первыми. Источники по приоритету:
+     1) Openverse — живой поиск по словам желаний (без ключа).
+     2) THEME_PHOTOS — проверенный встроенный список Unsplash по тем же словам.
+     3) Pexels через GAS — если задан ключ в свойствах скрипта. */
   var seen = {};
   var urls = [];
   function pushUrl(u) {
@@ -1136,14 +1156,28 @@ function fetchCollageImages(count, dreamsText) {
   var themes = detectThemes(dreamsText);
   /* не больше 6 тем, чтобы коллаж не превращался в винегрет */
   themes = themes.slice(0, 6);
-  themes.forEach(function (theme) {
-    shuffleArr(THEME_PHOTOS[theme] || []).slice(0, 2).forEach(pushUrl);
+
+  var openversePromises = themes.map(function (theme) {
+    var q = THEME_QUERIES[theme];
+    if (!q) return Promise.resolve();
+    return fetchOpenverseUrls(q, 2).then(function (list) {
+      list.forEach(pushUrl);
+    });
   });
-  var queries = themes.map(function (theme) { return THEME_QUERIES[theme]; }).filter(Boolean);
-  var pexelsPromises = queries.map(function (q) {
-    return fetchPhotoUrl(q).then(function (url) { if (url && urls.length < count) pushUrl(url); });
-  });
-  return Promise.all(pexelsPromises).then(function () {
+
+  return Promise.all(openversePromises).then(function () {
+    /* Добираем проверенными тематическими Unsplash до 2 на тему:
+       Openverse может дать меньше (фильтр по лицензии/размеру) или часть
+       фото не загрузится из-за CORS — тогда коллаж возьмёт запасные. */
+    themes.forEach(function (theme) {
+      shuffleArr(THEME_PHOTOS[theme] || []).slice(0, 2).forEach(pushUrl);
+    });
+    var queries = themes.map(function (theme) { return THEME_QUERIES[theme]; }).filter(Boolean);
+    var pexelsPromises = queries.map(function (q) {
+      return fetchPhotoUrl(q).then(function (url) { if (url && urls.length < count) pushUrl(url); });
+    });
+    return Promise.all(pexelsPromises);
+  }).then(function () {
     var chosen = urls.slice(0, count);
     return Promise.all(chosen.map(loadImage));
   }).then(function (imgs) {
