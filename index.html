@@ -343,8 +343,8 @@
         <li><span class="num">V</span><span><b>Пишите от себя и по-доброму.</b> Своими словами, без «надо» и критики. Одно желание — одна мысль: так его легче представить и легче запомнить.</span></li>
       </ol>
       <div class="nav" style="margin-top:22px">
-        <button type="button" class="btn-next" id="toPastBtn" style="flex:1;padding:16px;border-radius:14px;font-size:17px;font-weight:800">🌟 Вспомним 2026</button>
-        <button type="button" class="btn-next" id="skipPastBtn" style="flex:1;padding:16px;border-radius:14px;font-size:17px;font-weight:800">💭 Сразу к мечтам</button>
+        <button type="button" class="btn-next" id="toPastBtn" style="flex:1;padding:13px 10px;border-radius:14px;font-size:15px;font-weight:800;min-height:50px">🌟 Вспомним 2026</button>
+        <button type="button" class="btn-next" id="skipPastBtn" style="flex:1;padding:13px 10px;border-radius:14px;font-size:15px;font-weight:800;min-height:50px">💭 Сразу к мечтам</button>
       </div>
       <div class="optional-note" style="text-align:center">🌿 «Вспомним 2026» — короткий приятный тест про прошлый год. Не хочется? Нажмите «Сразу к мечтам» — это нормально.</div>
     </section>
@@ -1173,10 +1173,6 @@ function drawTile(ctx, img, x, y, w, h) {
     var scale = Math.max(w / img.width, h / img.height);
     var dw = img.width * scale, dh = img.height * scale;
     ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
-  } else {
-    var g = ctx.createLinearGradient(x, y, x + w, y + h);
-    g.addColorStop(0, '#6e1423'); g.addColorStop(1, '#b8912f');
-    ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
   }
   ctx.restore();
 }
@@ -1199,22 +1195,53 @@ function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxY) {
   return y;
 }
 
-/* Мозаичная сетка в стиле референса: плитки разных размеров на весь холст 1080×1920.
-   Координаты заданы долями ширины/высоты, пробелы между плитками — 10px. */
-var MOSAIC_TILES = [
-  {x:0.00, y:0.00, w:0.30, h:0.16}, {x:0.305, y:0.00, w:0.24, h:0.13},
-  {x:0.55, y:0.00, w:0.24, h:0.13}, {x:0.795, y:0.00, w:0.205, h:0.20},
-  {x:0.00, y:0.165, w:0.30, h:0.17}, {x:0.305, y:0.135, w:0.24, h:0.20},
-  {x:0.55, y:0.135, w:0.24, h:0.20}, {x:0.795, y:0.205, w:0.205, h:0.15},
-  {x:0.00, y:0.34, w:0.24, h:0.18}, {x:0.245, y:0.34, w:0.28, h:0.14},
-  {x:0.53, y:0.34, w:0.26, h:0.18}, {x:0.795, y:0.36, w:0.205, h:0.19},
-  {x:0.00, y:0.525, w:0.24, h:0.18}, {x:0.245, y:0.485, w:0.28, h:0.22},
-  {x:0.53, y:0.525, w:0.26, h:0.18}, {x:0.795, y:0.555, w:0.205, h:0.16},
-  {x:0.00, y:0.71, w:0.30, h:0.18}, {x:0.305, y:0.71, w:0.24, h:0.14},
-  {x:0.55, y:0.71, w:0.24, h:0.14}, {x:0.795, y:0.72, w:0.205, h:0.16},
-  {x:0.00, y:0.895, w:0.30, h:0.105}, {x:0.305, y:0.855, w:0.24, h:0.145},
-  {x:0.55, y:0.855, w:0.24, h:0.145}, {x:0.795, y:0.885, w:0.205, h:0.115}
-];
+/* Адаптивная мозаика: сетка строится ПОД фактическое число фото.
+   Сколько есть фото — из стольких и состоит коллаж на весь экран 1080×1920.
+   Пустых плиток нет вообще: мало фото → крупные плитки, много → мельче.
+   Координаты — доли ширины/высоты, пробелы между плитками — 10px. */
+function buildMosaicTiles(n) {
+  if (n <= 0) return [];
+  if (n === 1) return [{x:0, y:0, w:1, h:1}];
+  if (n === 2) return [
+    {x:0, y:0, w:1, h:0.52},
+    {x:0, y:0.535, w:1, h:0.465}
+  ];
+  if (n === 3) return [
+    {x:0, y:0, w:1, h:0.42},
+    {x:0, y:0.435, w:0.52, h:0.565},
+    {x:0.535, y:0.435, w:0.465, h:0.565}
+  ];
+  if (n === 4) return [
+    {x:0, y:0, w:0.55, h:0.42}, {x:0.565, y:0, w:0.435, h:0.42},
+    {x:0, y:0.435, w:0.435, h:0.565}, {x:0.45, y:0.435, w:0.55, h:0.565}
+  ];
+  if (n === 5) return [
+    {x:0, y:0, w:0.55, h:0.50}, {x:0.565, y:0, w:0.435, h:0.50},
+    {x:0, y:0.515, w:0.35, h:0.485}, {x:0.365, y:0.515, w:0.35, h:0.485}, {x:0.73, y:0.515, w:0.27, h:0.485}
+  ];
+  if (n === 6) return [
+    {x:0, y:0, w:0.55, h:0.36}, {x:0.565, y:0, w:0.435, h:0.36},
+    {x:0, y:0.375, w:0.35, h:0.31}, {x:0.365, y:0.375, w:0.35, h:0.31}, {x:0.73, y:0.375, w:0.27, h:0.31},
+    {x:0, y:0.70, w:1, h:0.30}
+  ];
+  /* 7+ фото: две колонки, высота строк делится поровну, ширины чередуются */
+  var rows = Math.ceil(n / 2);
+  var rowH = 1 / rows;
+  var tiles = [];
+  for (var r = 0; r < rows; r++) {
+    var y = r * rowH;
+    var leftW = (r % 2 === 0) ? 0.55 : 0.45;
+    var firstIdx = r * 2;
+    if (firstIdx >= n) break;
+    if (firstIdx + 1 >= n) {
+      tiles.push({x:0, y:y, w:1, h:rowH});
+    } else {
+      tiles.push({x:0, y:y, w:leftW, h:rowH});
+      tiles.push({x:leftW + 0.015, y:y, w:1 - leftW - 0.015, h:rowH});
+    }
+  }
+  return tiles;
+}
 
 function generateCollage(payload, fetchedImgs, userImgs) {
   var canvas = els.canvas;
@@ -1225,11 +1252,13 @@ function generateCollage(payload, fetchedImgs, userImgs) {
   ctx.fillStyle = '#f3ead8';
   ctx.fillRect(0, 0, W, H);
 
-  /* Свои фото человека — в приоритет, стоковые по желаниям добирают сетку до 24 плиток */
-  var tiles = userImgs.concat(fetchedImgs).slice(0, MOSAIC_TILES.length);
+  /* Свои фото человека — в приоритет, дальше стоковые по желаниям.
+     Сетка строится ровно под число имеющихся фото: пустых плиток нет. */
+  var tiles = userImgs.concat(fetchedImgs);
+  var mosaic = buildMosaicTiles(tiles.length);
   var gap = 10;
-  for (var i = 0; i < MOSAIC_TILES.length; i++) {
-    var t = MOSAIC_TILES[i];
+  for (var i = 0; i < mosaic.length; i++) {
+    var t = mosaic[i];
     drawTile(ctx, tiles[i] || null,
       t.x * W + gap / 2, t.y * H + gap / 2,
       t.w * W - gap, t.h * H - gap);
@@ -1284,7 +1313,8 @@ document.getElementById('dreamsForm').addEventListener('submit', function (ev) {
 
   var userImgPromises = state.photos.map(function (url) { return loadImage(url); });
 
-  var neededStock = Math.max(0, MOSAIC_TILES.length - state.photos.length);
+  /* стоковых фото просим с запасом: точный лимит по темам (1–2 на желание) задаёт fetchCollageImages */
+  var neededStock = 24;
   var dreamsForPhotos = state.mode === 'spheres'
     ? [els.love.value, els.health.value, els.finances.value, els.environment.value, els.family.value].join(' ')
     : els.dreamsText.value;
