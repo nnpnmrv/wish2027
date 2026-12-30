@@ -348,7 +348,8 @@
         <li><span class="num">II</span><span><b>Верьте, что желание исполнится.</b> Пишите так, будто вы уже в это поверили и не сомневаетесь. Вера — часть желания: она направляет ваши шаги лучше любых сомнений.</span></li>
         <li><span class="num">III</span><span><b>Добавьте удачу — и свои старания.</b> Пусть сбудется то, в чём помогут везение и удача, а остальное вы сделаете сами. Желание — это не только «повезёт», это ещё и ваши собственные действия.</span></li>
         <li><span class="num">IV</span><span><b>Желание может быть чётким или абстрактным.</b> Чёткое — назовите конкретно: квартира, сумма, поездка. Абстрактное — опишите своё состояние в момент получения желаемого: спокойствие, лёгкость, радость, тепло рядом с близкими.</span></li>
-        <li><span class="num">V</span><span><b>Пишите от себя и по-доброму.</b> Своими словами, без «надо» и критики. Одно желание — одна мысль: так его легче представить и легче запомнить.</span></li>
+        <li><span class="num">V</span><span><b>Формулируйте через желаемое, а не через отказ.</b> Не «бросить курить», «не болеть», «я не хочу долгов» или «не быть одной», а «я легко живу без сигарет», «я здорова», «у меня финансовая свобода», «рядом со мной любящие люди». Мозгу проще представить то, что вы выбираете.</span></li>
+        <li><span class="num">VI</span><span><b>Пишите от себя и по-доброму.</b> Своими словами, без «надо» и критики. Одно желание — одна мысль: так его легче представить и легче запомнить.</span></li>
       </ol>
       <div class="nav" style="margin-top:22px">
         <button type="button" class="btn-next" id="toPastBtn">🌟 Вспомним 2026</button>
@@ -433,6 +434,34 @@
         </div>
         <div class="nav"><button type="button" class="btn-back nav-prev arrow-btn" aria-label="Назад">←</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next btn-action">💭 К мечтам</button></div>
       </section>
+      <section class="screen" data-past="past_gratitude">
+        <div class="icon">🙏</div>
+        <h2>Практика благодарности<span class="en">Gratitude Practice</span></h2>
+        <p class="help">Остановитесь на минуту и вспомните 2026 год с теплом. За что вы больше всего благодарны?</p>
+        <label class="field-label" for="past_gratitude">Больше всего в 2026 году я благодарна/благодарен за…</label>
+        <textarea id="past_gratitude" rows="4" placeholder="Например: я благодарна за близких, здоровье, поддержку и возможность попробовать новое…"></textarea>
+        <div class="chips-label">Можно начать с одного из вариантов:</div>
+        <div class="chips">
+          <button type="button" class="chip" data-target="past_gratitude" data-text="Больше всего в 2026 году я благодарна за людей, которые были рядом. ">🤍 людей рядом</button>
+          <button type="button" class="chip" data-target="past_gratitude" data-text="Я благодарна за здоровье, дом и моменты спокойствия. ">🌿 спокойствие и здоровье</button>
+          <button type="button" class="chip" data-target="past_gratitude" data-text="Я благодарна себе за то, что продолжала идти вперёд. ">✨ себе и своему пути</button>
+        </div>
+        <div class="nav"><button type="button" class="btn-back nav-prev arrow-btn" aria-label="Назад">←</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next arrow-btn" aria-label="Далее">→</button></div>
+      </section>
+      <section class="screen" data-past="past_admired">
+        <div class="icon">🌟</div>
+        <h2>Кем я восхищалась / восхищался<span class="en">People Who Inspired Me</span></h2>
+        <p class="help">Кто вдохновлял вас в 2026 году? Это может быть близкий человек, публичная фигура или вы сами.</p>
+        <label class="field-label" for="past_admired">В 2026 году я восхищалась/восхищался…</label>
+        <textarea id="past_admired" rows="4" placeholder="Например: человеком, который не сдался; подругой за её смелость; собой за терпение…"></textarea>
+        <div class="chips-label">Подсказки:</div>
+        <div class="chips">
+          <button type="button" class="chip" data-target="past_admired" data-text="В 2026 году я восхищалась человеком, который смело шёл к своей цели. ">🎯 смелостью</button>
+          <button type="button" class="chip" data-target="past_admired" data-text="Я восхищалась близким человеком за доброту и поддержку. ">🤍 добротой</button>
+          <button type="button" class="chip" data-target="past_admired" data-text="Я восхищалась собой за то, что выдержала и продолжила. ">🌟 собой</button>
+        </div>
+        <div class="nav"><button type="button" class="btn-back nav-prev arrow-btn" aria-label="Назад">←</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next btn-action">💭 К мечтам</button></div>
+      </section>
     </div>
 
     <!-- ВЫБОР СПОСОБА МЕЧТ: свободный текст ИЛИ сферы (взаимоисключающе) -->
@@ -449,7 +478,7 @@
         <button type="button" class="choice-card" id="choiceSpheresBtn">
           <span class="cc-icon">🧭</span>
           <span class="cc-title">По сферам</span>
-          <span class="cc-desc">Пройдём по 5 сферам жизни по шагам: любовь, здоровье, финансы, дом, семья.</span>
+          <span class="cc-desc">Пройдём по важным сферам жизни: любовь, здоровье, финансы, карьера, дом, подарки, семья и путешествия.</span>
         </button>
       </div>
       <div class="nav"><button type="button" class="btn-back nav-prev arrow-btn" aria-label="Назад">←</button></div>
@@ -471,6 +500,8 @@
       </div>
       <label class="field-label" for="dreamsText">Мои мечты на 2027 год *</label>
       <textarea id="dreamsText" rows="8" placeholder="В 2027 году у меня…"></textarea>
+      <button type="button" id="formulateDreamBtn" style="margin:8px 0 4px;padding:10px 14px;border:1px solid var(--gold);border-radius:12px;background:transparent;color:var(--burgundy);font-weight:700">✨ Помочь сформулировать конкретнее</button>
+      <div id="formulateDreamResult" class="small-note" style="margin:4px 0 10px"></div>
       <div class="chips-label">Нажмите, чтобы добавить пример (потом можно изменить):</div>
       <div class="chips">
         <button type="button" class="chip" data-target="dreamsText" data-text="У меня здоровая сияющая кожа, я полна энергии и люблю своё тело. ">✨ здоровая кожа и энергия</button>
@@ -561,6 +592,30 @@
         </div>
         <div class="nav"><button type="button" class="btn-back nav-prev arrow-btn" aria-label="Назад">←</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next btn-action">💌 К письму</button></div>
       </section>
+      <section class="screen" data-sphere="career">
+        <div class="numeral">VI</div><h2>Карьера и развитие<span class="en">Career &amp; Growth</span></h2>
+        <p class="help">Какой профессиональной жизни вы хотите? Работа, бизнес, навыки, признание и интересные задачи.</p>
+        <label class="field-label" for="career">Мои мечты о карьере</label>
+        <textarea id="career" rows="5" placeholder="Например: я занимаюсь любимым делом, расту профессионально и получаю достойный доход…"></textarea>
+        <div class="chips"><button type="button" class="chip" data-target="career" data-text="Я занимаюсь любимым делом и расту профессионально. ">🚀 любимое дело</button><button type="button" class="chip" data-target="career" data-text="Мой труд ценят, а мои доходы растут. ">📈 рост и признание</button></div>
+        <div class="nav"><button type="button" class="btn-back nav-prev arrow-btn" aria-label="Назад">←</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next arrow-btn" aria-label="Далее">→</button></div>
+      </section>
+      <section class="screen" data-sphere="gifts">
+        <div class="numeral">VII</div><h2>Материальные желания<span class="en">Material Wishes</span></h2>
+        <p class="help">Что вы хотите приобрести, получить в подарок или создать своими руками? Здесь можно писать конкретно.</p>
+        <label class="field-label" for="gifts">Мои материальные желания</label>
+        <textarea id="gifts" rows="5" placeholder="Например: у меня новый ноутбук, автомобиль мечты, красивый гардероб или уютный дом…"></textarea>
+        <div class="chips"><button type="button" class="chip" data-target="gifts" data-text="У меня есть вещь, о которой я давно мечтала/мечтал. ">🎁 подарок мечты</button><button type="button" class="chip" data-target="gifts" data-text="Я легко приобретаю качественные вещи и радуюсь им. ">✨ качественные вещи</button></div>
+        <div class="nav"><button type="button" class="btn-back nav-prev arrow-btn" aria-label="Назад">←</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next arrow-btn" aria-label="Далее">→</button></div>
+      </section>
+      <section class="screen" data-sphere="travel">
+        <div class="numeral">VIII</div><h2>Путешествия и впечатления<span class="en">Travel &amp; Experiences</span></h2>
+        <p class="help">Куда вы хотите поехать и какие чувства испытать в 2027 году?</p>
+        <label class="field-label" for="travel">Мои мечты о путешествиях</label>
+        <textarea id="travel" rows="5" placeholder="Например: я путешествую к морю, открываю новые города и создаю яркие воспоминания…"></textarea>
+        <div class="chips"><button type="button" class="chip" data-target="travel" data-text="Я путешествую туда, куда давно хотела/хотел, и чувствую свободу. ">✈️ свобода путешествий</button><button type="button" class="chip" data-target="travel" data-text="Я открываю новые места и привожу домой тёплые воспоминания. ">🌅 новые впечатления</button></div>
+        <div class="nav"><button type="button" class="btn-back nav-prev arrow-btn" aria-label="Назад">←</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next btn-action">💌 К письму</button></div>
+      </section>
     </div>
 
     <!-- EMAIL / ФОТО / ФИНАЛ -->
@@ -635,7 +690,7 @@
    ВАЖНО: если вы уже вставляли URL в старую версию index.html — скопируйте его
    оттуда в эту строку, иначе форма не найдёт таблицу и даты из свойств скрипта.
    ============================================================ */
-var GAS_URL = 'https://script.google.com/macros/s/AKfycby_668Jtv5apo0Qa_OX4724CdtYIWnwnmOsQ6vOZjNSqPs93EwrmSYTudQuY4Ar3e4K/exec';
+var GAS_URL = 'https://script.google.com/macros/s/AKfycbyg6bpG34rJkvQ7oWwGajDZ7Idp1HDzjbE1ALWNru7kPNePij8SEX0lmmBF81SpzNRP/exec';
 
 var tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
 if (tg) { tg.ready(); tg.expand(); }
@@ -678,7 +733,7 @@ trackDreamsEvent('app_open');
   }
 })();
 
-var state = { step: 0, mode: 'free', formOpen: null, submitting: false, photos: [], skipPast: false, collageTheme: 'light', trackedFormStart: false };
+var state = { step: 0, mode: 'free', formOpen: null, submitting: false, photos: [], skipPast: false, collageTheme: 'light', collageVariant: 0, trackedFormStart: false };
 
 var els = {
   dreamsText: document.getElementById('dreamsText'),
@@ -692,6 +747,11 @@ var els = {
   past_success: document.getElementById('past_success'),
   past_failed: document.getElementById('past_failed'),
   past_best: document.getElementById('past_best'),
+  past_gratitude: document.getElementById('past_gratitude'),
+  past_admired: document.getElementById('past_admired'),
+  career: document.getElementById('career'),
+  gifts: document.getElementById('gifts'),
+  travel: document.getElementById('travel'),
   email: document.getElementById('email'),
   consentLabel: document.getElementById('consentLabel'),
   consent: document.getElementById('consent'),
@@ -735,8 +795,8 @@ function screensList() {
   return list;
 }
 
-var PAST_NAMES = { past_good: '🌿 Прошлый год: хорошее', past_proud: '🏆 Чем я горжусь', past_success: '✅ Что получилось', past_failed: '🌱 Что не получилось', past_best: '🌟 Самое классное' };
-var SPHERE_NAMES = { love: '💖 Любовь', health: '🌿 Здоровье', finances: '💰 Финансы', environment: '🏡 Окружение и дом', family: '👨‍👩‍👧 Семья' };
+var PAST_NAMES = { past_good: '🌿 Прошлый год: хорошее', past_proud: '🏆 Чем я горжусь', past_success: '✅ Что получилось', past_failed: '🌱 Что не получилось', past_best: '🌟 Самое классное', past_gratitude: '🙏 Благодарность', past_admired: '🌟 Кем я восхищался' };
+var SPHERE_NAMES = { love: '💖 Любовь', health: '🌿 Здоровье', finances: '💰 Финансы', environment: '🏡 Окружение и дом', family: '👨‍👩‍👧 Семья', career: '🚀 Карьера и развитие', gifts: '🎁 Материальные желания', travel: '✈️ Путешествия' };
 
 function screenTitle(screen) {
   if (screen.id === 'screenRules') return 'Правила желаний ✨';
@@ -754,7 +814,7 @@ function updateRecap() {
   var parts = [];
   var pastLines = [];
   [['past_good', '🌿 Хорошее в 2026-м'], ['past_proud', '🏆 Горжусь'], ['past_success', '✅ Получилось'],
-   ['past_failed', '🌱 Не получилось / научило'], ['past_best', '🌟 Самое классное']].forEach(function (pair) {
+   ['past_failed', '🌱 Не получилось / научило'], ['past_best', '🌟 Самое классное'], ['past_gratitude', '🙏 Благодарность'], ['past_admired', '🌟 Восхищение']].forEach(function (pair) {
     var v = els[pair[0]].value.trim();
     if (v) pastLines.push(pair[1] + ': ' + v);
   });
@@ -763,7 +823,7 @@ function updateRecap() {
   if (state.mode === 'spheres') {
     var sphereLines = [];
     [['love', '💖 Любовь'], ['health', '🌿 Здоровье'], ['finances', '💰 Финансы'],
-     ['environment', '🏡 Окружение и дом'], ['family', '👨‍👩‍👧 Семья']].forEach(function (pair) {
+     ['environment', '🏡 Окружение и дом'], ['family', '👨‍👩‍👧 Семья'], ['career', '🚀 Карьера и развитие'], ['gifts', '🎁 Материальные желания'], ['travel', '✈️ Путешествия']].forEach(function (pair) {
       sphereLines.push(pair[1] + ': ' + (els[pair[0]].value.trim() || '—'));
     });
     parts.push('🧭 Мечты по сферам:\n' + sphereLines.join('\n'));
@@ -808,7 +868,7 @@ function chooseMode(mode) {
   if (mode === 'spheres') {
     els.dreamsText.value = '';
   } else {
-    ['love', 'health', 'finances', 'environment', 'family'].forEach(function (k) { els[k].value = ''; });
+    ['love', 'health', 'finances', 'environment', 'family', 'career', 'gifts', 'travel'].forEach(function (k) { els[k].value = ''; });
   }
   hideStatus();
   state.step++;
@@ -939,7 +999,7 @@ if (isGasConfigured()) {
 function validate() {
   if (state.formOpen === false) return 'Форма сейчас закрыта. Загляните в даты открытия (30 декабря — 1 января, настраивается в свойствах скрипта).';
   if (state.mode === 'spheres') {
-    var names = [['love', 'Любовь'], ['health', 'Здоровье'], ['finances', 'Финансы'], ['environment', 'Окружение и дом'], ['family', 'Семья']];
+    var names = [['love', 'Любовь'], ['health', 'Здоровье'], ['finances', 'Финансы'], ['environment', 'Окружение и дом'], ['family', 'Семья'], ['career', 'Карьера и развитие'], ['gifts', 'Материальные желания'], ['travel', 'Путешествия и впечатления']];
     for (var i = 0; i < names.length; i++) {
       if (!els[names[i][0]].value.trim()) return 'Заполните все 5 сфер. Не заполнено: «' + names[i][1] + '». Вернитесь назад по шагам.';
     }
@@ -1018,7 +1078,7 @@ syncQuoteFields();
 function collectPayload() {
   var spheresMode = state.mode === 'spheres';
   var allText = spheresMode
-    ? [els.love.value, els.health.value, els.finances.value, els.environment.value, els.family.value].join(' ')
+    ? [els.love.value, els.health.value, els.finances.value, els.environment.value, els.family.value, els.career.value, els.gifts.value, els.travel.value].join(' ')
     : els.dreamsText.value;
   /* Цитата: своя из поля — в приоритете; «без цитаты» — пустая строка;
      иначе выбранная из списка; если ничего не выбрано — автоматическая по хэшу */
@@ -1034,11 +1094,16 @@ function collectPayload() {
     finances: spheresMode ? els.finances.value.trim() : '',
     environment: spheresMode ? els.environment.value.trim() : '',
     family: spheresMode ? els.family.value.trim() : '',
+    career: spheresMode ? els.career.value.trim() : '',
+    gifts: spheresMode ? els.gifts.value.trim() : '',
+    travel: spheresMode ? els.travel.value.trim() : '',
     past_good: els.past_good.value.trim(),
     past_proud: els.past_proud.value.trim(),
     past_success: els.past_success.value.trim(),
     past_failed: els.past_failed.value.trim(),
     past_best: els.past_best.value.trim(),
+    past_gratitude: els.past_gratitude.value.trim(),
+    past_admired: els.past_admired.value.trim(),
     quote: chosenQuote,
     email: els.email.value.trim(),
     consent: !!els.consent.checked
@@ -1073,7 +1138,10 @@ var THEME_KEYWORDS = [
   ['love',      /любл|любов|отношен|партн[её]р|муж|муж[ау]|жена|жен[ау]|свадьб|встреч[аиу]|романтик|вместе с ним|вместе с ней|супруг/i],
   ['family',    /семь|семь[яи]|родител|мама|папа|бабушк|дедушк|близкие|близких|родствен|сестр|брат|всей семь/i],
   ['pets',      /кот|кошк|кошеч|собак|щенок|щенка|питом|животн|хомяк|попугай/i],
-  ['study',     /уч[её]б|учеб|университет|институт|школ|экзамен|диплом|язык|английск|курс|обучени|диссертац|поступ/i]
+  ['study',     /уч[её]б|учеб|университет|институт|школ|экзамен|диплом|язык|английск|курс|обучени|диссертац|поступ/i],
+  ['career',    /карьер|работ|бизнес|проект|профес|повышени|клиент|зарплат|доход|дело жизни/i],
+  ['gifts',     /подар|купить|покупк|автомобил|машин|ноутбук|телефон|вещ|гардероб|украшени|материал/i],
+  ['travel',    /путешеств|поездк|море|океан|страна|город|отдых|отпуск|тур|впечатлен/i]
 ];
 function detectThemes(text) {
   var t = String(text || '').toLowerCase();
@@ -1087,7 +1155,8 @@ var THEME_QUERIES = {
   car: 'luxury car', pregnancy: 'pregnant woman', sport: 'gym workout fitness',
   beauty: 'beauty skincare woman', home: 'cozy home interior',
   love: 'couple in love', family: 'happy family', pets: 'cute dog cat',
-  study: 'student studying books'
+  study: 'student studying books', career: 'career professional success',
+  gifts: 'dream purchase luxury lifestyle', travel: 'travel beautiful destination'
 };
 /* Точный запрос под конкретную марку/тему из текста человека:
    написал «BMW» — ищем именно BMW, а не случайную красивую машину. */
@@ -1212,6 +1281,45 @@ function getGeminiCollagePlan(dreamsText) {
     });
 }
 
+function attachFormulationHelper(textarea, label, existingButton, existingResult) {
+  if (!textarea || textarea.dataset.formulationHelper === '1') return;
+  textarea.dataset.formulationHelper = '1';
+  var button = existingButton || document.createElement('button');
+  if (!existingButton) {
+    button.type = 'button';
+    button.textContent = '✨ Помочь сформулировать конкретнее';
+    button.style.cssText = 'margin:8px 0 4px;padding:10px 14px;border:1px solid var(--gold);border-radius:12px;background:transparent;color:var(--burgundy);font-weight:700';
+    textarea.parentNode.insertBefore(button, textarea.nextSibling);
+  }
+  var result = existingResult || document.createElement('div');
+  if (!existingResult) { result.className = 'small-note'; result.style.margin = '4px 0 10px'; button.parentNode.insertBefore(result, button.nextSibling); }
+  button.addEventListener('click', function () {
+    var text = textarea.value.trim();
+    if (!text) { result.textContent = 'Сначала напишите желание хотя бы несколькими словами.'; return; }
+    if (!isGasConfigured() || !window.Telegram || !Telegram.WebApp || !Telegram.WebApp.initData) { result.textContent = 'Откройте Mini App из Telegram и добавьте GEMINI_API_KEY в свойства Apps Script.'; return; }
+    button.disabled = true; button.textContent = '⏳ ИИ подбирает формулировки…'; result.textContent = '';
+    postGas({ action: 'gemini_formulate_dream', initData: Telegram.WebApp.initData, dream: text, sphere: label || '' })
+      .then(function (data) {
+        if (!data || !data.ok || !Array.isArray(data.suggestions)) throw new Error(data && data.error || 'ИИ не вернул варианты.');
+        result.innerHTML = '<div style="margin:6px 0;font-weight:700">Выберите вариант или оставьте свой текст:</div>';
+        data.suggestions.forEach(function (suggestion) {
+          var choice = document.createElement('button'); choice.type = 'button'; choice.textContent = suggestion;
+          choice.style.cssText = 'display:block;width:100%;margin:6px 0;padding:10px 12px;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)';
+          choice.addEventListener('click', function () { textarea.value = suggestion; textarea.dispatchEvent(new Event('input', { bubbles: true })); result.innerHTML = '✅ Формулировка добавлена — её можно отредактировать.'; });
+          result.appendChild(choice);
+        });
+      }).catch(function (err) { result.textContent = err.message || 'Не удалось получить подсказки ИИ.'; })
+      .finally(function () { button.disabled = false; button.textContent = '✨ Помочь сформулировать конкретнее'; });
+  });
+}
+
+attachFormulationHelper(document.getElementById('dreamsText'), 'Мои мечты на 2027 год', document.getElementById('formulateDreamBtn'), document.getElementById('formulateDreamResult'));
+Array.prototype.forEach.call(document.querySelectorAll('#sphereScreens textarea'), function (textarea) {
+  var section = textarea.closest('[data-sphere]');
+  var label = section ? (section.querySelector('h2') || {}).textContent || '' : '';
+  attachFormulationHelper(textarea, label.replace(/\s*English.*$/i, ''));
+});
+
 function fetchCollageImages(count, dreamsText, aiPlan) {
   /* Точность важнее плотности: на одно желание — 1–2 картинки по его словам.
      «Машина» → 1–2 фото машины, а не восемь подряд. Свои фото человека
@@ -1280,11 +1388,22 @@ function roundRectPath(ctx, x, y, w, h, r) {
 
 function drawTile(ctx, img, x, y, w, h) {
   if (!img) return;
-  // Заполняем плитку без растяжения и без размытой подложки.
-  // Для фото с другим соотношением сторон используется аккуратный center-crop.
-  var scale = Math.min(w / img.width, h / img.height);
-  var dw = img.width * scale, dh = img.height * scale;
+  ctx.save();
+  roundRectPath(ctx, x, y, w, h, 18);
+  ctx.clip();
+  /* Не режем предметы по центру: сначала мягкая подложка из этого же фото,
+     затем исходное фото целиком в режиме contain. Особенно важно для BMW,
+     автомобилей и других объектов, где края должны остаться видимыми. */
+  var cover = Math.max(w / img.width, h / img.height);
+  var cw = img.width * cover, ch = img.height * cover;
+  ctx.save();
+  ctx.filter = 'blur(24px) brightness(1.04)';
+  ctx.drawImage(img, x + (w - cw) / 2 - 24, y + (h - ch) / 2 - 24, cw + 48, ch + 48);
+  ctx.restore();
+  var fit = Math.min(w / img.width, h / img.height);
+  var dw = img.width * fit, dh = img.height * fit;
   ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+  ctx.restore();
 }
 
 function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxY) {
@@ -1309,7 +1428,7 @@ function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxY) {
    Сколько есть фото — из стольких и состоит коллаж на весь экран 1080×1920.
    Пустых плиток нет вообще: мало фото → крупные плитки, много → мельче.
    Координаты — доли ширины/высоты, пробелы между плитками — 10px. */
-function buildMosaicTiles(n) {
+function buildMosaicTiles(n, variant) {
   if (n <= 0) return [];
   if (n === 1) return [{x:0, y:0, w:1, h:1}];
   if (n === 2) return [
@@ -1334,20 +1453,31 @@ function buildMosaicTiles(n) {
     {x:0, y:0.375, w:0.35, h:0.31}, {x:0.365, y:0.375, w:0.35, h:0.31}, {x:0.73, y:0.375, w:0.27, h:0.31},
     {x:0, y:0.70, w:1, h:0.30}
   ];
-  /* 7+ фото: две колонки, высота строк делится поровну, ширины чередуются */
-  var rows = Math.ceil(n / 2);
+  /* Для большого количества фото используем разные шаблоны:
+     0 — две колонки, 1 — три, 2 — четыре, 3 — чередование 2/3.
+     Поэтому 20 фото действительно попадают в коллаж, но каждый вариант
+     выглядит по-разному, а не является только сменой цвета. */
+  var mode = Math.abs(Number(variant) || 0) % 4;
+  var columns = mode === 0 ? 2 : (mode === 1 ? 3 : (mode === 2 ? 4 : 3));
+  var rowCounts = [];
+  if (mode === 3) {
+    var left = n;
+    while (left > 0) { var count = rowCounts.length % 2 === 0 ? 2 : 3; count = Math.min(count, left); rowCounts.push(count); left -= count; }
+  } else {
+    var rowsForGrid = Math.ceil(n / columns);
+    for (var g = 0; g < rowsForGrid; g++) rowCounts.push(Math.min(columns, n - g * columns));
+  }
+  var rows = rowCounts.length;
   var rowH = 1 / rows;
   var tiles = [];
   for (var r = 0; r < rows; r++) {
     var y = r * rowH;
-    var leftW = (r % 2 === 0) ? 0.55 : 0.45;
-    var firstIdx = r * 2;
+    var firstIdx = rowCounts.slice(0, r).reduce(function (sum, value) { return sum + value; }, 0);
     if (firstIdx >= n) break;
-    if (firstIdx + 1 >= n) {
-      tiles.push({x:0, y:y, w:1, h:rowH});
-    } else {
-      tiles.push({x:0, y:y, w:leftW, h:rowH});
-      tiles.push({x:leftW + 0.015, y:y, w:1 - leftW - 0.015, h:rowH});
+    var count = rowCounts[r];
+    for (var c = 0; c < count; c++) {
+      var colW = 1 / count;
+      tiles.push({x:c * colW + 0.008, y:y + 0.006, w:colW - 0.016, h:rowH - 0.018});
     }
   }
   return tiles;
@@ -1368,10 +1498,16 @@ function generateCollage(payload, fetchedImgs, userImgs) {
   ctx.fillRect(0, 0, W, H);
 
   /* Свои фото человека — в приоритет, дальше стоковые по желаниям.
-     Сетка строится ровно под число имеющихся фото: пустых плиток нет. */
+     Сохраняем до 20 фактических изображений: количество карточек теперь
+     определяется фото пользователя и найденными релевантными желаниями. */
   var tiles = userImgs.concat(fetchedImgs).slice(0, 20);
+  if (state.collageVariant % 2 === 1 && tiles.length > 2) {
+    var ownCount = Math.min(userImgs.length, tiles.length);
+    var stockPart = tiles.slice(ownCount).reverse();
+    tiles = tiles.slice(0, ownCount).concat(stockPart);
+  }
   window.__lastCollageData = { payload: payload, fetchedImgs: fetchedImgs, userImgs: userImgs };
-  var mosaic = buildMosaicTiles(tiles.length);
+  var mosaic = buildMosaicTiles(tiles.length, state.collageVariant);
   var gap = 10;
   for (var i = 0; i < mosaic.length; i++) {
     var t = mosaic[i];
@@ -1380,34 +1516,33 @@ function generateCollage(payload, fetchedImgs, userImgs) {
       t.w * W - gap, t.h * H - gap);
   }
 
-  /* белая карточка с цитатой в центре — только если пользователь выбрал цитату.
-     Если выбрал «без цитаты» — чистая мозаика из фото, карточки нет. */
+  /* Цитата получает отдельный типографический шаблон в каждом варианте. */
   var quoteText = String(payload.quote || '').trim();
   if (quoteText) {
-    var cardW = Math.round(W * 0.52), cardH = Math.round(H * 0.20);
-    var cardX = Math.round((W - cardW) / 2), cardY = Math.round(H * 0.42);
+    var quoteVariant = Math.abs(Number(state.collageVariant) || 0) % 4;
+    var cardW = quoteVariant === 1 ? Math.round(W * 0.82) : (quoteVariant === 3 ? Math.round(W * 0.58) : Math.round(W * 0.64));
+    var cardH = quoteVariant === 2 ? Math.round(H * 0.14) : Math.round(H * 0.19);
+    var cardX = Math.round((W - cardW) / 2);
+    var cardY = quoteVariant === 1 ? Math.round(H * 0.055) : (quoteVariant === 2 ? Math.round(H * 0.80) : Math.round(H * 0.41));
     ctx.save();
-    ctx.shadowColor = 'rgba(0,0,0,0.22)';
-    ctx.shadowBlur = 36;
-    ctx.shadowOffsetY = 10;
-    ctx.fillStyle = darkTheme ? '#252936' : '#ffffff';
-    roundRectPath(ctx, cardX, cardY, cardW, cardH, 10);
-    ctx.fill();
+    ctx.shadowColor = 'rgba(0,0,0,0.24)'; ctx.shadowBlur = quoteVariant === 3 ? 12 : 30; ctx.shadowOffsetY = 8;
+    ctx.fillStyle = quoteVariant === 1 ? 'rgba(255,250,240,0.93)' : (quoteVariant === 2 ? 'rgba(25,25,30,0.88)' : (darkTheme ? '#252936' : '#ffffff'));
+    if (quoteVariant === 3) {
+      ctx.strokeStyle = darkTheme ? '#e8c77a' : '#6e1423'; ctx.lineWidth = 5;
+      roundRectPath(ctx, cardX, cardY, cardW, cardH, 18); ctx.fill(); ctx.stroke();
+    } else { roundRectPath(ctx, cardX, cardY, cardW, cardH, quoteVariant === 2 ? 4 : 14); ctx.fill(); }
     ctx.restore();
 
     ctx.textAlign = 'center';
-    ctx.fillStyle = darkTheme ? '#F3D9A5' : '#6e1423';
-    ctx.font = '700 72px Georgia, serif';
-    ctx.fillText('”', cardX + cardW - 78, cardY + 92);
-
-    var qSize = quoteText.length > 90 ? 40 : (quoteText.length > 55 ? 46 : 52);
-    ctx.fillStyle = darkTheme ? '#F3D9A5' : '#6e1423';
-    ctx.font = '700 ' + qSize + 'px Georgia, "Times New Roman", serif';
-    wrapText(ctx, quoteText, cardX + cardW / 2, cardY + 118, cardW - 110, qSize + 14, cardY + cardH - 46);
-
-    ctx.fillStyle = darkTheme ? '#E8C77A' : '#b8912f';
-    ctx.font = 'italic 600 34px Georgia, serif';
-    ctx.fillText('Dreams 2027', cardX + cardW / 2, cardY + cardH - 34);
+    var quoteColor = quoteVariant === 2 ? '#f7ead0' : (darkTheme ? '#F3D9A5' : '#6e1423');
+    var qSize = quoteText.length > 90 ? 34 : (quoteText.length > 55 ? 42 : 50);
+    ctx.fillStyle = quoteColor;
+    ctx.font = quoteVariant === 2 ? 'italic 700 ' + qSize + 'px Georgia, serif' : (quoteVariant === 3 ? '600 ' + qSize + 'px Georgia, serif' : '700 ' + qSize + 'px Georgia, serif');
+    wrapText(ctx, quoteText, cardX + cardW / 2, cardY + (quoteVariant === 2 ? 70 : 92), cardW - 86, qSize + 14, cardY + cardH - 42);
+    if (quoteVariant !== 2) {
+      ctx.fillStyle = darkTheme ? '#E8C77A' : '#b8912f'; ctx.font = 'italic 600 28px Georgia, serif';
+      ctx.fillText('Dreams 2027', cardX + cardW / 2, cardY + cardH - 25);
+    }
   }
 
   return canvas;
@@ -1473,10 +1608,11 @@ document.getElementById('dreamsForm').addEventListener('submit', function (ev) {
 
   var userImgPromises = state.photos.map(function (url) { return loadImage(url); });
 
-  /* стоковых фото просим с запасом: точный лимит по темам (1–2 на желание) задаёт fetchCollageImages */
-  var neededStock = 24;
+  /* Подбираем запас до 20 карточек: итоговое количество определяется
+     реальными загруженными фото и релевантными результатами по желаниям. */
+  var neededStock = 20;
   var dreamsForPhotos = state.mode === 'spheres'
-    ? [els.love.value, els.health.value, els.finances.value, els.environment.value, els.family.value].join(' ')
+    ? [els.love.value, els.health.value, els.finances.value, els.environment.value, els.family.value, els.career.value, els.gifts.value, els.travel.value].join(' ')
     : els.dreamsText.value;
   getGeminiCollagePlan(dreamsForPhotos).then(function (aiPlan) {
     window.__dreamsAiPlan = aiPlan;
@@ -1532,15 +1668,16 @@ document.getElementById('dreamsForm').addEventListener('submit', function (ev) {
           });
         }
         els.downloadBtn.onclick = sendCollageToBot;
-        els.newCollageBtn.disabled = true;
+        els.newCollageBtn.disabled = false;
         els.newCollageBtn.onclick = function () {
           var btn = els.newCollageBtn;
           btn.disabled = true; btn.textContent = '⏳ Создаём вариант…';
           var saved = window.__lastCollageData;
           var nextTheme = state.collageTheme === 'dark' ? 'light' : 'dark';
           var nextPayload = Object.assign({}, saved.payload);
+          state.collageVariant = (state.collageVariant || 0) + 1;
           state.collageTheme = nextTheme; els.collageTheme.value = nextTheme;
-          // Не перемешиваем фотографии: второй вариант сохраняет релевантность и порядок.
+          // Меняем композицию/порядок стоковых фото, но не трогаем пользовательские.
           var nextCanvas = generateCollage(nextPayload, saved.fetchedImgs, saved.userImgs);
           nextCanvas.toBlob(function (nextBlob) {
             if (!nextBlob) { btn.disabled = false; btn.textContent = '✨ Создать ещё один вариант'; showStatus('err', 'Не удалось собрать PNG. Попробуйте ещё раз.'); return; }
@@ -1660,3 +1797,6 @@ showStep();
 </script>
 </body>
 </html>
+
+
+правки: 
