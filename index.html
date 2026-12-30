@@ -7,7 +7,33 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,600;0,800;1,600;1,800&family=Manrope:wght@400;500;600;700;800&family=Great+Vibes&family=Dancing+Script:wght@600;700&family=Alex+Brush&family=Allura&family=Pacifico&family=Lobster&family=Caveat:wght@600;700&family=Marck+Script&family=Bad+Script&family=EB+Garamond:ital,wght@0,600;1,600&family=Merriweather:ital,wght@0,700;0,900;1,700&family=Cinzel:wght@700;900&family=Marcellus&family=Forum&family=Cormorant+SC:wght@600;700&family=Playfair+Display+SC:wght@700;900&family=PT+Serif:ital,wght@0,700;1,700&family=PT+Sans+Narrow:wght@700&family=Rubik+Mono+One&display=swap" rel="stylesheet">
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+/* Снимаем только метаданные запуска ДО загрузки SDK. Значения query/hash не сохраняем. */
+(function () {
+  var boot = window.__dreamsTelegramBoot = { sdkState: 'ожидание загрузки', scriptErrors: 0, promiseErrors: 0, sdkResourceErrors: 0 };
+  var allowed = ['tgWebAppData', 'tgWebAppPlatform', 'tgWebAppVersion', 'tgWebAppThemeParams', 'tgWebAppStartParam', 'tgWebAppFullscreen', 'tgWebAppShowSettings', 'tgWebAppBotInline'];
+  try {
+    var hash = new URLSearchParams(location.hash.replace(/^#/, ''));
+    var query = new URLSearchParams(location.search);
+    boot.hashHasData = hash.has('tgWebAppData');
+    boot.queryHasData = query.has('tgWebAppData');
+    boot.hashKeys = allowed.filter(function (key) { return hash.has(key); });
+    boot.queryKeys = allowed.filter(function (key) { return query.has(key); });
+    boot.platformPresent = hash.has('tgWebAppPlatform') || query.has('tgWebAppPlatform');
+    boot.versionPresent = hash.has('tgWebAppVersion') || query.has('tgWebAppVersion');
+  } catch (ignored) { boot.launchParseError = true; }
+  window.addEventListener('error', function (event) {
+    var target = event.target;
+    if (target && target.tagName === 'SCRIPT') {
+      if (String(target.src || '').indexOf('https://telegram.org/js/telegram-web-app.js') === 0) {
+        boot.sdkState = 'ошибка загрузки'; boot.sdkResourceErrors++;
+      } else { boot.scriptErrors++; }
+    } else if (event instanceof ErrorEvent) { boot.scriptErrors++; }
+  }, true);
+  window.addEventListener('unhandledrejection', function () { boot.promiseErrors++; });
+})();
+</script>
+<script id="telegramWebAppSdk" src="https://telegram.org/js/telegram-web-app.js" onload="window.__dreamsTelegramBoot.sdkState='скрипт загружен'" onerror="window.__dreamsTelegramBoot.sdkState='ошибка загрузки'"></script>
 <style>
   :root{
     --cream:#f7f0e1; --ink:#33241a;
@@ -285,19 +311,47 @@
   }
   .small-note{font-size:13px;color:var(--muted);line-height:1.55;margin-top:10px}
   canvas{display:none}
-  .wrap.is-admin> :not(#adminPanel){display:none!important}
+  .wrap.is-admin> :not(#adminPanel):not(#telegramDiagnostics){display:none!important}
   .admin-panel[hidden]{display:none!important}.admin-panel:not([hidden]){display:block}
-  .admin-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.admin-stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}.admin-stat b{display:block;font-size:22px;color:var(--burgundy)}.admin-request{margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff}.admin-request img{display:block;max-width:100%;max-height:540px;margin:12px auto;border-radius:10px}.admin-request .nav{margin-top:12px}
+  .admin-tools{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fffdf8}.admin-tools input{width:100%;margin:8px 0;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit}.admin-tools .nav{margin-top:8px}.admin-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.admin-stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}.admin-stat b{display:block;font-size:22px;color:var(--burgundy)}.admin-request{margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff}.admin-request img{display:block;max-width:100%;max-height:540px;margin:12px auto;border-radius:10px}.admin-request .nav{margin-top:12px}
 
   @media (prefers-reduced-motion: reduce){
     .snow span,.ornament,.sparkles span,.tree-wrap,.tree-star,.light-a,.light-b,.light-c,.garland{animation:none!important}
   }
+
+  .telegram-diagnostics{margin:16px 0;background:#fffdf8;border:1.5px solid var(--gold);border-radius:18px;padding:16px;box-shadow:0 8px 24px rgba(110,20,35,.08)}
+  .telegram-diagnostics summary{cursor:pointer;font-size:16px;font-weight:800;color:var(--burgundy)}
+  .telegram-diagnostics[open] summary{margin-bottom:10px}
+  .telegram-diagnostics .diagnostic-summary{font-size:13px;line-height:1.6;color:var(--ink);padding:12px;border-radius:10px;background:#f8ecd0;margin:10px 0}
+  .telegram-diagnostics[data-state="ok"] .diagnostic-summary{background:#edf5e7}
+  .diagnostic-fields{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);margin:14px 0;font-size:12px;line-height:1.55}
+  .diagnostic-fields dt,.diagnostic-fields dd{margin:0;padding:8px 4px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+  .diagnostic-fields dt{color:var(--muted)}.diagnostic-fields dd{font-weight:700;color:var(--ink)}
+  .diagnostic-actions{display:flex;flex-wrap:wrap;gap:8px}
+  .diagnostic-actions button{min-height:42px;flex:1 1 140px;font:700 12px "Manrope",sans-serif;padding:10px 12px;border-radius:10px;cursor:pointer}
+  .telegram-diagnostics textarea{width:100%;margin-top:12px;font:12px monospace}
+  .telegram-diagnostics [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <div class="snow" id="snow" aria-hidden="true"></div>
 <div class="wrap">
-  <section id="adminPanel" class="screen admin-panel" hidden><h2>Панель администратора</h2><p class="help">Статистика проекта и заявки на Pro</p><div id="adminStats" class="admin-stats"></div><div class="nav"><button type="button" id="adminRefresh" class="btn-next">Обновить данные</button></div><div id="adminRequests"></div><div id="adminStatus" class="small-note"></div></section>
+  <details id="telegramDiagnostics" class="telegram-diagnostics" open data-state="info">
+    <summary>Диагностика входа Telegram</summary>
+    <p class="small-note">Отдельный экран отладки SDK и initData. Работает и без админских прав. Полный initData, подписи, Telegram ID и токены не выводятся.</p>
+    <p id="telegramDiagnosticSummary" class="diagnostic-summary" role="status">Диагностический скрипт ещё не запущен. Если сообщение не изменилось, проверьте загрузку JavaScript.</p>
+    <dl id="telegramDiagnosticFields" class="diagnostic-fields"></dl>
+    <div class="diagnostic-actions">
+      <button type="button" id="telegramDiagnosticRefresh" class="btn-back">Обновить показатели</button>
+      <button type="button" id="telegramDiagnosticServer" class="btn-next">Проверить сервер</button>
+      <button type="button" id="telegramDiagnosticCopy" class="btn-back">Скопировать отчёт</button>
+    </div>
+    <p class="small-note">Проверка сервера отправляет initData только на настроенный GAS backend для проверки входа. Она читает конфигурацию, статус Pro и админские права; заявки и доступ не изменяет.</p>
+    <p id="telegramDiagnosticStatus" class="small-note" role="status" aria-live="polite">Нажмите «Проверить сервер», затем «Скопировать отчёт».</p>
+    <textarea id="telegramDiagnosticCopyText" hidden readonly rows="12" aria-label="Безопасный отчёт для ручного копирования"></textarea>
+  </details>
+
+  <section id="adminPanel" class="screen admin-panel" hidden><div class="icon">🔐</div><h2>Панель администратора</h2><p class="help">Статистика проекта, заявки Pro и ручное управление доступом</p><div id="adminStats" class="admin-stats"></div><div class="admin-tools"><b>Управление Pro по Telegram ID</b><input id="adminUserId" inputmode="numeric" placeholder="Например: 123456789"><div class="nav"><button type="button" id="adminGrantPro" class="btn-next">Выдать Pro</button><button type="button" id="adminRevokePro" class="btn-back">Забрать Pro</button></div><div id="adminUserStatus" class="small-note"></div></div><div class="nav"><button type="button" id="adminRefresh" class="btn-next">Обновить данные</button></div><div id="adminRequests"></div><div id="adminStatus" class="small-note"></div></section>
   <div class="ornament" aria-hidden="true">
     <div class="string"></div><div class="bow"></div><div class="ball">✦</div>
   </div>
@@ -689,10 +743,222 @@
 
   <p class="footer-note">may your dreams come true</p>
   <p class="year-note">✦ 2027 ✦</p>
-  <p class="year-note" id="appVersion" style="letter-spacing:1px">v2026-12-30 · Telegram auth · admin panel · Pro</p>
+  <p class="year-note" id="appVersion" style="letter-spacing:1px">v2026-12-30 · Telegram diagnostics · admin panel · 305</p>
 
   <canvas id="boardCanvas" width="1080" height="1920"></canvas>
 </div>
+
+<script>
+/* Диагностика независима от основного скрипта приложения. Не изменяет initData. */
+(function () {
+  'use strict';
+  var boot = window.__dreamsTelegramBoot || {};
+  var panel = document.getElementById('telegramDiagnostics');
+  var fields = document.getElementById('telegramDiagnosticFields');
+  var summary = document.getElementById('telegramDiagnosticSummary');
+  var status = document.getElementById('telegramDiagnosticStatus');
+  var serverButton = document.getElementById('telegramDiagnosticServer');
+  var server = { state: 'Не проверен. Нажмите «Проверить сервер».' };
+  var busy = false;
+  var latestReport = null;
+
+  function shortValue(value) {
+    return String(value || 'нет').replace(/[^a-zA-Z0-9._ -]/g, '').slice(0, 60) || 'нет';
+  }
+  function presence(params, name) { return params.has(name); }
+  function buildReport() {
+    var app = window.Telegram && window.Telegram.WebApp;
+    var raw = app && typeof app.initData === 'string' ? app.initData : '';
+    var params = new URLSearchParams(raw);
+    var dateText = params.get('auth_date') || '';
+    var date = /^\d+$/.test(dateText) ? Number(dateText) : 0;
+    var age = date ? Math.floor(Date.now() / 1000) - date : null;
+    var userPresent = false;
+    try { userPresent = !!JSON.parse(params.get('user') || 'null'); } catch (ignored) {}
+    var configured = typeof window.GAS_URL === 'string' && /^https:\/\/script\.google\.com\/macros\/s\/[^/?#]+\/exec(?:\?|$)/.test(window.GAS_URL);
+    var resources = [];
+    try {
+      resources = performance.getEntriesByType('resource').filter(function (entry) {
+        return entry.name.indexOf('https://telegram.org/js/telegram-web-app.js') === 0;
+      });
+    } catch (ignored) {}
+    return {
+      build: '2026-12-30-diagnostics-305',
+      sdk: {
+        loaded: !!app,
+        scriptState: boot.sdkState || 'неизвестно',
+        resourceRecorded: resources.length > 0,
+        readyMethod: !!(app && typeof app.ready === 'function'),
+        platform: shortValue(app && app.platform),
+        version: shortValue(app && app.version)
+      },
+      launch: {
+        host: location.hostname,
+        secureContext: window.isSecureContext === true,
+        insideFrame: window.self !== window.top,
+        dataInInitialHash: !!boot.hashHasData,
+        dataInInitialQuery: !!boot.queryHasData,
+        platformParameterPresent: !!boot.platformPresent,
+        versionParameterPresent: !!boot.versionPresent,
+        hashParameterNames: boot.hashKeys || [],
+        queryParameterNames: boot.queryKeys || []
+      },
+      initData: {
+        length: raw.length,
+        hasHash: presence(params, 'hash'),
+        hasSignature: presence(params, 'signature'),
+        hasUserJson: userPresent,
+        hasAuthDate: presence(params, 'auth_date'),
+        ageSecondsUnverified: age,
+        note: 'Наличие полей не подтверждает подпись. Личность проверяет только сервер.'
+      },
+      application: {
+        gasUrlConfigured: configured,
+        mainScriptErrors: Number(boot.scriptErrors || 0),
+        rejectedPromises: Number(boot.promiseErrors || 0),
+        sdkResourceErrors: Number(boot.sdkResourceErrors || 0)
+      },
+      server: server
+    };
+  }
+  function addRow(label, value) {
+    var term = document.createElement('dt'); term.textContent = label;
+    var description = document.createElement('dd'); description.textContent = String(value);
+    fields.appendChild(term); fields.appendChild(description);
+  }
+  function yn(value) { return value ? 'да' : 'нет'; }
+  function refresh() {
+    var report = buildReport(); latestReport = report;
+    fields.replaceChildren();
+    addRow('Версия диагностики', report.build);
+    addRow('Telegram SDK доступен', yn(report.sdk.loaded));
+    addRow('Загрузка скрипта SDK', report.sdk.scriptState);
+    addRow('Метод ready() доступен', yn(report.sdk.readyMethod));
+    addRow('Платформа Telegram', report.sdk.platform);
+    addRow('Версия Telegram WebApp API', report.sdk.version);
+    addRow('Длина initData', report.initData.length + ' символов');
+    addRow('Поле hash', yn(report.initData.hasHash));
+    addRow('Поле signature', yn(report.initData.hasSignature));
+    addRow('JSON пользователя', yn(report.initData.hasUserJson));
+    addRow('Поле auth_date', yn(report.initData.hasAuthDate));
+    addRow('Возраст данных (до проверки подписи)', report.initData.ageSecondsUnverified === null ? 'не определён' : report.initData.ageSecondsUnverified + ' сек.');
+    addRow('tgWebAppData при первой загрузке: hash / query', yn(report.launch.dataInInitialHash) + ' / ' + yn(report.launch.dataInInitialQuery));
+    addRow('Параметры Telegram при запуске', report.launch.hashParameterNames.concat(report.launch.queryParameterNames).join(', ') || 'не найдены');
+    addRow('Хост страницы (без URL-параметров)', report.launch.host);
+    addRow('Страница в iframe', yn(report.launch.insideFrame));
+    addRow('Защищённый контекст HTTPS', yn(report.launch.secureContext));
+    addRow('GAS_URL настроен в формате /exec', yn(report.application.gasUrlConfigured));
+    addRow('Ошибки JavaScript / Promise / SDK', report.application.mainScriptErrors + ' / ' + report.application.rejectedPromises + ' / ' + report.application.sdkResourceErrors);
+    addRow('Проверка сервера', server.state);
+    if (server.configVersion) addRow('Версия backend', server.configVersion);
+    if (server.configHttp) addRow('HTTP конфигурации', server.configHttp);
+    if (server.authHttp) addRow('HTTP проверки входа', server.authHttp);
+    if (server.authResult) addRow('Ответ проверки входа', server.authResult);
+    if (server.adminResult) addRow('Ответ проверки админа', server.adminResult);
+
+    var message;
+    if (!report.sdk.loaded) {
+      message = 'SDK Telegram недоступен. Проверьте загрузку telegram-web-app.js и сетевые ограничения.';
+    } else if (!report.initData.length) {
+      message = report.launch.dataInInitialHash || report.launch.dataInInitialQuery
+        ? 'Параметр tgWebAppData был при загрузке, но SDK не предоставил initData. Это указывает на проблему инициализации/разбора SDK; значение параметра не выводится.'
+        : 'SDK загружен, но initData пустой. В начальном URL tgWebAppData не найден. Это наблюдение, а не доказательство неправильной кнопки.';
+    } else if (server.authAccepted === true) {
+      message = 'Сервер принял initData. Если админ-панель не открывается, смотрите результат проверки админа и ошибки JavaScript.';
+    } else if (server.authAccepted === false) {
+      message = 'initData НЕ пустой, но сервер отклонил вход. Общая ошибка backend не различает HMAC, дату и разбор данных; нужны подробности на стороне сервера.';
+    } else {
+      message = 'SDK предоставил непустой initData. Нажмите «Проверить сервер», чтобы отделить проблему запуска от отказа серверной проверки.';
+    }
+    summary.textContent = message;
+    panel.dataset.state = server.authAccepted === true ? 'ok' : 'info';
+    return report;
+  }
+  function safeServerError(data) {
+    var text = String(data && data.error || '');
+    if (/HMAC|signature|подпис/i.test(text)) return 'Ошибка проверки подписи (ответ сервера).';
+    if (/auth_date|expired|просроч|устарев/i.test(text)) return 'Ошибка срока действия auth_date (ответ сервера).';
+    if (/Telegram не передал|подтверждённые данные|подтвержденные данные/i.test(text)) return 'Общий отказ Telegram-авторизации; точная причина в этом ответе не указана.';
+    if (/Доступ запрещён|Доступ запрещен/i.test(text)) return 'Доступ запрещён. Сам по себе этот ответ не различает отказ входа и отсутствие админских прав.';
+    return 'Сервер вернул отказ или неожиданный JSON. Текст скрыт, чтобы не раскрывать личные данные.';
+  }
+  function request(url, options) {
+    var controller = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer;
+    var timeout = new Promise(function (_, reject) {
+      timer = setTimeout(function () { if (controller) controller.abort(); reject(new Error('TIMEOUT')); }, 25000);
+    });
+    var settings = Object.assign({ redirect: 'follow', cache: 'no-store' }, options || {});
+    if (controller) settings.signal = controller.signal;
+    var work = fetch(url, settings).then(function (response) {
+      return response.text().then(function (text) {
+        var data;
+        try { data = JSON.parse(text); } catch (ignored) { throw new Error('NON_JSON_' + response.status); }
+        if (!response.ok) throw new Error('HTTP_' + response.status);
+        return { status: response.status, data: data };
+      });
+    });
+    return Promise.race([work, timeout]).finally(function () { clearTimeout(timer); });
+  }
+  function post(action, raw) {
+    return request(window.GAS_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: action, initData: raw })
+    });
+  }
+  function networkFailure(error) {
+    var code = String(error && error.message || '');
+    if (code === 'TIMEOUT' || error && error.name === 'AbortError') return 'Сервер не ответил за 25 секунд.';
+    if (/^NON_JSON_\d+$/.test(code)) return 'Ответ не JSON (HTTP ' + code.split('_').pop() + '). Возможна страница доступа Google или неверный /exec.';
+    if (/^HTTP_\d+$/.test(code)) return 'Ошибка HTTP ' + code.split('_').pop() + '.';
+    return 'Сетевая ошибка браузера. Возможны CORS, соединение или недоступность сервера; точная причина не установлена.';
+  }
+  function checkServer() {
+    if (busy) return;
+    var report = refresh();
+    if (!report.application.gasUrlConfigured) { status.textContent = 'Проверка не отправлена: GAS_URL отсутствует или имеет неверный формат.'; return; }
+    busy = true; serverButton.disabled = true;
+    server = { state: 'Проверяем конфигурацию…' }; status.textContent = server.state; refresh();
+    var url = window.GAS_URL + (window.GAS_URL.indexOf('?') < 0 ? '?' : '&') + 'action=config';
+    request(url).then(function (response) {
+      server.configHttp = response.status;
+      server.configVersion = shortValue(response.data && response.data.version);
+      if (!response.data || response.data.ok !== true) throw new Error('CONFIG_REJECTED');
+      var app = window.Telegram && window.Telegram.WebApp;
+      var raw = app && typeof app.initData === 'string' ? app.initData : '';
+      if (!raw) { server.state = 'Конфигурация доступна. Проверка входа НЕ отправлена: initData пустой.'; return; }
+      server.state = 'Отправляем реальный initData на настроенный backend для проверки входа…'; refresh();
+      return post('get_pro_status', raw).then(function (auth) {
+        server.authHttp = auth.status;
+        server.authAccepted = !!(auth.data && auth.data.ok === true);
+        server.authResult = server.authAccepted ? 'Вход подтверждён сервером.' : safeServerError(auth.data);
+        if (!server.authAccepted) { server.state = 'Сервер ответил, но отклонил вход.'; return; }
+        server.state = 'Вход подтверждён. Проверяем админские права…'; refresh();
+        return post('admin_dashboard', raw).then(function (admin) {
+          server.adminResult = admin.data && admin.data.ok === true ? 'Администратор подтверждён сервером.' : safeServerError(admin.data);
+          server.state = 'Проверка завершена. Выполнены только запросы чтения.';
+        });
+      });
+    }).catch(function (error) { server.state = networkFailure(error); }).finally(function () {
+      busy = false; serverButton.disabled = false; status.textContent = server.state; refresh();
+    });
+  }
+  document.getElementById('telegramDiagnosticRefresh').addEventListener('click', function () { refresh(); status.textContent = 'Локальные показатели обновлены.'; });
+  serverButton.addEventListener('click', checkServer);
+  document.getElementById('telegramDiagnosticCopy').addEventListener('click', function () {
+    var text = JSON.stringify(refresh(), null, 2);
+    var fallback = document.getElementById('telegramDiagnosticCopyText');
+    function showFallback() { fallback.hidden = false; fallback.value = text; fallback.focus(); fallback.select(); status.textContent = 'Выделен безопасный отчёт. Скопируйте его вручную.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { status.textContent = 'Безопасный отчёт скопирован. Можно прислать его для отладки.'; }).catch(showFallback);
+    } else showFallback();
+  });
+  refresh();
+  setTimeout(refresh, 400);
+  setTimeout(refresh, 1500);
+})();
+</script>
 
 <script>
 /* ============================================================
@@ -717,7 +983,7 @@ function showTelegramLaunchHint() {
     var box = document.getElementById('statusBox');
     if (box) {
       box.className = 'status show err';
-      box.textContent = 'Telegram не передал подтверждённые данные входа. Закройте эту вкладку и откройте Mini App через inline-кнопку «Перейти к мечтам» или меню «Мои мечты» именно этого бота. ReplyKeyboard-кнопка и обычная ссылка могут открыть приложение без initData.';
+      box.textContent = 'SDK Telegram не предоставил initData. Откройте блок «Диагностика входа Telegram» выше: он показывает состояние SDK и параметры запуска. Это ещё не устанавливает причину ошибки.';
     }
   }
 }
@@ -1809,8 +2075,20 @@ var adminPanel=document.getElementById('adminPanel'), adminRequests=document.get
 function adminCall(action,extra){return postGas(Object.assign({action:action,initData:tg&&tg.initData||''},extra||{}));}
 function renderAdminStats(s){adminStats.innerHTML='';[['Пользователи',s.users],['Коллажи',s.collages],['Письма',s.emails],['Pro активен',s.activePro],['Заявки ожидают',s.pendingRequests],['Дата',s.date]].forEach(function(p){var d=document.createElement('div');d.className='admin-stat';var b=document.createElement('b');b.textContent=p[1];var span=document.createElement('span');span.textContent=p[0];d.appendChild(b);d.appendChild(span);adminStats.appendChild(d);});}
 function loadAdminPanel(){adminStatus.textContent='Загружаем…';Promise.all([adminCall('admin_dashboard'),adminCall('admin_list_pro_requests')]).then(function(a){if(!a[0]||!a[0].ok||!a[1]||!a[1].ok)throw new Error((a[0]&&a[0].error)||(a[1]&&a[1].error)||'Не удалось загрузить панель.');renderAdminStats(a[0].stats);adminRequests.innerHTML='';if(!a[1].requests.length){adminRequests.textContent='Новых заявок на Pro нет.';return;}a[1].requests.forEach(function(req){var card=document.createElement('article');card.className='admin-request';var title=document.createElement('b');title.textContent='Заявка · '+(req.username?'@'+req.username+' · ':'')+'пользователь '+req.telegram_id;var date=document.createElement('p');date.textContent='Подана: '+req.submitted_at;var proofBtn=document.createElement('button');proofBtn.type='button';proofBtn.className='btn-next';proofBtn.textContent='Показать скриншот';proofBtn.addEventListener('click',function(){proofBtn.disabled=true;adminCall('admin_get_pro_proof',{request_id:req.request_id}).then(function(d){if(!d||!d.ok)throw new Error(d&&d.error||'Не удалось загрузить изображение.');var img=document.createElement('img');img.alt='Скриншот подтверждения';img.src='data:'+d.mime_type+';base64,'+d.image_b64;card.insertBefore(img,actions);proofBtn.textContent='Скриншот загружен';}).catch(function(e){adminStatus.textContent=e.message;proofBtn.disabled=false;});});var actions=document.createElement('div');actions.className='nav';[['approve','Выдать Pro'],['reject','Отказать']].forEach(function(choice){var btn=document.createElement('button');btn.type='button';btn.className='btn-next';btn.textContent=choice[1];btn.addEventListener('click',function(){btn.disabled=true;adminCall('admin_review_pro_request',{request_id:req.request_id,decision:choice[0]}).then(function(d){if(!d||!d.ok)throw new Error(d&&d.error||'Не удалось обработать заявку.');adminStatus.textContent=choice[0]==='approve'?'Pro выдан.':'В заявке отказано.';loadAdminPanel();}).catch(function(e){adminStatus.textContent=e.message;btn.disabled=false;});});actions.appendChild(btn);});card.appendChild(title);card.appendChild(date);card.appendChild(proofBtn);card.appendChild(actions);adminRequests.appendChild(card);});adminStatus.textContent='Обновлено '+a[0].stats.date;}).catch(function(e){adminStatus.textContent=e.message||'Нет доступа к панели.';});}
+function adminSetProFromUi(active){
+  var id=(document.getElementById('adminUserId').value||'').trim(), out=document.getElementById('adminUserStatus');
+  if(!/^\d+$/.test(id)){out.textContent='Введите числовой Telegram ID.';return;}
+  out.textContent='Сохраняем…';
+  adminCall(active?'admin_grant_pro':'admin_revoke_pro',{telegram_id:id}).then(function(d){
+    if(!d||!d.ok) throw new Error(d&&d.error||'Не удалось изменить доступ.');
+    out.textContent=(active?'✅ Pro выдан пользователю ':'✅ Pro отключён для пользователя ')+id+'.';
+    loadAdminPanel();
+  }).catch(function(e){out.textContent=e.message||'Ошибка управления Pro.';});
+}
+document.getElementById('adminGrantPro').addEventListener('click',function(){adminSetProFromUi(true);});
+document.getElementById('adminRevokePro').addEventListener('click',function(){adminSetProFromUi(false);});
 document.getElementById('adminRefresh').addEventListener('click',loadAdminPanel);
-if(tg&&tg.initData&&isGasConfigured()){adminCall('admin_dashboard').then(function(d){if(d&&d.ok){document.querySelector('.wrap').classList.add('is-admin');adminPanel.hidden=false;renderAdminStats(d.stats);loadAdminPanel();}else refreshProStatus();}).catch(refreshProStatus);}else refreshProStatus();
+if(tg&&tg.initData&&isGasConfigured()){adminCall('admin_dashboard').then(function(d){if(d&&d.ok){document.querySelector('.wrap').classList.add('is-admin');adminPanel.hidden=false;adminPanel.classList.add('show');adminPanel.scrollIntoView({block:'start'});renderAdminStats(d.stats);loadAdminPanel();}else{refreshProStatus();}}).catch(refreshProStatus);}else refreshProStatus();
 fetch(GAS_URL+'?action=config').then(function(r){return r.json();}).then(function(c){if(c&&c.botLink){state.botLink=c.botLink;document.getElementById('shareBotBtn').disabled=false;}else proStatusEl.textContent='Администратору нужно добавить BOT_USERNAME в свойства Apps Script.';}).catch(function(){});
 
 showStep();
