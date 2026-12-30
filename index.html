@@ -336,6 +336,16 @@
     .snow span,.ornament,.sparkles span,.tree-wrap,.tree-star,.light-a,.light-b,.light-c,.garland{animation:none!important}
   }
 
+
+  .upload-status{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px auto 4px;padding:12px 14px;max-width:360px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-size:14px;font-weight:700}
+  .upload-status[hidden]{display:none!important}
+  .upload-spinner{width:20px;height:20px;flex:0 0 20px;border:3px solid rgba(184,145,47,.25);border-top-color:var(--gold);border-radius:50%;animation:dreamsSpin .8s linear infinite}
+  @keyframes dreamsSpin{to{transform:rotate(360deg)}}
+  .dreams-global-nav{display:flex;gap:10px;justify-content:center;align-items:center;margin:10px auto 16px;position:relative;z-index:5}
+  .dreams-global-nav button{min-height:46px;padding:11px 16px;border-radius:999px;border:1px solid var(--line);font:700 14px inherit;cursor:pointer;background:var(--card);color:var(--ink)}
+  .dreams-global-nav .home-action{background:var(--burgundy);color:#fff;border-color:var(--burgundy)}
+  .dreams-global-nav [hidden]{display:none!important}
+  @media(max-width:480px){.dreams-global-nav{gap:8px}.dreams-global-nav button{flex:1;padding:12px 10px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -383,7 +393,11 @@
 
   <div class="torn">happy new year · 2027</div>
 
-  <div id="periodBanner" class="banner"></div>
+  <nav class="dreams-global-nav" aria-label="Навигация Dreams">
+      <button type="button" class="home-action" id="goHomeBtn">⌂ На главную</button>
+      <button type="button" id="openProHomeBtn" hidden>⭐ Dreams Pro</button>
+    </nav>
+    <div id="periodBanner" class="banner"></div>
   <div id="statusBox" class="status"></div>
 
   <div class="progress-head"><span id="stepLabel">Правила желаний</span><span id="stepHint">✨ с чего начнём</span></div>
@@ -409,6 +423,14 @@
         <button type="button" class="btn-next" id="skipPastBtn">💭 Сразу к мечтам</button>
       </div>
       <div class="optional-note" style="text-align:center">🌿 «Вспомним 2026» — короткий приятный тест про прошлый год. Не хочется? Нажмите «Сразу к мечтам» — это нормально.</div>
+    
+      <section id="proSection" style="margin:18px 0;padding:20px;background:rgba(255,253,247,.96);border:1px solid var(--line);border-radius:24px">
+    <h2>⭐ Получить Pro</h2><p class="help">Опубликуйте ссылку на бота в соцсети — в сторис или посте. Сделайте скриншот именно этой публикации и загрузите его ниже. Администратор проверит заявку и выдаст Pro или откажет. Pro позволяет создавать дополнительные варианты коллажа без обычного лимита в три варианта.</p>
+    <button type="button" id="shareBotBtn" class="btn-next btn-wide" disabled>Поделиться ссылкой на бота</button><p id="proStatus" class="small-note">Загрузка статуса…</p>
+    <label class="field-label" for="proProofInput">Скриншот сторис или поста</label><input type="file" id="proProofInput" accept="image/jpeg,image/png,image/webp">
+    <img id="proProofPreview" alt="Предпросмотр скриншота" style="display:none;max-width:100%;margin:12px auto;border-radius:14px">
+    <button type="button" id="submitProBtn" class="btn-next btn-wide">📨 Отправить заявку на Pro</button>
+  </section>
     </section>
 
     <!-- ТЕСТ ПО ПРОШЛОМУ ГОДУ -->
@@ -717,17 +739,12 @@
     <br>
     <button type="button" id="downloadFileBtn">⬇️ Сохранить PNG на устройство</button>
     <button type="button" id="downloadBtn">📩 Отправить коллаж в чат с ботом</button>
+     <div id="telegramUploadStatus" class="upload-status" role="status" aria-live="polite" hidden><span class="upload-spinner" aria-hidden="true"></span><span id="telegramUploadText">Загружаем коллаж в чат…</span></div>
     <div class="small-note" id="aiPlanNote">✨ ИИ Dreams 2027 подбирает визуальную тему и фотографии по вашим желаниям.</div>
     <div class="small-note" id="saveNote">Если Telegram не показывает системное меню сохранения, нажмите на изображение и удерживайте его, затем выберите «Сохранить изображение».</div>
   </div>
 
-  <section id="proSection" style="margin:18px 0;padding:20px;background:rgba(255,253,247,.96);border:1px solid var(--line);border-radius:24px">
-    <h2>⭐ Получить Pro</h2><p class="help">Опубликуйте ссылку на бота в соцсети — в сторис или посте. Сделайте скриншот именно этой публикации и загрузите его ниже. Администратор проверит заявку и выдаст Pro или откажет. Pro позволяет создавать дополнительные варианты коллажа без обычного лимита в три варианта.</p>
-    <button type="button" id="shareBotBtn" class="btn-next btn-wide" disabled>Поделиться ссылкой на бота</button><p id="proStatus" class="small-note">Загрузка статуса…</p>
-    <label class="field-label" for="proProofInput">Скриншот сторис или поста</label><input type="file" id="proProofInput" accept="image/jpeg,image/png,image/webp">
-    <img id="proProofPreview" alt="Предпросмотр скриншота" style="display:none;max-width:100%;margin:12px auto;border-radius:14px">
-    <button type="button" id="submitProBtn" class="btn-next btn-wide">📨 Отправить заявку на Pro</button>
-  </section>
+  
   <section id="savedCollagesSection" style="margin:18px 0;text-align:center">
     <button type="button" id="restoreCollagesBtn">🗂 Показать мои сохранённые коллажи</button>
     <div id="collageHistory" class="small-note" style="margin-top:12px"></div>
@@ -735,7 +752,7 @@
 
   <p class="footer-note">may your dreams come true</p>
   <p class="year-note">✦ 2027 ✦</p>
-  <p class="year-note" id="appVersion" style="letter-spacing:1px">v2026-12-30 · collage & AI improvements · 311</p>
+  <p class="year-note" id="appVersion" style="letter-spacing:1px">v2026-12-30 · Dreams UI & Telegram delivery · 312</p>
 
   <canvas id="boardCanvas" width="1080" height="1920"></canvas>
 </div>
@@ -841,8 +858,33 @@ var els = {
   quoteSelect: document.getElementById('quoteSelect'),
   quoteCustom: document.getElementById('quoteCustom'),
   restoreCollagesBtn: document.getElementById('restoreCollagesBtn'),
-  collageHistory: document.getElementById('collageHistory')
+  collageHistory: document.getElementById('collageHistory'),
+  telegramUploadStatus: document.getElementById('telegramUploadStatus'),
+  telegramUploadText: document.getElementById('telegramUploadText'),
+  goHomeBtn: document.getElementById('goHomeBtn'),
+  openProHomeBtn: document.getElementById('openProHomeBtn')
 };
+
+
+// Глобальная навигация: «На главную» доступна на всех этапах;
+// переход к Pro показываем только на главном экране.
+(function bindDreamsGlobalNav() {
+  var home = document.getElementById('goHomeBtn');
+  var pro = document.getElementById('openProHomeBtn');
+  if (home) home.addEventListener('click', function () {
+    state.step = 0;
+    var result = document.getElementById('result');
+    if (result) result.classList.remove('show');
+    var form = document.getElementById('dreamForm');
+    if (form) form.scrollIntoView({behavior:'smooth', block:'start'});
+    if (typeof showStep === 'function') showStep();
+    else document.getElementById('screenRules').classList.add('show');
+  });
+  if (pro) pro.addEventListener('click', function () {
+    var section = document.getElementById('proSection');
+    if (section) section.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+})();
 
 /* Порядок экранов: Правила → (по желанию) Прошлый год (5) → Выбор способа мечт →
    (свободный текст ИЛИ сферы по выбранному режиму) → Письмо/коллаж.
@@ -908,6 +950,11 @@ function showStep() {
   if (state.step < 0) state.step = 0;
   if (state.step > list.length - 1) state.step = list.length - 1;
   list.forEach(function (s, i) { s.classList.toggle('show', i === state.step); });
+  var onHome = state.step === 0;
+  var proSectionEl = document.getElementById('proSection');
+  if (proSectionEl) proSectionEl.hidden = !onHome;
+  if (els.openProHomeBtn) els.openProHomeBtn.hidden = !onHome;
+
   /* после первого экрана (Правила) шапка с ёлочкой скрывается — сразу идёт продолжение */
   document.querySelector('.wrap').classList.toggle('hide-header', state.step > 0);
   els.progressFill.style.width = ((state.step + 1) / list.length * 100) + '%';
@@ -1774,7 +1821,11 @@ document.getElementById('dreamsForm').addEventListener('submit', function (ev) {
         var btn = els.downloadBtn;
         btn.disabled = true;
         var oldText = btn.textContent;
-        btn.textContent = '⏳ Отправляем PNG в чат…';
+        var uploadStatus = document.getElementById('telegramUploadStatus');
+        var uploadText = document.getElementById('telegramUploadText');
+        btn.textContent = '⏳ Загружаем коллаж…';
+        if (uploadStatus) uploadStatus.hidden = false;
+        if (uploadText) uploadText.textContent = 'Загружаем коллаж в чат Telegram…';
         return blobToBase64(blob).then(function (b64) {
           if (!b64) throw new Error('Не удалось прочитать PNG.');
           return fetch(GAS_URL, {
@@ -1783,13 +1834,14 @@ document.getElementById('dreamsForm').addEventListener('submit', function (ev) {
           }).then(function (r) { return r.json(); });
         }).then(function (data) {
           if (!data || !data.ok) throw new Error(data && data.error || 'Telegram не подтвердил доставку PNG.');
-          if (saveNoteEl) saveNoteEl.textContent = 'PNG-файл отправлен в чат с ботом. Его можно скачать из сообщения Telegram.';
-          showStatus('ok', '✅ Оригинальный PNG отправлен в чат с ботом.');
+          if (saveNoteEl) saveNoteEl.textContent = 'Готовый коллаж отправлен в чат с ботом. Его можно сохранить прямо из Telegram.';
+          if (uploadText) uploadText.textContent = 'Коллаж успешно отправлен в чат! ✨';
+          showStatus('ok', '✅ Ваш коллаж отправлен в чат с ботом.');
           return true;
         }).catch(function (err) {
           showStatus('err', 'Коллаж сохранён, но отправка в бот не удалась: ' + (err && err.message || 'сеть/GAS') + '. Нажмите кнопку отправки, чтобы повторить.');
           return false;
-        }).finally(function () { btn.disabled = false; btn.textContent = oldText; });
+        }).finally(function () { btn.disabled = false; btn.textContent = oldText; if (uploadStatus) setTimeout(function(){ uploadStatus.hidden = true; }, 2600); });
       }
       els.downloadBtn.onclick = function () { sendCollageToBot(state.lastCollageNumber || 0); };
       function savePngToDevice() {
