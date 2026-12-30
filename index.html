@@ -401,6 +401,12 @@
 
 
 
+
+  .personalization-panel{margin:18px 0 10px;padding:18px 18px 20px;background:#fffdf8;border:1px solid var(--line);border-radius:22px;text-align:left;box-shadow:0 10px 28px rgba(80,50,30,.06)}
+  .personalization-panel h3{margin:0 0 8px;font:700 22px Georgia,serif;color:var(--burgundy)}
+  .personalization-panel select{display:block;width:100%;min-height:48px;margin:6px 0 14px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#302821;font:inherit}
+  .pro-badge[hidden]{display:none!important}\n  .pro-badge{display:inline-block;margin:12px auto 0;padding:8px 14px;border-radius:999px;background:#f4e7c8;color:#76551c;font-size:12px;font-weight:800;letter-spacing:1px}
+  .collage-delete-btn{margin:8px auto 0;padding:10px 14px;min-height:42px;border:1px solid #b65b5b;border-radius:12px;background:#fff;color:#9b3030;font:600 14px inherit;cursor:pointer}
 </style>
 </head>
 <body>
@@ -472,6 +478,32 @@
         <div><b>03</b><span>Создай коллаж</span></div>
       </div>
       <button type="button" class="btn-next home-start" id="startDreamsBtn">✨ Создать мой коллаж <span>→</span></button>
+      <div id="proBadge" class="pro-badge" hidden>⭐ DREAMS PRO</div>
+      <section class="personalization-panel" aria-label="Персонализация коллажа">
+        <h3>✨ Стиль вашего коллажа</h3>
+        <p class="help">Настройте визуальную подачу. Пол можно не указывать — он не ограничивает ваши мечты.</p>
+        <label class="field-label" for="profileGender">Пол (необязательно)</label>
+        <select id="profileGender">
+          <option value="не указан">Предпочитаю не указывать</option>
+          <option value="женский">Женский</option>
+          <option value="мужской">Мужской</option>
+          <option value="другое">Другое</option>
+        </select>
+        <label class="field-label" for="profileStyle">Эстетика</label>
+        <select id="profileStyle">
+          <option value="Quiet Luxury">Quiet Luxury — сдержанная роскошь</option>
+          <option value="Old Money">Old Money — классика и благородство</option>
+          <option value="Modern Luxury">Modern Luxury — современная роскошь</option>
+          <option value="Dark Elegance">Dark Elegance — глубокие оттенки и элегантность</option>
+        </select>
+        <label class="field-label" for="profilePalette">Цветовая палитра</label>
+        <select id="profilePalette">
+          <option value="cream, beige, champagne, gold">Кремовый, бежевый, шампань, золото</option>
+          <option value="white, silver, pearl grey">Белый, серебро, жемчужно-серый</option>
+          <option value="chocolate, burgundy, warm brown">Шоколадный, бордовый, тёплый коричневый</option>
+          <option value="sage, olive, sand">Шалфейный, оливковый, песочный</option>
+        </select>
+      </section>
       <p class="home-footnote">Несколько минут для себя. Место для всего, что хочется воплотить.</p>
       <section id="proSection" style="margin:18px 0;padding:20px;background:rgba(255,253,247,.96);border:1px solid var(--line);border-radius:24px">
     <h2>⭐ Получить Pro</h2><p class="help">Опубликуйте ссылку на бота в соцсети — в сторис или посте. Сделайте скриншот именно этой публикации и загрузите его ниже. Администратор проверит заявку и выдаст Pro или откажет. Pro позволяет создавать дополнительные варианты коллажа без обычного лимита в три варианта.</p>
@@ -821,7 +853,7 @@
 
   <p class="footer-note">may your dreams come true</p>
   <p class="year-note">✦ 2027 ✦</p>
-  <p class="year-note" id="appVersion" style="letter-spacing:1px">v2026-12-30 · Dreams UI & Telegram delivery · 312</p>
+  <p class="year-note" id="appVersion" style="letter-spacing:1px">v2026-12-30 · Dreams UI & Telegram delivery · 316</p>
 
   <canvas id="boardCanvas" width="1080" height="1920"></canvas>
 </div>
@@ -1398,6 +1430,9 @@ function collectPayload() {
     past_gratitude: els.past_gratitude.value.trim(),
     past_admired: els.past_admired.value.trim(),
     quote: chosenQuote,
+    gender: document.getElementById('profileGender') ? document.getElementById('profileGender').value : 'не указан',
+    style: document.getElementById('profileStyle') ? document.getElementById('profileStyle').value : 'Quiet Luxury',
+    palette: document.getElementById('profilePalette') ? document.getElementById('profilePalette').value : 'cream, beige, champagne, gold',
     email: els.email.value.trim(),
     consent: !!els.consent.checked
   };
@@ -1561,7 +1596,7 @@ function fetchOpenverseUrls(query, want) {
       var ranked = results.filter(function (r) {
         return r.url && (!r.width || r.width >= 500) && okLicenses[String(r.license || '').toLowerCase()] === 1;
       }).map(function (r) {
-        var hay = [r.title, r.creator, r.source].join(' ').toLowerCase();
+        var hay = String(r.title || '').toLowerCase();
         var score = 0;
         terms.forEach(function (term) { if (hay.indexOf(term) >= 0) score += term.length >= 5 ? 3 : 1; });
         return { result:r, score:score };
@@ -1571,11 +1606,13 @@ function fetchOpenverseUrls(query, want) {
     .catch(function () { return []; });
 }
 
-function getGeminiCollagePlan(dreamsText) {
+function getGeminiCollagePlan(dreamsText, profile) {
   if (!isGasConfigured() || !window.Telegram || !Telegram.WebApp || !Telegram.WebApp.initData) {
     return Promise.resolve(null);
   }
-  return postGas({ action: 'gemini_collage_plan', initData: Telegram.WebApp.initData, dreams: dreamsText })
+  return postGas({ action: 'gemini_collage_plan', initData: Telegram.WebApp.initData, dreams: dreamsText,
+      gender: profile && profile.gender || 'не указан', style: profile && profile.style || 'Quiet Luxury',
+      palette: profile && profile.palette || 'cream, beige, champagne, gold' })
     .then(function (res) {
       if (!res || !res.ok || !res.plan) {
         console.warn('Gemini plan unavailable:', res && res.error);
@@ -1608,15 +1645,7 @@ function fetchCollageImages(count, dreamsText, aiPlan) {
      потом Openverse по точному запросу (BMW — значит BMW), потом Pexels. */
   // Если Gemini вернул конкретные запросы, не забиваем выдачу случайными
   // встроенными стоковыми фото: сначала используем результаты точного поиска.
-  themes.forEach(function (theme) {
-    var hasNamedCar = theme === 'car' && /(?:bmw|бмв|mercedes|мерседес|audi|ауди|porsche|порше|tesla|тесла|toyota|тойота)/i.test(dreamsText);
-    var hasNamedDestination = theme === 'travel' && /итал|italy|italia|рим|rome|венеци|venice|флоренц|florence|амальфи|amalfi/i.test(dreamsText);
-    var hasNamedProduct = theme === 'gifts' && /cartier|картье|часы|watch|birkin|биркин|hermes|эрмес/i.test(dreamsText);
-    // Не подмешиваем общие стоковые фото, если пользователь назвал точный объект.
-    if (!hasNamedCar && !hasNamedDestination && !hasNamedProduct) {
-      if (theme !== 'gifts') shuffleArr(THEME_PHOTOS[theme] || []).slice(0, 1).forEach(pushUrl);
-    }
-  });
+  // Не добавляем случайные встроенные фото: только результаты точного поиска.
   /* По каждому распознанному желанию выполняется отдельный тематический запрос.
      ИИ может уточнить формулировку, но не подменяет темы несвязанными поисками. */
   var searchQueries = [];
@@ -1752,13 +1781,13 @@ function generateCollage(payload, fetchedImgs, userImgs) {
   var W = canvas.width, H = canvas.height;
   var ctx = canvas.getContext('2d');
 
-  var darkTheme = state.collageTheme === 'dark';
+  
   /* Чистый фон без декоративных рамок и блюр-подложек. */
   var aiPalette = window.__dreamsAiPlan && Array.isArray(window.__dreamsAiPlan.palette) ? window.__dreamsAiPlan.palette : [];
   var aiBackground = aiPalette.length ? String(aiPalette[0]) : '';
   // Принимаем только безопасные CSS-цвета; изображения остаются исходными.
   if (!/^#[0-9a-f]{3,8}$/i.test(aiBackground) && !/^(?:ivory|beige|white|black|navy|sage|lavender|cream)$/i.test(aiBackground)) aiBackground = '';
-  ctx.fillStyle = aiBackground || (darkTheme ? '#171923' : '#f3ead8');
+  ctx.fillStyle = aiBackground || '#f3ead8';
   ctx.fillRect(0, 0, W, H);
 
   /* Свои фото человека — в приоритет, дальше стоковые по желаниям.
@@ -1790,21 +1819,21 @@ function generateCollage(payload, fetchedImgs, userImgs) {
     var cardY = quoteVariant === 1 ? Math.round(H * 0.055) : (quoteVariant === 2 ? Math.round(H * 0.80) : Math.round(H * 0.41));
     ctx.save();
     ctx.shadowColor = 'rgba(0,0,0,0.24)'; ctx.shadowBlur = quoteVariant === 3 ? 12 : 30; ctx.shadowOffsetY = 8;
-    ctx.fillStyle = quoteVariant === 1 ? 'rgba(255,250,240,0.93)' : (quoteVariant === 2 ? 'rgba(25,25,30,0.88)' : (darkTheme ? '#252936' : '#ffffff'));
+    ctx.fillStyle = quoteVariant === 1 ? 'rgba(255,250,240,0.93)' : (quoteVariant === 2 ? '#fffaf0' : '#ffffff');
     if (quoteVariant === 3) {
-      ctx.strokeStyle = darkTheme ? '#e8c77a' : '#6e1423'; ctx.lineWidth = 5;
+      ctx.strokeStyle = '#6e1423'; ctx.lineWidth = 5;
       roundRectPath(ctx, cardX, cardY, cardW, cardH, 18); ctx.fill(); ctx.stroke();
     } else { roundRectPath(ctx, cardX, cardY, cardW, cardH, quoteVariant === 2 ? 4 : 14); ctx.fill(); }
     ctx.restore();
 
     ctx.textAlign = 'center';
-    var quoteColor = quoteVariant === 2 ? '#f7ead0' : (darkTheme ? '#F3D9A5' : '#6e1423');
+    var quoteColor = '#6e1423';
     var qSize = quoteText.length > 90 ? 34 : (quoteText.length > 55 ? 42 : 50);
     ctx.fillStyle = quoteColor;
     ctx.font = quoteVariant === 2 ? 'italic 700 ' + qSize + 'px Georgia, serif' : (quoteVariant === 3 ? '600 ' + qSize + 'px Georgia, serif' : '700 ' + qSize + 'px Georgia, serif');
     wrapText(ctx, quoteText, cardX + cardW / 2, cardY + (quoteVariant === 2 ? 70 : 92), cardW - 86, qSize + 14, cardY + cardH - 42);
     if (quoteVariant !== 2) {
-      ctx.fillStyle = darkTheme ? '#E8C77A' : '#b8912f'; ctx.font = 'italic 600 28px Georgia, serif';
+      ctx.fillStyle = '#b8912f'; ctx.font = 'italic 600 28px Georgia, serif';
       ctx.fillText('Dreams 2027', cardX + cardW / 2, cardY + cardH - 25);
     }
   }
@@ -1848,7 +1877,15 @@ function loadCollageHistory() {
       var heading = document.createElement('div'); heading.textContent = 'Вариант №' + item.number; heading.style.fontWeight = '700';
       var img = document.createElement('img'); img.src = URL.createObjectURL(base64ToBlob(item.image_b64)); img.alt = 'Сохранённый коллаж №' + item.number; img.style.width = '100%'; img.style.maxWidth = '320px'; img.style.display = 'block'; img.style.margin = '8px auto'; img.style.borderRadius = '0';
       var link = document.createElement('a'); link.href = img.src; link.download = 'dreams-2027-variant-' + item.number + '.png'; link.textContent = 'Скачать вариант №' + item.number;
-      wrap.appendChild(heading); wrap.appendChild(img); wrap.appendChild(link); els.collageHistory.appendChild(wrap);
+      var del = document.createElement('button'); del.type = 'button'; del.className = 'collage-delete-btn'; del.textContent = 'Удалить коллаж';
+      del.addEventListener('click', function () {
+        if (!window.confirm('Удалить коллаж №' + item.number + '? Это действие нельзя отменить.')) return;
+        del.disabled = true; del.textContent = 'Удаляем…';
+        postGas({ action: 'delete_collage', initData: Telegram.WebApp.initData, collage_number: item.number })
+          .then(function (res) { if (!res || !res.ok) throw new Error(res && res.error || 'Не удалось удалить коллаж'); loadCollageHistory(); })
+          .catch(function (err) { showStatus('err', err.message || 'Ошибка удаления'); del.disabled = false; del.textContent = 'Удалить коллаж'; });
+      });
+      wrap.appendChild(heading); wrap.appendChild(img); wrap.appendChild(link); wrap.appendChild(del); els.collageHistory.appendChild(wrap);
     });
   }).catch(function (err) { showStatus('err', err.message || 'Ошибка загрузки сохранённых вариантов.'); })
     .finally(function () { els.restoreCollagesBtn.disabled = false; els.restoreCollagesBtn.textContent = '🗂 Обновить сохранённые варианты'; });
@@ -1886,7 +1923,7 @@ document.getElementById('dreamsForm').addEventListener('submit', function (ev) {
     var dreamsForPhotos = state.mode === 'spheres'
       ? [els.love.value, els.health.value, els.finances.value, els.environment.value, els.family.value, els.career.value, els.gifts.value, els.travel.value].join(' ')
       : els.dreamsText.value;
-    return getGeminiCollagePlan(dreamsForPhotos).then(function (aiPlan) {
+    return getGeminiCollagePlan(dreamsForPhotos, payload).then(function (aiPlan) {
       window.__dreamsAiPlan = aiPlan;
       return Promise.all([fetchCollageImages(20, dreamsForPhotos, aiPlan), Promise.all(userImgPromises)]);
     });
@@ -1967,10 +2004,8 @@ document.getElementById('dreamsForm').addEventListener('submit', function (ev) {
           els.submitBtn.textContent = state.collagesRemaining === -1 ? '✨ Создать ещё один коллаж' : (state.collagesRemaining > 0 ? '✨ Создать ещё коллаж (' + state.collagesRemaining + ' осталось)' : 'Лимит коллажей достигнут');
           els.submitBtn.disabled = state.collagesRemaining === 0;
           loadCollageHistory();
-          return sendCollageToBot(reserve.collageNumber).then(function (sent) {
-            if (sent && payload.email) showStatus('ok', 'Заявка и email сохранены. Коллаж №' + reserve.collageNumber + ' сохранён в Drive и отправлен в чат бота. Письмо запланировано на 31.12.2027.');
-            else if (sent) showStatus('ok', 'Заявка сохранена. Коллаж №' + reserve.collageNumber + ' сохранён в Drive и отправлен в чат бота.');
-          });
+          showStatus('ok', 'Коллаж №' + reserve.collageNumber + ' сохранён в Dreams. Он не отправлен в Telegram автоматически. Нажмите «Отправить коллаж в чат с ботом», когда будете готовы.');
+          return Promise.resolve(true);
         });
       }).catch(function (err) {
         showStatus('err', 'Заявка/email сохранены, но коллаж не удалось зарегистрировать или сохранить: ' + (err.message || 'ошибка Drive/GAS') + '.');
@@ -1998,7 +2033,7 @@ function refreshProStatus() {
     if(state.collagesRemaining===0){els.submitBtn.disabled=true;els.submitBtn.textContent='Лимит коллажей достигнут';}
     else if(state.collagesRemaining>0&&state.collagesRemaining<3){els.submitBtn.textContent='✨ Создать ещё коллаж ('+state.collagesRemaining+' осталось)';}
     else if(d.isPro){els.submitBtn.disabled=false;els.submitBtn.textContent='✨ Создать ещё один коллаж';}
-    if(d.isPro) proStatusEl.textContent='✅ Pro уже активирован.';
+    if(d.isPro) { proStatusEl.textContent='✅ Pro уже активирован.'; var badge=document.getElementById('proBadge'); if(badge) badge.hidden=false; }
     else if(d.request&&d.request.status==='pending') proStatusEl.textContent='⏳ Заявка отправлена и ожидает решения администратора.';
     else if(d.request&&d.request.status==='rejected') proStatusEl.textContent='Заявка отклонена. Вы можете отправить новый скриншот.';
     else if(d.request&&d.request.status==='approved') proStatusEl.textContent='✅ Pro активирован.';
