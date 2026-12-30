@@ -166,6 +166,15 @@
   .progress-head b{color:var(--burgundy)}
   .progress-bar{height:7px;border-radius:99px;background:#e9dcbf;overflow:hidden;margin-bottom:16px}
   .progress-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--burgundy));transition:width .35s ease}
+  .collage-progress{margin:0 0 16px;padding:15px 16px;border:1px solid #d8c28f;border-radius:16px;background:linear-gradient(135deg,#fffdf7,#f7edd8);box-shadow:0 8px 20px rgba(80,50,30,.08)}
+  .collage-progress[hidden]{display:none!important}
+  .collage-progress-head{display:flex;align-items:center;gap:10px;color:var(--burgundy);font-size:13px;font-weight:800;line-height:1.45}
+  .collage-progress-head .upload-spinner{width:19px;height:19px;flex-basis:19px}
+  .collage-progress-head span:nth-child(2){flex:1}
+  .collage-progress-head b{font-size:12px;color:var(--gold)}
+  .collage-progress-track{height:9px;margin-top:11px;overflow:hidden;border-radius:99px;background:#eadfc9}
+  .collage-progress-track span{display:block;width:0;height:100%;border-radius:99px;background:linear-gradient(90deg,#b8912f,#7d2432);transition:width .35s ease}
+  #profileLayout{border-color:#c9ae79;background-color:#fffaf0}
 
   .screen{
     display:none;background:rgba(255,253,247,.96);border:1px solid var(--line);border-radius:24px;
@@ -340,6 +349,8 @@
     background:var(--burgundy);color:#f9ecd2;font-size:16px;font-weight:800;
     box-shadow:0 12px 26px rgba(110,20,35,.32);
   }
+  #restoreCollagesBtn{display:block;width:100%;margin-top:16px;padding:13px 15px;border:1px solid var(--line);border-radius:14px;background:#fffdf8;color:var(--burgundy);font:800 14px Manrope,sans-serif;box-shadow:0 6px 16px rgba(80,50,30,.08);cursor:pointer}
+  #restoreCollagesBtn:active{background:#f7edd8}
   .small-note{font-size:13px;color:var(--muted);line-height:1.55;margin-top:10px}
   canvas{display:none}
 
@@ -489,6 +500,10 @@
     </nav>
     <div id="periodBanner" class="banner"></div>
   <div id="statusBox" class="status"></div>
+  <div id="collageProgress" class="collage-progress" hidden role="status" aria-live="polite">
+    <div class="collage-progress-head"><span class="upload-spinner" aria-hidden="true"></span><span id="collageProgressText">Готовим ваш коллаж…</span><b id="collageProgressPercent">0%</b></div>
+    <div class="collage-progress-track"><span id="collageProgressFill"></span></div>
+  </div>
 
   <div class="progress-head"><span id="stepLabel">Dreams · Главная</span><span id="stepHint">✨ твоя история начинается здесь</span></div>
   <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
@@ -640,7 +655,7 @@
           <button type="button" class="chip" data-target="past_admired" data-text="Я восхищалась близким человеком за доброту и поддержку. ">🤍 добротой</button>
           <button type="button" class="chip" data-target="past_admired" data-text="Я восхищалась собой за то, что выдержала и продолжила. ">🌟 собой</button>
         </div>
-        <div class="nav"><button type="button" class="btn-back nav-prev arrow-btn" aria-label="Назад">←</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next btn-action btn-go-dreams">✨ Перейти к желаниям</button></div>
+        <div class="nav"><button type="button" class="btn-back nav-prev arrow-btn" aria-label="Назад">←</button><button type="button" id="pastToDreamsBtn" class="btn-next nav-next btn-action btn-go-dreams">✨ Перейти к желаниям</button></div>
       </section>
     </div>
 
@@ -687,7 +702,7 @@
         <button type="button" class="chip" data-target="dreamsText" data-text="У меня стабильный доход, финансовая подушка и свобода путешествовать. ">💰 финансовая свобода</button>
         <button type="button" class="chip" data-target="dreamsText" data-text="Рядом любимый человек и близкие, между нами тепло и поддержка. ">💖 любовь и близкие рядом</button>
       </div>
-      <div class="nav"><button type="button" class="btn-back nav-prev arrow-btn" aria-label="Назад">←</button><button type="button" class="btn-next nav-next btn-action" id="freeToEmailBtn">🖼️ Создать коллаж</button></div>
+      <div class="nav"><button type="button" class="btn-back nav-prev arrow-btn" aria-label="Назад">←</button><button type="button" class="btn-next nav-next btn-action" id="freeToEmailBtn">🖼️ К фото и дизайну</button></div>
     </section>
 
     <!-- СФЕРЫ-ТЕСТ (режим по сферам вместо свободного текста) -->
@@ -792,7 +807,7 @@
         <label class="field-label" for="travel">Мои мечты о путешествиях</label>
         <textarea id="travel" rows="5" placeholder="Например: я путешествую к морю, открываю новые города и создаю яркие воспоминания…"></textarea>
         <div class="chips"><button type="button" class="chip" data-target="travel" data-text="Я путешествую туда, куда давно хотела/хотел, и чувствую свободу. ">✈️ свобода путешествий</button><button type="button" class="chip" data-target="travel" data-text="Я открываю новые места и привожу домой тёплые воспоминания. ">🌅 новые впечатления</button></div>
-        <div class="nav"><button type="button" class="btn-back nav-prev arrow-btn" aria-label="Назад">←</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next btn-action btn-go-dreams">✨ Перейти к желаниям</button></div>
+        <div class="nav"><button type="button" class="btn-back nav-prev arrow-btn" aria-label="Назад">←</button><button type="button" id="travelToEmailBtn" class="btn-next nav-next btn-action btn-go-dreams">✨ К фото и дизайну</button></div>
       </section>
     </div>
 
@@ -806,14 +821,14 @@
       <button type="button" class="photo-drop" id="photoDropBtn">
         <span class="pd-icon">🖼️</span>
         <span class="pd-title">Нажмите, чтобы выбрать фото</span>
-        <span class="pd-sub">Необязательно: до 20 фото. Можно выбрать несколько сразу или добавить позже. Фото останутся на устройстве; без загрузки мы подберём изображения по вашим желаниям.</span>
+        <span class="pd-sub">Необязательно: до 20 фото; можно добавить позже. Исходные файлы читаются на устройстве, а готовый PNG коллажа сохраняется в закрытой папке Google Drive. Без ваших фото мы подберём изображения по желаниям.</span>
       </button>
       <input type="file" id="photoInput" accept="image/*" multiple style="display:none">
       <div id="photoPreview"></div>
 
 
       <span class="field-label" style="margin-top:20px">✦ Фраза для коллажа</span>
-      <div class="optional-note" style="margin:0 0 8px">Выберите цитату из списка или напишите свою — она появится на отдельной карточке поверх коллажа.</div>
+      <div class="optional-note" style="margin:0 0 8px">Выберите цитату из списка или напишите свою — она появится на отдельной карточке в свободной полосе между фотографиями и не закроет их.</div>
       <select id="quoteSelect" style="width:100%;border-radius:14px;border:1.5px solid var(--line);background:#fffdf8;color:var(--ink);padding:13px;font-size:15px;font-family:inherit">
         <option value="__NONE__">🚫 Без цитаты — только фото</option>
         <option value="">— своя фраза (впишите ниже) —</option>
@@ -836,14 +851,22 @@
       </div>
       <section class="personalization-panel" aria-label="Выбор дизайна коллажа">
         <h3>🎨 Выберите дизайн коллажа</h3>
-        <p class="help">Сначала выберите стиль и цвета — коллаж создастся с этими настройками.</p>
+        <p class="help">Стиль меняет оформление карточки с цитатой и визуальный ритм. Фото ищутся по вашим желаниям, а не по стилю.</p>
         <label class="field-label" for="profileStyle">Стиль</label>
         <select id="profileStyle">
-          <option value="Quiet Luxury">Quiet Luxury — сдержанная роскошь</option>
-          <option value="Old Money">Old Money — классика и благородство</option>
-          <option value="Modern Luxury">Modern Luxury — современный стиль</option>
-          <option value="Dark Elegance">Dark Elegance — глубокие оттенки и элегантность</option>
+          <option value="Quiet Luxury">Quiet Luxury — сдержанный</option>
+          <option value="Old Money">Old Money — классика</option>
+          <option value="Modern Luxury">Modern Luxury — современный</option>
+          <option value="Dark Elegance">Dark Elegance — тёмный</option>
         </select>
+        <div class="optional-note">Стиль задаёт характер цитаты: сдержанный, классический, современный или тёмный.</div>
+        <label class="field-label" for="profileLayout">Макет фотографий</label>
+        <select id="profileLayout">
+          <option value="magazine">Журнальный мудборд</option>
+          <option value="grid">Ровная сетка</option>
+          <option value="cutouts">Вырезки из журнала</option>
+        </select>
+        <div class="optional-note">Макет меняет расположение снимков: асимметричная журнальная мозаика, ровная сетка или эффект бумажных вырезок.</div>
         <label class="field-label" for="profilePalette">Цветовая палитра</label>
         <select id="profilePalette">
           <option value="cream, beige, champagne, gold">Кремовый, бежевый, шампань, золото</option>
@@ -851,6 +874,7 @@
           <option value="chocolate, burgundy, warm brown">Шоколадный, бордовый, тёплый коричневый</option>
           <option value="sage, olive, sand">Шалфейный, оливковый, песочный</option>
         </select>
+        <div class="optional-note">Палитра задаёт цвет фона коллажа.</div>
         <details class="optional-note"><summary>Дополнительная персонализация (необязательно)</summary>
           <label class="field-label" for="profileGender" style="margin-top:10px">Пол для визуальных подсказок (необязательно)</label>
           <select id="profileGender">
@@ -885,7 +909,7 @@
 
   <p class="footer-note">may your dreams come true</p>
   <p class="year-note">✦ 2027 ✦</p>
-  <p class="year-note" id="appVersion" style="letter-spacing:1px">v2026-12-30 · Dreams New Year Edition · 320</p>
+  <p class="year-note" id="appVersion" style="letter-spacing:1px">v2026-12-30 · Dreams New Year Edition · 321</p>
 
   <canvas id="boardCanvas" width="1080" height="1920"></canvas>
 </div>
@@ -1219,7 +1243,11 @@ document.querySelectorAll('.nav-next').forEach(function(btn){
   btn.addEventListener('click',function(){
     var screen=btn.closest('.screen'), err=validateScreen(screen);
     if(err){showStatus('err',err);return;}
-    checkDreamBeforeContinue(screen,btn,function(){hideStatus();state.step++;showStep();});
+    hideStatus();
+    if (btn.id === 'pastToDreamsBtn') state.step = screensList().indexOf(document.getElementById('screenChoice'));
+    else if (btn.id === 'freeToEmailBtn' || btn.id === 'travelToEmailBtn') state.step = screensList().indexOf(document.getElementById('screenEmail'));
+    else state.step++;
+    showStep();
   });
 });
 document.querySelectorAll('.nav-skip').forEach(function (btn) {
@@ -1290,6 +1318,22 @@ function showStatus(type, text) {
   els.statusBox.textContent = text;
 }
 function hideStatus() { els.statusBox.className = 'status'; }
+function showCollageProgress(percent, message) {
+  var box = document.getElementById('collageProgress');
+  var fill = document.getElementById('collageProgressFill');
+  var text = document.getElementById('collageProgressText');
+  var number = document.getElementById('collageProgressPercent');
+  if (!box || !fill) return;
+  box.hidden = false;
+  var value = Math.max(0, Math.min(100, Math.round(Number(percent) || 0)));
+  fill.style.width = value + '%';
+  if (text && message) text.textContent = message;
+  if (number) number.textContent = value + '%';
+}
+function hideCollageProgress() {
+  var box = document.getElementById('collageProgress');
+  if (box) box.hidden = true;
+}
 
 function isGasConfigured() {
   return GAS_URL && GAS_URL.indexOf('ВСТАВЬТЕ_СЮДА') === -1 && GAS_URL.indexOf('http') === 0;
@@ -1453,6 +1497,7 @@ function collectPayload() {
     quote: chosenQuote,
     gender: document.getElementById('profileGender') ? document.getElementById('profileGender').value : 'не указан',
     style: document.getElementById('profileStyle') ? document.getElementById('profileStyle').value : 'Quiet Luxury',
+    layout: document.getElementById('profileLayout') ? document.getElementById('profileLayout').value : 'magazine',
     palette: document.getElementById('profilePalette') ? document.getElementById('profilePalette').value : 'cream, beige, champagne, gold',
     email: els.email.value.trim(),
     consent: !!els.consent.checked
@@ -1499,7 +1544,7 @@ var THEME_KEYWORDS = [
   ['study',     /уч[её]б|учеб|университет|институт|школ|экзамен|диплом|язык|английск|курс|обучени|диссертац|поступ/i],
   ['career',    /карьер|работ|бизнес|проект|профес|повышени|клиент|зарплат|доход|дело жизни/i],
   ['gifts',     /подар|купить|покупк|автомобил|машин|ноутбук|телефон|вещ|гардероб|украшени|материал/i],
-  ['travel',    /путешеств|поездк|море|океан|страна|город|отдых|отпуск|тур|впечатлен|итал|рим|венеци|амальф|кита|china|шанха|пекин|hong kong/i],
+  ['travel',    /путешеств|поездк|море|океан|страна|город|отдых|отпуск|тур|впечатлен|итал|italy|italia|рим|венеци|амальф|кита|china|шанха|пекин|hong kong|иран|iran|япон|japan|франц|france|испани|spain|грец|greece|турци|turkey|егип|egypt|дубай|dubai|мальдив|maldives|таиланд|thailand/i],
   ['wedding',   /свадьб|венчани|невест|жених|брак/i],
   ['luxury',    /birkin|биркин|hermes|эрмес|cartier|картье|люкс|роскош|брендов|designer/i]
 ];
@@ -1546,6 +1591,7 @@ function exactThemeQuery(theme, dreamsText) {
     if (/ноутбук|laptop/i.test(t)) return 'laptop product photography';
     return '';
   }
+  if (theme === 'travel' && /иран|iran|tehran|тегеран/i.test(t)) return 'Iran Tehran Persian architecture travel photography';
   if (theme === 'travel' && /кита|china|chinese|шанха|пекин|hong kong/i.test(t)) {
     if (/шанха|shanghai/i.test(t)) return 'Shanghai China skyline architecture';
     if (/пекин|beijing/i.test(t)) return 'Beijing China landmarks architecture';
@@ -1664,7 +1710,7 @@ function getGeminiCollagePlan(dreamsText, profile) {
 
 function splitDreamItems(text) {
   return String(text || '').replace(/\r/g, '\n')
-    .split(/\n+|;|[.!?](?:\s|$)|(?:^|\s)(?:[-*•]|\d+[.)])\s+/)
+    .split(/\n+|;|,\s*|[.!?](?:\s|$)|(?:^|\s)(?:[-*•]|\d+[.)])\s+/)
     .map(function (item) { return item.replace(/^\s+|\s+$/g, ''); })
     .filter(function (item) { return item.length >= 3; });
 }
@@ -1677,7 +1723,7 @@ function buildWishSearchQueries(dreamsText) {
   function add(query, theme, exact) {
     query = String(query || '').trim();
     var key = query.toLowerCase();
-    if (query && !seen[key] && out.length < 12) {
+    if (query && !seen[key] && out.length < 20) {
       seen[key] = true;
       out.push({ query: query, theme: theme || '', exact: !!exact });
     }
@@ -1690,24 +1736,36 @@ function buildWishSearchQueries(dreamsText) {
     }
     themes.forEach(function (theme) {
       var q = exactThemeQuery(theme, item) || THEME_QUERIES[theme] || item;
-      var exact = /cartier|картье|\bbmw\b|бмв|mercedes|мерседес|audi|ауди|porsche|порше|tesla|тесла|toyota|тойота|italy|italia|итал|rome|рим|venice|венеци|amalfi|амальфи|china|кита|japan|япон|france|франц/i.test(item);
+      var exact = /cartier|картье|\bbmw\b|бмв|mercedes|мерседес|audi|ауди|porsche|порше|tesla|тесла|toyota|тойота|italy|italia|итал|rome|рим|venice|венеци|amalfi|амальфи|china|кита|iran|иран|tehran|тегеран|japan|япон|france|франц/i.test(item);
       add(q, theme, exact);
     });
   });
   // Also find multiple named destinations in the same sentence separately.
   var namedPlaces = [
-    [/итал|italy|italia/i, 'italy', 'Italy iconic architecture travel photography'],
-    [/кита|china|шанха|пекин|hong kong/i, 'china', 'China iconic landmarks travel photography'],
-    [/япон|japan|tokyo|токио/i, 'japan', 'Japan iconic travel landmarks photography'],
+    [/итал|italy|italia|rome|рим|венеци|venice|amalfi|амальфи|florence|флоренц/i, 'italy', 'Italy iconic destinations architecture coast'],
+    [/кита|china|шанха|пекин|hong kong|shanghai|beijing/i, 'china', 'China iconic landmarks travel photography'],
+    [/иран|iran|tehran|тегеран|исфахан|isfahan/i, 'iran', 'Iran Tehran Isfahan Persian architecture travel photography'],
+    [/япон|japan|tokyo|токио|kyoto|киото/i, 'japan', 'Japan Tokyo Kyoto travel landmarks photography'],
     [/франц|france|paris|париж/i, 'france', 'France Paris architecture travel photography'],
-    [/испани|spain|барселон|barcelona/i, 'spain', 'Spain Barcelona architecture travel photography']
+    [/испани|spain|барселон|barcelona/i, 'spain', 'Spain Barcelona architecture travel photography'],
+    [/грец|greece|athens|афин|santorini|санторин/i, 'greece', 'Greece Santorini Athens travel photography'],
+    [/турци|turkey|istanbul|стамбул|каппадок/i, 'turkey', 'Turkey Istanbul Cappadocia travel photography'],
+    [/егип|egypt|cairo|каир|пирамид/i, 'egypt', 'Egypt Cairo pyramids travel photography'],
+    [/дубай|dubai|uae|оаэ/i, 'uae', 'Dubai UAE skyline travel photography'],
+    [/мальдив|maldives/i, 'maldives', 'Maldives island beach travel photography'],
+    [/таиланд|thailand|phuket|пхукет|bangkok|бангкок/i, 'thailand', 'Thailand Phuket Bangkok travel photography'],
+    [/индия|india|delhi|дели|taj mahal|тадж махал/i, 'india', 'India Taj Mahal travel photography'],
+    [/сша|usa|united states|new york|нью-йорк|америк/i, 'usa', 'United States New York travel photography'],
+    [/лондон|london|англи|england|uk|великобрит/i, 'uk', 'London England travel photography'],
+    [/индонези|indonesia|bali|бали/i, 'indonesia', 'Bali Indonesia travel photography'],
+    [/австрали|australia|sydney|сидней/i, 'australia', 'Australia Sydney travel photography']
   ];
   namedPlaces.forEach(function (pair) {
     var alreadyCovered = out.some(function (item) { return item.theme === 'travel' && item.query.toLowerCase().indexOf(pair[1]) >= 0; });
     if (pair[0].test(whole) && !alreadyCovered) add(pair[2], 'travel', true);
   });
   if (!out.length && whole) add(whole.slice(0, 110), '', false);
-  return out.slice(0, 12);
+  return out.slice(0, 20);
 }
 
 function loadFirstUsableImage(urls, index) {
@@ -1718,31 +1776,49 @@ function loadFirstUsableImage(urls, index) {
   });
 }
 
-function fetchCollageImages(count, dreamsText, aiPlan) {
-  // По возможности берём по одному подходящему кадру на каждое желание.
-  // Для обычных тематик используем проверенную подборку Unsplash; точные бренды
-  // и названные места ищем по точному запросу, не заменяя их общей картинкой.
-  var queries = buildWishSearchQueries(dreamsText).slice(0, Math.min(12, count || 12));
-  var used = {};
+function fetchImageForWish(item) {
+  var queries = [item.query];
+  if (/\bbmw\b|бмв/i.test(item.query) && /\b\d{1,2}\b/.test(item.query)) {
+    queries.push(item.query + ' car photography');
+  }
+  if (item.theme === 'travel' && item.exact) queries.push(item.query + ' destination photography');
+  queries = queries.filter(function (q, i, a) { return q && a.indexOf(q) === i; }).slice(0, 2);
+  return Promise.all(queries.map(function (q) { return fetchOpenverseUrls(q, 6); })).then(function (lists) {
+    var candidates = [], seen = {};
+    lists.forEach(function (list) { list.forEach(function (url) { if (url && !seen[url]) { seen[url] = true; candidates.push(url); } }); });
+    return loadFirstUsableImage(candidates).then(function (img) {
+      if (img) return img;
+      return fetchPhotoUrl(item.query).then(function (url) { return loadImage(url); });
+    });
+  });
+}
+
+function fetchCollageImages(count, dreamsText, aiPlan, onProgress) {
+  // Отдельный поиск для каждой темы/страны/модели (до 20 тем); точные запросы не заменяются случайными фото.
+  var queries = buildWishSearchQueries(dreamsText).slice(0, Math.min(20, count || 20));
+  var completed = 0, misses = [];
   var tasks = queries.map(function (item, queryIndex) {
     var curated = !item.exact && item.theme && THEME_PHOTOS[item.theme] ? THEME_PHOTOS[item.theme] : [];
+    var task;
     if (curated.length) {
       var startAt = (queryIndex + Math.floor(Math.random() * curated.length)) % curated.length;
       var ordered = curated.slice(startAt).concat(curated.slice(0, startAt));
-      return loadFirstUsableImage(ordered).then(function (img) {
-        if (img) return img;
-        return fetchOpenverseUrls(item.query, 4).then(function (urls) { return loadFirstUsableImage(urls); });
-      });
-    }
-    return fetchOpenverseUrls(item.query, 4).then(function (urls) {
-      return loadFirstUsableImage(urls).then(function (img) {
-        if (img) return img;
-        return fetchPhotoUrl(item.query).then(function (url) { return loadImage(url); });
-      });
+      task = loadFirstUsableImage(ordered).then(function (img) { return img || fetchImageForWish(item); });
+    } else task = fetchImageForWish(item);
+    return task.then(function (img) {
+      if (!img) misses.push(item.query);
+      completed++;
+      if (typeof onProgress === 'function') onProgress(completed, queries.length, item);
+      return img;
+    }, function () {
+      misses.push(item.query); completed++;
+      if (typeof onProgress === 'function') onProgress(completed, queries.length, item);
+      return null;
     });
   });
   return Promise.all(tasks).then(function (imgs) {
-    var out = [];
+    window.__dreamsPhotoMisses = misses;
+    var used = {}, out = [];
     imgs.forEach(function (img) {
       if (!img) return;
       var key = img.src || '';
@@ -1808,44 +1884,72 @@ function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxY) {
    Сколько есть фото — из стольких и состоит коллаж на весь экран 1080×1920.
    Пустых плиток нет вообще: мало фото → крупные плитки, много → мельче.
    Координаты — доли ширины/высоты, пробелы между плитками минимальные, около 2–4px. */
-function buildMosaicTiles(n, variant) {
+function buildRegionTiles(n, region, variant, gridMode) {
   if (n <= 0) return [];
-  if (n === 1) return [{x:0.012,y:0.012,w:0.976,h:0.976}];
-  // Editorial layout: one large hero image, then an intentional rhythm of
-  // paired and triptych rows. Avoids the spreadsheet-like uniform grid.
-  var tiles = [];
-  var gap = 0.012;
-  var heroH = n <= 3 ? 0.48 : (n <= 6 ? 0.34 : 0.27);
-  tiles.push({x:gap,y:gap,w:0.976,h:heroH-gap});
-  var remaining = n - 1;
-  var y = heroH;
-  var rowIndex = 0;
-  while (remaining > 0 && y < 0.99) {
-    var count;
-    if (remaining === 1) count = 1;
-    else if (remaining === 2) count = 2;
-    else count = ((rowIndex + Number(variant || 0)) % 2 === 0) ? 3 : 2;
-    count = Math.min(count, remaining);
-    var rowsLeft = Math.ceil(remaining / 3);
-    var availableH = (1 - y) / Math.max(1, rowsLeft);
-    var rowH = Math.min(availableH, n <= 3 ? 0.25 : 0.22);
-    // Last row stretches to the bottom edge.
-    if (count === remaining) rowH = 1 - y;
+  var gap = gridMode ? 0.008 : 0.012;
+  var rows = [];
+  if (gridMode) {
+    var cols = Math.max(1, Math.min(4, Math.ceil(Math.sqrt(n * region.h / region.w))));
+    for (var start = 0; start < n; start += cols) rows.push(Math.min(cols, n - start));
+  } else if (n <= 2) rows = [n];
+  else {
+    rows = [1];
+    var remaining = n - 1, rowIndex = 0;
+    while (remaining > 0) {
+      var count = remaining === 1 ? 1 : Math.min(remaining, (rowIndex + Number(variant || 0)) % 2 ? 2 : 3);
+      rows.push(count); remaining -= count; rowIndex++;
+    }
+  }
+  var tiles = [], y = region.y, remainingH = region.h, index = 0;
+  rows.forEach(function (count, rowIndex) {
+    var rowH = remainingH / (rows.length - rowIndex);
     var widths;
     if (count === 1) widths = [1];
-    else if (count === 2) widths = (rowIndex % 2 === 0) ? [0.58,0.42] : [0.42,0.58];
-    else widths = [0.34,0.33,0.33];
-    var x = 0;
+    else if (count === 2) widths = !gridMode && rowIndex % 2 ? [0.42, 0.58] : [0.58, 0.42];
+    else if (count === 3) widths = [0.34, 0.33, 0.33];
+    else widths = [0.25, 0.25, 0.25, 0.25];
+    var x = region.x;
     for (var c = 0; c < count; c++) {
-      var w = widths[c];
-      tiles.push({x:x+gap/2,y:y+gap/2,w:w-gap,h:rowH-gap});
+      var w = region.w * widths[c];
+      tiles.push({x:x+gap/2,y:y+gap/2,w:w-gap,h:rowH-gap,index:index++});
       x += w;
     }
-    y += rowH;
-    remaining -= count;
-    rowIndex++;
-  }
+    y += rowH; remainingH -= rowH;
+  });
+  return tiles;
+}
+
+function buildMosaicTiles(n, variant, layout, hasQuote) {
+  if (n <= 0) return [];
+  var mode = layout === 'grid' ? 'grid' : 'magazine';
+  var regions = [];
+  if (hasQuote) {
+    var topCount = Math.ceil(n / 2);
+    regions.push({ count: topCount, rect:{x:0.012,y:0.012,w:0.976,h:0.385} });
+    if (n - topCount > 0) regions.push({ count:n-topCount, rect:{x:0.012,y:0.603,w:0.976,h:0.385} });
+  } else regions.push({count:n,rect:{x:0.012,y:0.012,w:0.976,h:0.976}});
+  var tiles = [];
+  regions.forEach(function (region, i) {
+    tiles = tiles.concat(buildRegionTiles(region.count, region.rect, Number(variant || 0) + i, mode === 'grid'));
+  });
   return tiles.slice(0,n);
+}
+
+function drawCutoutTile(ctx, img, x, y, w, h, index) {
+  if (!img) return;
+  ctx.save();
+  var angle = (index % 2 ? 1 : -1) * (0.006 + (index % 3) * 0.002);
+  ctx.translate(x + w / 2, y + h / 2); ctx.rotate(angle);
+  var pad = Math.max(6, Math.min(18, Math.min(w, h) * 0.035));
+  var captionSpace = Math.max(8, pad * 1.25);
+  ctx.shadowColor = 'rgba(40,28,20,.22)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 7;
+  ctx.fillStyle = '#fffdf7';
+  roundRectPath(ctx, -w/2, -h/2, w, h, 4); ctx.fill();
+  ctx.shadowColor = 'transparent';
+  drawTile(ctx, img, -w/2 + pad, -h/2 + pad, w - pad*2, h - pad*2 - captionSpace);
+  ctx.fillStyle = '#c0a16a';
+  ctx.fillRect(-w/2 + pad, h/2 - pad - captionSpace/2, Math.max(12, Math.min(w * .18, 46)), 2);
+  ctx.restore();
 }
 
 function generateCollage(payload, fetchedImgs, userImgs) {
@@ -1873,52 +1977,48 @@ function generateCollage(payload, fetchedImgs, userImgs) {
      определяется фото пользователя и найденными релевантными желаниями. */
   var styleVariant = ({'Quiet Luxury':0,'Old Money':1,'Modern Luxury':2,'Dark Elegance':3}[String(payload.style || 'Quiet Luxury')] || 0);
   var tiles = userImgs.concat(fetchedImgs).slice(0, 20);
+  var quoteText = String(payload.quote || '').trim();
+  var collageLayout = ['magazine','grid','cutouts'].indexOf(payload.layout) >= 0 ? payload.layout : 'magazine';
   if (state.collageVariant % 2 === 1 && tiles.length > 2) {
     var ownCount = Math.min(userImgs.length, tiles.length);
     var stockPart = tiles.slice(ownCount).reverse();
     tiles = tiles.slice(0, ownCount).concat(stockPart);
   }
   window.__lastCollageData = { payload: payload, fetchedImgs: fetchedImgs, userImgs: userImgs };
-  var mosaic = buildMosaicTiles(tiles.length, (Number(state.collageVariant || 0) + styleVariant) % 8);
-  var gap = 2;
+  var mosaic = buildMosaicTiles(tiles.length, (Number(state.collageVariant || 0) + styleVariant) % 8, collageLayout, !!quoteText);
   for (var i = 0; i < mosaic.length; i++) {
-    var t = mosaic[i];
-    drawTile(ctx, tiles[i] || null,
-      t.x * W + gap / 2, t.y * H + gap / 2,
-      t.w * W - gap, t.h * H - gap);
+    var t = mosaic[i], x = t.x * W, y = t.y * H, w = t.w * W, h = t.h * H;
+    if (collageLayout === 'cutouts') drawCutoutTile(ctx, tiles[i] || null, x, y, w, h, i);
+    else drawTile(ctx, tiles[i] || null, x, y, w, h);
   }
 
-  /* Цитата получает отдельный типографический шаблон в каждом варианте. */
-  var quoteText = String(payload.quote || '').trim();
+  /* Цитата занимает отдельную полосу фона между фото — изображения не перекрываются. */
   if (quoteText) {
     var styleKey = String(payload.style || 'Quiet Luxury');
     var styleOffset = ({'Quiet Luxury':0,'Old Money':2,'Modern Luxury':4,'Dark Elegance':6}[styleKey] || 0);
     var quoteVariant = (Math.abs(Number(state.collageVariant) || 0) + styleOffset) % 8;
-    var cardW = [0.64,0.82,0.72,0.58,0.76,0.68,0.84,0.62][quoteVariant] * W;
-    var cardH = [0.19,0.17,0.14,0.21,0.16,0.20,0.15,0.18][quoteVariant] * H;
-    var cardX = Math.round((W - cardW) / 2);
-    var cardY = [0.41,0.055,0.80,0.36,0.10,0.72,0.43,0.23][quoteVariant] * H;
+    var cardW = 0.88 * W, cardH = 0.145 * H;
+    var cardX = Math.round((W - cardW) / 2), cardY = Math.round(0.427 * H);
     ctx.save();
-    ctx.shadowColor = 'rgba(0,0,0,0.24)'; ctx.shadowBlur = quoteVariant === 3 ? 12 : 30; ctx.shadowOffsetY = 8;
-    ctx.fillStyle = quoteVariant % 3 === 0 ? 'rgba(255,250,240,0.94)' : (quoteVariant % 3 === 1 ? '#fffaf0' : 'rgba(255,255,255,0.96)');
-    if (quoteVariant === 3 || quoteVariant === 6) {
-      ctx.strokeStyle = '#6e1423'; ctx.lineWidth = 5;
-      roundRectPath(ctx, cardX, cardY, cardW, cardH, 18); ctx.fill(); ctx.stroke();
-    } else { roundRectPath(ctx, cardX, cardY, cardW, cardH, quoteVariant === 2 ? 4 : 14); ctx.fill(); }
+    ctx.shadowColor = 'rgba(0,0,0,.12)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = 3;
+    var quoteStyles = {
+      'Quiet Luxury': { paper:'#fffdf7', border:'#b8912f', ink:'#6e1423', family:'Georgia, serif' },
+      'Old Money': { paper:'#f3ead8', border:'#8f7446', ink:'#493521', family:'Cormorant Garamond, Georgia, serif' },
+      'Modern Luxury': { paper:'#ffffff', border:'#71828a', ink:'#26343b', family:'Playfair Display, Georgia, serif' },
+      'Dark Elegance': { paper:'#3d3033', border:'#d9b45b', ink:'#fff4d5', family:'Georgia, serif' }
+    };
+    var quoteStyle = quoteStyles[styleKey] || quoteStyles['Quiet Luxury'];
+    ctx.fillStyle = quoteStyle.paper;
+    roundRectPath(ctx, cardX, cardY, cardW, cardH, 12); ctx.fill();
+    ctx.shadowColor = 'transparent'; ctx.strokeStyle = quoteStyle.border; ctx.lineWidth = 2;
+    roundRectPath(ctx, cardX, cardY, cardW, cardH, 12); ctx.stroke();
     ctx.restore();
-
-    ctx.textAlign = 'center';
-    var quoteColor = quoteVariant >= 6 ? '#4a3027' : (quoteVariant === 4 ? '#76551c' : '#6e1423');
-    var qSize = quoteText.length > 90 ? 32 : (quoteText.length > 55 ? 40 : 48);
-    ctx.fillStyle = quoteColor;
-    var quoteFonts = ['700','italic 700','600','italic 600','700','italic 700','600','700'];
-    var quoteFamilies = ['Georgia, serif','Georgia, serif','Cormorant Garamond, Georgia, serif','Georgia, serif','Playfair Display, Georgia, serif','Cormorant Garamond, Georgia, serif','Cinzel, Georgia, serif','Georgia, serif'];
-    ctx.font = quoteFonts[quoteVariant] + ' ' + qSize + 'px ' + quoteFamilies[quoteVariant];
-    wrapText(ctx, quoteText, cardX + cardW / 2, cardY + (quoteVariant === 2 || quoteVariant === 6 ? 64 : 88), cardW - 86, qSize + 14, cardY + cardH - 42);
-    if (quoteVariant !== 2 && quoteVariant !== 6) {
-      ctx.fillStyle = '#b8912f'; ctx.font = 'italic 600 28px Georgia, serif';
-      ctx.fillText('Dreams 2027', cardX + cardW / 2, cardY + cardH - 25);
-    }
+    ctx.save();
+    ctx.textAlign = 'center'; ctx.fillStyle = quoteStyle.ink;
+    var qSize = quoteText.length > 110 ? 25 : (quoteText.length > 60 ? 29 : 32);
+    ctx.font = (quoteVariant % 2 ? 'italic 600 ' : '600 ') + qSize + 'px ' + quoteStyle.family;
+    wrapText(ctx, quoteText, cardX + cardW/2, cardY + 54, cardW - 70, qSize + 7, cardY + cardH - 18);
+    ctx.restore();
   }
 
   return canvas;
@@ -1990,6 +2090,7 @@ document.getElementById('dreamsForm').addEventListener('submit', function (ev) {
   state.submitting = true;
   els.submitBtn.disabled = true;
   els.submitBtn.textContent = 'Сохраняем заявку…';
+  showCollageProgress(8, 'Сохраняем ваши желания…');
   showStatus('info', 'Сначала сохраняем заявку и email в таблицу…');
   var formSaved = false;
 
@@ -2000,26 +2101,32 @@ document.getElementById('dreamsForm').addEventListener('submit', function (ev) {
     formSaved = true;
     trackDreamsEvent('form_completed');
     if (payload.email) trackDreamsEvent('email_added');
-    showStatus('info', 'Заявка и email сохранены. Подбираем фото по каждому желанию и собираем коллаж…');
+    showCollageProgress(22, 'Заявка сохранена. Подбираем фото по вашим желаниям…');
+    showStatus('info', 'Заявка и email сохранены. Подбираем фото по каждому желанию…');
     var uniquePhotos = Array.from(new Set(state.photos));
     var userImgPromises = uniquePhotos.slice(0, 20).map(function (url) { return loadImage(url); });
     var dreamsForPhotos = state.mode === 'spheres'
-      ? [els.love.value, els.health.value, els.finances.value, els.environment.value, els.family.value, els.career.value, els.gifts.value, els.travel.value].join(' ')
+      ? [els.love.value, els.health.value, els.finances.value, els.environment.value, els.family.value, els.career.value, els.gifts.value, els.travel.value].join('\n')
       : els.dreamsText.value;
     // Не ждём медленный AI-план: тематический подбор и дизайн выбирает пользователь.
     window.__dreamsAiPlan = null;
-    return Promise.all([fetchCollageImages(20, dreamsForPhotos, null), Promise.all(userImgPromises)]);
+    return Promise.all([fetchCollageImages(20, dreamsForPhotos, null, function(done,total){
+      var pct = total ? 22 + Math.round(done / total * 52) : 74;
+      showCollageProgress(pct, 'Ищем подходящие фото (' + done + ' из ' + total + ')…');
+    }), Promise.all(userImgPromises)]);
   }).then(function (results) {
     if (!results) return;
     var loadedPhotoCount = results[0].filter(Boolean).length + results[1].filter(Boolean).length;
     if (!loadedPhotoCount) throw new Error('Не удалось загрузить фото по вашим темам. Заявка и email сохранены; попробуйте собрать коллаж позже или добавьте свои фото.');
     state.collageVariant = Math.floor(Math.random() * 8);
+    showCollageProgress(78, 'Собираем макет и размещаем фотографии…');
     var canvas = generateCollage(payload, results[0], results[1].filter(Boolean));
     canvas.toBlob(function (blob) {
       if (!blob) {
         showStatus('err', 'Заявка и email уже сохранены, но файл коллажа собрать не удалось.');
         finishSubmit(); return;
       }
+      showCollageProgress(88, 'Сохраняем PNG-коллаж…');
       var fileUrl = URL.createObjectURL(blob);
       els.previewImg.src = fileUrl;
       els.result.classList.add('show');
@@ -2076,18 +2183,23 @@ document.getElementById('dreamsForm').addEventListener('submit', function (ev) {
   });
 
   function reserveAndSaveCollage(blob, results, sendCollageToBot) {
-    fetch(GAS_URL, {method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'reserve_collage',initData:payload.initData,photo_count:Math.min(20,results[1].filter(Boolean).length+results[0].length),theme:state.collageTheme||'light',layout:'adaptive-1-20'})})
+    showCollageProgress(92, 'Регистрируем и сохраняем готовый коллаж…');
+    fetch(GAS_URL, {method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'reserve_collage',initData:payload.initData,photo_count:Math.min(20,results[1].filter(Boolean).length+results[0].length),theme:state.collageTheme||'light',layout:payload.layout||'magazine'})})
       .then(function (r) { return r.json(); })
       .then(function (reserve) {
         if (!reserve || !reserve.ok) throw new Error(reserve && reserve.error || 'Заявка сохранена, но коллаж не зарегистрирован.');
         state.lastCollageNumber = reserve.collageNumber;
+        showCollageProgress(96, 'Почти готово — сохраняем PNG в вашу историю…');
         return saveCollageToDrive(payload, reserve.collageNumber, blob).then(function (saved) {
           if (!saved || !saved.ok) throw new Error(saved && saved.error || 'PNG не удалось сохранить в закрытой папке Drive.');
           state.collagesRemaining = reserve.unlimited ? -1 : reserve.remaining;
           els.submitBtn.textContent = state.collagesRemaining === -1 ? '✨ Создать ещё один коллаж' : (state.collagesRemaining > 0 ? '✨ Создать ещё коллаж (' + state.collagesRemaining + ' осталось)' : 'Лимит коллажей достигнут');
           els.submitBtn.disabled = state.collagesRemaining === 0;
           loadCollageHistory();
-          showStatus('ok', 'Коллаж №' + reserve.collageNumber + ' сохранён в Dreams. Он не отправлен в Telegram автоматически. Нажмите «Отправить коллаж в чат с ботом», когда будете готовы.');
+          showCollageProgress(100, 'Готово! Коллаж сохранён.');
+          var missingTopics = window.__dreamsPhotoMisses || [];
+          var missingNote = missingTopics.length ? ' Не удалось найти точные фото: ' + missingTopics.slice(0,4).join(', ') + (missingTopics.length > 4 ? ' и ещё…' : '') + '. Для точных объектов добавьте фото в библиотеку или загрузите свои.' : '';
+          showStatus('ok', 'Коллаж №' + reserve.collageNumber + ' сохранён. Он не отправлен в Telegram автоматически. Нажмите «Отправить коллаж в чат с ботом», когда будете готовы.' + missingNote);
           return Promise.resolve(true);
         });
       }).catch(function (err) {
@@ -2096,6 +2208,9 @@ document.getElementById('dreamsForm').addEventListener('submit', function (ev) {
   }
   function finishSubmit() {
     state.submitting = false;
+    var progressText = document.getElementById('collageProgressPercent');
+    var succeeded = progressText && progressText.textContent === '100%';
+    if (succeeded) setTimeout(hideCollageProgress, 2200); else hideCollageProgress();
     if (state.collagesRemaining === 0) { els.submitBtn.disabled = true; els.submitBtn.textContent = 'Лимит коллажей достигнут'; }
     else if (state.collagesRemaining > 0) { els.submitBtn.disabled = (state.formOpen === false); els.submitBtn.textContent = state.collagesRemaining === 3 ? '✨ Получить коллаж' : '✨ Создать ещё коллаж (' + state.collagesRemaining + ' осталось)'; }
     else { els.submitBtn.disabled = (state.formOpen === false); els.submitBtn.textContent = '✨ Получить коллаж'; }
