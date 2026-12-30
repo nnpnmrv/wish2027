@@ -347,7 +347,7 @@
   .dreams-global-nav [hidden]{display:none!important}
   @media(max-width:480px){.dreams-global-nav{gap:8px}.dreams-global-nav button{flex:1;padding:12px 10px;font-size:13px}}
 
-  /* Dreams editorial home + accessible light/dark themes */
+  /* Dreams editorial home — светлая тема */
   .dreams-home{background:var(--card,#fffdf8);border:1px solid var(--line);border-radius:28px;padding:26px 22px 22px;box-shadow:0 18px 48px rgba(62,42,24,.10);overflow:hidden}
   .home-eyebrow{font-size:10px;letter-spacing:.22em;font-weight:800;color:var(--gold);text-align:center;margin:3px 0 16px}
   .home-title{font-family:Georgia,serif!important;font-size:clamp(34px,9vw,49px)!important;line-height:1.04!important;text-align:center;margin:0 0 12px!important;letter-spacing:-.04em}
@@ -362,13 +362,11 @@
   .home-start span{float:right;font-size:20px;margin-top:-3px}
   .home-footnote{text-align:center;color:var(--muted);font-size:11px;line-height:1.5;margin:12px 0 20px}
   .home-theme-row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:12px}
-  #themeToggle{border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);padding:8px 12px;font:700 12px inherit;min-height:38px}
-  #proSection{margin:18px 0 0!important;background:var(--card)!important;border-color:var(--line)!important}
-  body[data-theme="dark"]{--cream:#171615;--ink:#f2eadc;--burgundy:#c58b72;--burgundy2:#d5a18a;--gold:#d8b56e;--gold-light:#e4c98b;--muted:#b9aa98;--line:#494039;--card:#25221f;background:radial-gradient(circle,rgba(216,181,110,.07) 1px,transparent 1.4px) 0 0/22px 22px,linear-gradient(180deg,#171615 0%,#211d1a 100%);color:var(--ink)}
-  body[data-theme="dark"] .dreams-home,body[data-theme="dark"] .screen,body[data-theme="dark"] .card{background:var(--card);color:var(--ink)}
-  body[data-theme="dark"] .home-title span{color:#d8a28b}
-  body[data-theme="dark"] input,body[data-theme="dark"] textarea,body[data-theme="dark"] select{background:#302b27;color:var(--ink);border-color:var(--line)}
-  @media(max-width:480px){.dreams-home{padding:22px 16px 18px}.home-visual{height:178px}.home-highlights span{font-size:10px}}
+
+#proSection{margin:18px 0 0!important;background:var(--card)!important;border-color:var(--line)!important}
+
+
+@media(max-width:480px){.dreams-home{padding:22px 16px 18px}.home-visual{height:178px}.home-highlights span{font-size:10px}}
 
 
 /* UX refinement 314: clearer home action, stronger CTA and visible progress */
@@ -395,46 +393,13 @@
 }
 @keyframes dreamsSpin{to{transform:rotate(360deg)}}
 #submitBtn:disabled,#downloadBtn:disabled{opacity:.78;cursor:progress}
-html[data-theme="dark"]{
-  color-scheme:dark;
-  --cream:#171614;--ink:#f4eee7;--muted:#c4b8aa;--line:#4b4037;
-  --burgundy:#d29b83;--burgundy2:#e1b09a;--gold:#d8b66b;--gold-light:#e9d29b;
-  --card:#25211e;--surface:#211e1a;
-}
-html[data-theme="dark"] body{
-  background:radial-gradient(circle,rgba(216,182,107,.055) 1px,transparent 1.5px) 0 0/24px 24px,
-  linear-gradient(160deg,#171614 0%,#211d19 55%,#191715 100%)!important;
-  color:var(--ink)!important;
-}
-html[data-theme="dark"] .wrap,
-html[data-theme="dark"] .screen,
-html[data-theme="dark"] .dreams-home,
-html[data-theme="dark"] #proSection{
-  background:linear-gradient(145deg,#29241f,#211e1a)!important;
-  color:var(--ink)!important;border-color:#514438!important;
-}
-html[data-theme="dark"] .home-title,
-html[data-theme="dark"] .screen h2,
-html[data-theme="dark"] .screen h3,
-html[data-theme="dark"] label{color:var(--ink)!important}
-html[data-theme="dark"] .home-lead,
-html[data-theme="dark"] .home-footnote,
-html[data-theme="dark"] .help,
-html[data-theme="dark"] .small-note,
-html[data-theme="dark"] .field-hint{color:#c4b8aa!important}
-html[data-theme="dark"] input,
-html[data-theme="dark"] textarea,
-html[data-theme="dark"] select{
-  background:#171512!important;color:#f4eee7!important;border:1px solid #55483c!important;
-}
-html[data-theme="dark"] .home-highlights>div,
-html[data-theme="dark"] .upload-status,
-html[data-theme="dark"] .status{
-  background:#302922!important;color:#f4eee7!important;border-color:#55483c!important;
-}
-html[data-theme="dark"] .dreams-global-nav button{
-  background:#302922!important;color:#f4eee7!important;border:1px solid #66513d!important;
-}
+
+
+
+
+
+
+
 
 </style>
 </head>
@@ -515,7 +480,6 @@ html[data-theme="dark"] .dreams-global-nav button{
     <img id="proProofPreview" alt="Предпросмотр скриншота" style="display:none;max-width:100%;margin:12px auto;border-radius:14px">
     <button type="button" id="submitProBtn" class="btn-next btn-wide">📨 Отправить заявку на Pro</button>
   </section>
-      <div class="home-theme-row"><span>Внешний вид</span><button type="button" id="themeToggle" aria-label="Переключить светлую и тёмную тему">☾ Тёмная тема</button></div>
     </section>
 
     <!-- 0. ПРАВИЛА ЖЕЛАНИЙ (первый экран, кнопка OK) -->
@@ -990,22 +954,6 @@ var els = {
   });
 })();
 
-(function bindThemeToggle() {
-  var button = document.getElementById('themeToggle');
-  if (!button) return;
-  var saved = '';
-  try { saved = localStorage.getItem('dreams-theme') || ''; } catch (e) {}
-  function apply(theme) {
-    document.body.setAttribute('data-theme', theme);
-    button.textContent = theme === 'dark' ? '☀ Светлая тема' : '☾ Тёмная тема';
-    try { localStorage.setItem('dreams-theme', theme); } catch (e) {}
-  }
-  apply(saved === 'dark' ? 'dark' : 'light');
-  button.addEventListener('click', function () {
-    apply(document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
-  });
-})();
-
 /* Порядок экранов: Главная → Правила → Прошлый год → Мечты → Коллаж. */
 function screensList() {
   var list = [document.getElementById('screenHome'), document.getElementById('screenRules')];
@@ -1294,6 +1242,22 @@ function hideStatus() { els.statusBox.className = 'status'; }
 function isGasConfigured() {
   return GAS_URL && GAS_URL.indexOf('ВСТАВЬТЕ_СЮДА') === -1 && GAS_URL.indexOf('http') === 0;
 }
+
+// Проверяем доступ к общей библиотеке сразу при открытии приложения,
+// чтобы пользователь сразу увидел проблему, а не запускал генерацию повторно.
+(function checkDreamsLibraryOnStart() {
+  if (!isGasConfigured()) return;
+  fetch(GAS_URL + '?action=library_status')
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      if (data && data.accessError) {
+        showStatus('err', data.error || 'Нет доступа к библиотеке фотографий Dreams на Google Диске. Обратитесь к владельцу приложения.');
+      }
+    })
+    .catch(function () {
+      // Недоступность самого GAS не равна доказанной ошибке прав Drive.
+    });
+})();
 
 function applyPeriod(open, startText, endText) {
   state.formOpen = open;
