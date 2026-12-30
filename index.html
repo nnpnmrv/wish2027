@@ -742,7 +742,7 @@
 
   <p class="footer-note">may your dreams come true</p>
   <p class="year-note">✦ 2027 ✦</p>
-  <p class="year-note" id="appVersion" style="letter-spacing:1px">v2026-12-30 · Telegram diagnostics · admin panel · 306</p>
+  <p class="year-note" id="appVersion" style="letter-spacing:1px">v2026-12-30 · Telegram diagnostics · admin panel · 307</p>
 
   <canvas id="boardCanvas" width="1080" height="1920"></canvas>
 </div>
@@ -782,7 +782,7 @@
       });
     } catch (ignored) {}
     return {
-      build: '2026-12-30-diagnostics-visible-306',
+      build: '2026-12-30-diagnostics-visible-307',
       sdk: {
         loaded: !!app,
         scriptState: boot.sdkState || 'неизвестно',
@@ -928,11 +928,12 @@
       var raw = app && typeof app.initData === 'string' ? app.initData : '';
       if (!raw) { server.state = 'Конфигурация доступна. Проверка входа НЕ отправлена: initData пустой.'; return; }
       server.state = 'Отправляем реальный initData на настроенный backend для проверки входа…'; refresh();
-      return post('get_pro_status', raw).then(function (auth) {
-        server.authHttp = auth.status;
-        server.authAccepted = !!(auth.data && auth.data.ok === true);
-        server.authResult = server.authAccepted ? 'Вход подтверждён сервером.' : safeServerError(auth.data);
-        if (!server.authAccepted) { server.state = 'Сервер ответил, но отклонил вход.'; return; }
+      return post('auth_diagnostics', raw).then(function (authDiagnostic) {
+        server.authHttp = authDiagnostic.status;
+        var diag = authDiagnostic.data || {};
+        server.authAccepted = diag.accepted === true;
+        server.authResult = server.authAccepted ? 'Вход подтверждён сервером.' : ('Сервер отклонил вход. Код причины: ' + String(diag.reason || 'unknown') + '. Полей: ' + ((diag.fields || []).length) + ', длина hash: ' + Number(diag.hashLength || 0) + ', signature: ' + (diag.hasSignature ? 'да' : 'нет') + '.');
+        if (!server.authAccepted) { server.state = 'Сервер ответил, но отклонил вход. Точная причина указана в отчёте.'; return; }
         server.state = 'Вход подтверждён. Проверяем админские права…'; refresh();
         return post('admin_dashboard', raw).then(function (admin) {
           server.adminResult = admin.data && admin.data.ok === true ? 'Администратор подтверждён сервером.' : safeServerError(admin.data);
