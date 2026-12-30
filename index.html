@@ -689,7 +689,7 @@
 
   <p class="footer-note">may your dreams come true</p>
   <p class="year-note">✦ 2027 ✦</p>
-  <p class="year-note" id="appVersion" style="letter-spacing:1px">v2026-12-30 · Telegram diagnostics · auth · Pro</p>
+  <p class="year-note" id="appVersion" style="letter-spacing:1px">v2026-12-30 · Telegram auth · admin panel · Pro</p>
 
   <canvas id="boardCanvas" width="1080" height="1920"></canvas>
 </div>
@@ -710,6 +710,18 @@ function trackDreamsEvent(eventName, details) {
   return fetch(GAS_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({action:'track_event', initData:tg.initData, event:eventName, details:details||{}})}).then(function(r){return r.json();}).catch(function(){return null;});
 }
 trackDreamsEvent('app_open');
+/* initData — единственный доверенный идентификатор. initDataUnsafe не используем:
+   его нельзя отправлять на сервер как подтверждение личности. */
+function showTelegramLaunchHint() {
+  if (!tg || !tg.initData) {
+    var box = document.getElementById('statusBox');
+    if (box) {
+      box.className = 'status show err';
+      box.textContent = 'Telegram не передал подтверждённые данные входа. Закройте эту вкладку и откройте Mini App через inline-кнопку «Перейти к мечтам» или меню «Мои мечты» именно этого бота. ReplyKeyboard-кнопка и обычная ссылка могут открыть приложение без initData.';
+    }
+  }
+}
+setTimeout(showTelegramLaunchHint, 250);
 
 /* БЫСТРАЯ смена шрифтов заголовка «Dreams 2027»: 20 шрифтов по кругу каждые ~0,65 сек.
    Экран не прыгает: высота заголовка фиксирована (.title-box), а «размер» меняется
@@ -1060,6 +1072,7 @@ if (isGasConfigured()) {
     .then(function (data) {
       if (data && typeof data.isOpen === 'boolean') applyPeriod(data.isOpen, data.formStart, data.formEnd);
       else applyPeriod(true, '', '');
+      showTelegramLaunchHint();
     })
     .catch(function () { applyPeriod(true, '', ''); });
 } else {
