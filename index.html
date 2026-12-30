@@ -678,7 +678,7 @@
   <section id="proSection" style="margin:18px 0;padding:20px;background:rgba(255,253,247,.96);border:1px solid var(--line);border-radius:24px">
     <h2>⭐ Получить Pro</h2><p class="help">Опубликуйте ссылку на бота в соцсети — в сторис или посте. Сделайте скриншот именно этой публикации и загрузите его ниже. Администратор проверит заявку и выдаст Pro или откажет. Pro позволяет создавать дополнительные варианты коллажа без обычного лимита в три варианта.</p>
     <button type="button" id="shareBotBtn" class="btn-next btn-wide" disabled>Поделиться ссылкой на бота</button><p id="proStatus" class="small-note">Загрузка статуса…</p>
-    <label class="field-label" for="proProofInput">Скриншот сторис или поста</label><input type="file" id="proProofInput" accept="image/*">
+    <label class="field-label" for="proProofInput">Скриншот сторис или поста</label><input type="file" id="proProofInput" accept="image/jpeg,image/png,image/webp">
     <img id="proProofPreview" alt="Предпросмотр скриншота" style="display:none;max-width:100%;margin:12px auto;border-radius:14px">
     <button type="button" id="submitProBtn" class="btn-next btn-wide">📨 Отправить заявку на Pro</button>
   </section>
@@ -689,7 +689,7 @@
 
   <p class="footer-note">may your dreams come true</p>
   <p class="year-note">✦ 2027 ✦</p>
-  <p class="year-note" id="appVersion" style="letter-spacing:1px">v2026-12-29 · Gemini art direction · tester unlimited · collage history</p>
+  <p class="year-note" id="appVersion" style="letter-spacing:1px">v2026-12-30 · Telegram auth · AI clarification · Pro upload</p>
 
   <canvas id="boardCanvas" width="1080" height="1920"></canvas>
 </div>
@@ -902,78 +902,73 @@ document.getElementById('skipPastBtn').addEventListener('click', function () {
 
 var aiCheckedDreams = {};
 function dreamFieldKey(label, text) { return String(label || '') + '::' + String(text || '').trim(); }
-function addDreamAssistant(textarea, label, data, key) {
+function showDreamAIError(field, message, retry, proceed) {
+  var old = field.parentNode.querySelector('.dream-ai-helper');
+  if (old) old.remove();
+  var box = document.createElement('div'); box.className = 'dream-ai-helper hint-box'; box.setAttribute('role','alert');
+  var p = document.createElement('p'); p.textContent = 'ИИ не смог проверить желание: ' + message; box.appendChild(p);
+  var retryBtn = document.createElement('button'); retryBtn.type='button'; retryBtn.className='btn-next'; retryBtn.textContent='Повторить проверку'; retryBtn.style.margin='6px 6px 0 0';
+  retryBtn.addEventListener('click', retry); box.appendChild(retryBtn);
+  var skipBtn = document.createElement('button'); skipBtn.type='button'; skipBtn.textContent='Продолжить без ИИ'; skipBtn.style.cssText='margin:6px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fffdf8;color:var(--ink)';
+  skipBtn.addEventListener('click', proceed); box.appendChild(skipBtn);
+  field.parentNode.insertBefore(box, field.nextSibling);
+}
+function addDreamAssistant(textarea, label, data, onContinue) {
   var old = textarea.parentNode.querySelector('.dream-ai-helper');
   if (old) old.remove();
-  var box = document.createElement('div');
-  box.className = 'dream-ai-helper hint-box';
-  box.setAttribute('role', 'status');
+  var box = document.createElement('div'); box.className='dream-ai-helper hint-box'; box.setAttribute('role','status');
   textarea.parentNode.insertBefore(box, textarea.nextSibling);
-  function showClarifyingQuestion(question) {
-    box.innerHTML = '';
-    var q = document.createElement('p'); q.textContent = question || 'Что именно вы хотите изменить или получить?'; q.style.fontWeight = '800'; box.appendChild(q);
-    var answer = document.createElement('textarea'); answer.rows = 2; answer.placeholder = 'Добавьте конкретику: результат, срок, место или важную деталь'; box.appendChild(answer);
-    var send = document.createElement('button'); send.type = 'button'; send.className = 'btn-next'; send.textContent = 'Ответить ИИ'; send.style.marginTop = '8px'; box.appendChild(send);
-    send.addEventListener('click', function () {
-      if (!answer.value.trim()) { answer.focus(); return; }
-      send.disabled = true; send.textContent = '⏳ ИИ подбирает формулировки…';
-      postGas({ action:'gemini_formulate_dream', initData:tg && tg.initData || '', dream:textarea.value.trim(), sphere:label, clarification:answer.value.trim() })
-        .then(function (reply) {
-          if (!reply || !reply.ok) throw new Error(reply && reply.error || 'ИИ не ответил.');
-          if (reply.needsClarification) { showClarifyingQuestion(reply.question); return; }
-          if (!Array.isArray(reply.suggestions) || !reply.suggestions.length) throw new Error('ИИ не вернул варианты.');
-          box.innerHTML = '';
-          var title = document.createElement('p'); title.textContent = 'Выберите более конкретную формулировку:'; title.style.fontWeight = '800'; box.appendChild(title);
-          reply.suggestions.forEach(function (suggestion) {
-            var choice = document.createElement('button'); choice.type = 'button'; choice.textContent = suggestion;
-            choice.style.cssText = 'display:block;width:100%;margin:6px 0;padding:10px 12px;text-align:left;border:1px solid var(--line);border-radius:12px;background:#fffdf8;color:var(--ink)';
-            choice.addEventListener('click', function () {
-              textarea.value = suggestion;
-              textarea.dispatchEvent(new Event('input', { bubbles:true }));
-              aiCheckedDreams[dreamFieldKey(label, suggestion)] = true;
-              box.textContent = '✅ Добавили конкретную формулировку. Проверьте её и нажмите стрелку, чтобы продолжить.';
-            });
-            box.appendChild(choice);
-          });
-        }).catch(function (err) { box.textContent = 'Не удалось уточнить желание: ' + (err.message || 'ошибка связи'); })
-        .finally(function () { send.disabled = false; send.textContent = 'Ответить ИИ'; });
-    });
+  function showQuestion(question) {
+    box.innerHTML='';
+    var q=document.createElement('p'); q.textContent=question||'Что именно вы хотите изменить или получить?'; q.style.fontWeight='800'; box.appendChild(q);
+    var answer=document.createElement('textarea'); answer.rows=2; answer.placeholder='Добавьте конкретику: результат, срок, место или важную деталь'; box.appendChild(answer);
+    var send=document.createElement('button'); send.type='button'; send.className='btn-next'; send.textContent='Ответить ИИ'; send.style.marginTop='8px'; box.appendChild(send);
+    function submitAnswer() {
+      if(!answer.value.trim()){answer.focus();return;}
+      send.disabled=true; send.textContent='⏳ ИИ подбирает формулировки…';
+      postGas({action:'gemini_formulate_dream',initData:tg&&tg.initData||'',dream:textarea.value.trim(),sphere:label,clarification:answer.value.trim()})
+        .then(function(reply){
+          if(!reply||!reply.ok) throw new Error(reply&&reply.error||'ИИ не ответил.');
+          if(reply.needsClarification){showQuestion(reply.question);return;}
+          if(!Array.isArray(reply.suggestions)||!reply.suggestions.length) throw new Error('ИИ не вернул варианты.');
+          box.innerHTML=''; var title=document.createElement('p'); title.textContent='Выберите более конкретную формулировку:'; title.style.fontWeight='800'; box.appendChild(title);
+          reply.suggestions.forEach(function(suggestion){var choice=document.createElement('button');choice.type='button';choice.textContent=suggestion;choice.style.cssText='display:block;width:100%;margin:6px 0;padding:10px 12px;text-align:left;border:1px solid var(--line);border-radius:12px;background:#fffdf8;color:var(--ink)';choice.addEventListener('click',function(){textarea.value=suggestion;textarea.dispatchEvent(new Event('input',{bubbles:true}));aiCheckedDreams[dreamFieldKey(label,suggestion)]=true;box.textContent='✅ Добавили конкретную формулировку. Проверьте её и нажмите стрелку, чтобы продолжить.';});box.appendChild(choice);});
+        }).catch(function(err){showDreamAIError(textarea,err.message||'сетевая ошибка',submitAnswer,onContinue);})
+        .finally(function(){send.disabled=false;send.textContent='Ответить ИИ';});
+    }
+    send.addEventListener('click',submitAnswer);
   }
-  if (data && data.needsClarification) showClarifyingQuestion(data.question);
+  if(data&&data.needsClarification) showQuestion(data.question);
 }
 function checkDreamBeforeContinue(screen, btn, proceed) {
-  var field = screen && screen.querySelector('textarea');
-  var isDreamScreen = screen && (screen.id === 'screenFree' || screen.hasAttribute('data-sphere'));
-  if (!isDreamScreen || !field || !field.value.trim()) { proceed(); return; }
-  var label = screen.id === 'screenFree' ? 'Мои мечты' : ((screen.querySelector('h2') || {}).textContent || 'Желание').replace(/\s*English.*$/i, '');
-  var text = field.value.trim();
-  var key = dreamFieldKey(label, text);
-  if (aiCheckedDreams[key]) { proceed(); return; }
-  if (!isGasConfigured() || !tg || !tg.initData) { proceed(); return; }
-  btn.disabled = true;
-  showStatus('info', 'ИИ проверяет, достаточно ли конкретно описано желание…');
-  postGas({ action:'gemini_formulate_dream', initData:tg.initData, dream:text, sphere:label, clarification:'' })
-    .then(function (data) {
-      if (!data || !data.ok) throw new Error(data && data.error || 'ИИ сейчас недоступен.');
-      if (data.needsClarification) {
-        hideStatus(); addDreamAssistant(field, label, data, key); return;
-      }
-      // Ответ без уточняющего вопроса означает, что желание достаточно понятно.
-      aiCheckedDreams[key] = true;
-      hideStatus(); proceed();
-    }).catch(function () {
-      // Не блокируем анкету, если внешний AI API временно не ответил.
-      aiCheckedDreams[key] = true; hideStatus(); proceed();
-    }).finally(function () { btn.disabled = false; });
+  var field=screen&&screen.querySelector('textarea');
+  var isDreamScreen=screen&&(screen.id==='screenFree'||screen.hasAttribute('data-sphere'));
+  if(!isDreamScreen||!field||!field.value.trim()){proceed();return;}
+  var label=screen.id==='screenFree'?'Мои мечты':((screen.querySelector('h2')||{}).textContent||'Желание').replace(/\s*English.*$/i,'');
+  var text=field.value.trim(), key=dreamFieldKey(label,text);
+  if(aiCheckedDreams[key]){proceed();return;}
+  if(!isGasConfigured()||!tg||!tg.initData){
+    showDreamAIError(field,'откройте Mini App кнопкой бота в Telegram и проверьте GAS_URL.',function(){checkDreamBeforeContinue(screen,btn,proceed);},proceed); return;
+  }
+  btn.disabled=true; showStatus('info','ИИ проверяет, достаточно ли конкретно описано желание…');
+  postGas({action:'gemini_formulate_dream',initData:tg.initData,dream:text,sphere:label,clarification:''})
+    .then(function(data){
+      if(!data||!data.ok) throw new Error(data&&data.error||'ИИ сейчас недоступен.');
+      if(data.needsClarification){hideStatus();addDreamAssistant(field,label,data,proceed);return;}
+      aiCheckedDreams[key]=true; hideStatus();
+      var box=field.parentNode.querySelector('.dream-ai-helper');
+      if(!box){box=document.createElement('div');box.className='dream-ai-helper hint-box';field.parentNode.insertBefore(box,field.nextSibling);}
+      box.textContent='✓ ИИ проверил формулировку: результат достаточно ясен. Продолжаем…';
+      var stepAtCheck=state.step; setTimeout(function(){if(state.step===stepAtCheck)proceed();},650);
+    }).catch(function(err){
+      hideStatus(); showDreamAIError(field,err.message||'неизвестная ошибка',function(){checkDreamBeforeContinue(screen,btn,proceed);},proceed);
+    }).finally(function(){btn.disabled=false;});
 }
-document.querySelectorAll('.nav-next').forEach(function (btn) {
-  btn.addEventListener('click', function () {
-    var screen = btn.closest('.screen');
-    var err = validateScreen(screen);
-    if (err) { showStatus('err', err); return; }
-    checkDreamBeforeContinue(screen, btn, function () {
-      hideStatus(); state.step++; showStep();
-    });
+document.querySelectorAll('.nav-next').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var screen=btn.closest('.screen'), err=validateScreen(screen);
+    if(err){showStatus('err',err);return;}
+    checkDreamBeforeContinue(screen,btn,function(){hideStatus();state.step++;showStep();});
   });
 });
 document.querySelectorAll('.nav-skip').forEach(function (btn) {
@@ -1756,14 +1751,43 @@ proInput.addEventListener('change',function(){
   if(!/^image\/(jpeg|png|webp)$/.test(f.type)){proStatusEl.textContent='Выберите JPG, PNG или WebP.';proInput.value='';return;}
   proProofFile=f; var url=URL.createObjectURL(f);proPreview.src=url;proPreview.style.display='block';
 });
-function compressProof(file){return new Promise(function(resolve,reject){var img=new Image();img.onload=function(){var scale=Math.min(1,1600/Math.max(img.width,img.height));var c=document.createElement('canvas');c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(function(blob){if(!blob)return reject(new Error('Не удалось обработать скриншот.'));var r=new FileReader();r.onload=function(){resolve({b64:String(r.result).split(',').pop(),mime:blob.type});};r.onerror=reject;r.readAsDataURL(blob);},'image/jpeg',0.84);};img.onerror=function(){reject(new Error('Не удалось открыть изображение.'));};img.src=URL.createObjectURL(file);});}
+function compressProof(file) {
+  return new Promise(function(resolve,reject){
+    var objectUrl=URL.createObjectURL(file), timer=setTimeout(function(){URL.revokeObjectURL(objectUrl);reject(new Error('Обработка изображения заняла слишком долго. Выберите скриншот меньшего размера.'));},20000);
+    var img=new Image();
+    function fail(err){clearTimeout(timer);URL.revokeObjectURL(objectUrl);reject(err);}
+    img.onload=function(){
+      try {
+        var scale=Math.min(1,1600/Math.max(img.width,img.height));
+        var c=document.createElement('canvas'); c.width=Math.max(1,Math.round(img.width*scale)); c.height=Math.max(1,Math.round(img.height*scale));
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+        c.toBlob(function(blob){
+          if(!blob){fail(new Error('Не удалось сжать скриншот.'));return;}
+          if(blob.size>5*1024*1024){fail(new Error('После сжатия файл всё ещё больше 5 МБ. Выберите или обрежьте скриншот.'));return;}
+          var reader=new FileReader();
+          reader.onload=function(){clearTimeout(timer);URL.revokeObjectURL(objectUrl);resolve({b64:String(reader.result).split(',').pop(),mime:blob.type,bytes:blob.size});};
+          reader.onerror=function(){fail(new Error('Не удалось прочитать сжатый скриншот.'));};
+          reader.readAsDataURL(blob);
+        },'image/jpeg',0.82);
+      } catch(err){fail(err);}
+    };
+    img.onerror=function(){fail(new Error('Не удалось открыть изображение. Используйте JPG, PNG или WebP.'));};
+    img.src=objectUrl;
+  });
+}
+function withTimeout(promise,ms,message){
+  var timer;
+  return Promise.race([promise,new Promise(function(_,reject){timer=setTimeout(function(){reject(new Error(message));},ms);})]).finally(function(){clearTimeout(timer);});
+}
 document.getElementById('submitProBtn').addEventListener('click',function(){
-  if(!tg||!tg.initData){proStatusEl.textContent='Telegram не подтвердил вход. Откройте Mini App кнопкой этого бота в Telegram; проверьте совпадение BOT_TOKEN, GAS_URL и WEBAPP_URL.';return;}
-  if(!proProofFile){proStatusEl.textContent='Сначала загрузите скриншот сообщения.';return;}
-  var b=this;b.disabled=true;b.textContent='⏳ Отправляем…';
-  compressProof(proProofFile).then(function(x){return postGas({action:'submit_pro_request',initData:tg.initData,mime_type:x.mime,image_b64:x.b64});})
-    .then(function(d){if(!d||!d.ok)throw new Error(d&&d.error||'Не удалось отправить заявку.');proStatusEl.textContent='✅ Заявка отправлена. Администратор рассмотрит её и сообщит решение в чат бота.';proInput.value='';proProofFile=null;proPreview.style.display='none';})
-    .catch(function(e){proStatusEl.textContent=e.message||'Не удалось отправить заявку.';})
+  if(!tg||!tg.initData){proStatusEl.textContent='Telegram не передал initData. Закройте Mini App и откройте её кнопкой этого бота.';return;}
+  if(!isGasConfigured()){proStatusEl.textContent='GAS_URL не настроен. Проверьте опубликованный адрес /exec.';return;}
+  if(!proProofFile){proStatusEl.textContent='Сначала выберите скриншот публикации из галереи или файлов.';return;}
+  var b=this; b.disabled=true; b.textContent='⏳ Сжимаем скриншот…'; proStatusEl.textContent='Подготавливаем файл на устройстве…';
+  withTimeout(compressProof(proProofFile),22000,'Обработка скриншота зависла. Попробуйте выбрать другой файл.')
+    .then(function(x){b.textContent='⏳ Отправляем в таблицу и Drive…';proStatusEl.textContent='Файл сжат до '+Math.round(x.bytes/1024)+' КБ. Отправляем заявку…';return withTimeout(postGas({action:'submit_pro_request',initData:tg.initData,mime_type:x.mime,image_b64:x.b64}),45000,'Сервер не ответил за 45 секунд. Проверяем, успела ли заявка сохраниться…');})
+    .then(function(d){if(!d||!d.ok)throw new Error(d&&d.error||'Сервер не подтвердил отправку.');proStatusEl.textContent=d.alreadyPending?'✅ Заявка уже получена и ожидает решения администратора.':'✅ Заявка отправлена. Администратор рассмотрит её и сообщит решение в чат бота.';proInput.value='';proProofFile=null;proPreview.style.display='none';setTimeout(refreshProStatus,700);})
+    .catch(function(e){proStatusEl.textContent=(e.message||'Не удалось отправить заявку.')+' Если загрузка оборвалась по тайм-ауту, статус проверится автоматически.';setTimeout(refreshProStatus,2500);})
     .finally(function(){b.disabled=false;b.textContent='📨 Отправить заявку на Pro';});
 });
 
