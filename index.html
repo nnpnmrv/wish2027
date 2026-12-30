@@ -320,8 +320,7 @@
   }
 
   .telegram-diagnostics{margin:16px 0;background:#fffdf8;border:1.5px solid var(--gold);border-radius:18px;padding:16px;box-shadow:0 8px 24px rgba(110,20,35,.08)}
-  .telegram-diagnostics summary{cursor:pointer;font-size:16px;font-weight:800;color:var(--burgundy)}
-  .telegram-diagnostics[open] summary{margin-bottom:10px}
+  .telegram-diagnostics h2{margin:0 0 14px;font-size:19px;line-height:1.4;font-weight:800;color:var(--burgundy)}
   .telegram-diagnostics .diagnostic-summary{font-size:13px;line-height:1.6;color:var(--ink);padding:12px;border-radius:10px;background:#f8ecd0;margin:10px 0}
   .telegram-diagnostics[data-state="ok"] .diagnostic-summary{background:#edf5e7}
   .diagnostic-fields{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);margin:14px 0;font-size:12px;line-height:1.55}
@@ -336,20 +335,20 @@
 <body>
 <div class="snow" id="snow" aria-hidden="true"></div>
 <div class="wrap">
-  <details id="telegramDiagnostics" class="telegram-diagnostics" open data-state="info">
-    <summary>Диагностика входа Telegram</summary>
+  <section id="telegramDiagnostics" class="telegram-diagnostics" data-state="info" aria-labelledby="telegramDiagnosticsTitle">
+    <h2 id="telegramDiagnosticsTitle">Диагностика Telegram · 306</h2>
+    <div class="diagnostic-actions">
+      <button type="button" id="telegramDiagnosticServer" class="btn-next">Проверить сервер</button>
+      <button type="button" id="telegramDiagnosticCopy" class="btn-back">Скопировать отчёт</button>
+      <button type="button" id="telegramDiagnosticRefresh" class="btn-back">Обновить показатели</button>
+    </div>
     <p class="small-note">Отдельный экран отладки SDK и initData. Работает и без админских прав. Полный initData, подписи, Telegram ID и токены не выводятся.</p>
     <p id="telegramDiagnosticSummary" class="diagnostic-summary" role="status">Диагностический скрипт ещё не запущен. Если сообщение не изменилось, проверьте загрузку JavaScript.</p>
     <dl id="telegramDiagnosticFields" class="diagnostic-fields"></dl>
-    <div class="diagnostic-actions">
-      <button type="button" id="telegramDiagnosticRefresh" class="btn-back">Обновить показатели</button>
-      <button type="button" id="telegramDiagnosticServer" class="btn-next">Проверить сервер</button>
-      <button type="button" id="telegramDiagnosticCopy" class="btn-back">Скопировать отчёт</button>
-    </div>
     <p class="small-note">Проверка сервера отправляет initData только на настроенный GAS backend для проверки входа. Она читает конфигурацию, статус Pro и админские права; заявки и доступ не изменяет.</p>
     <p id="telegramDiagnosticStatus" class="small-note" role="status" aria-live="polite">Нажмите «Проверить сервер», затем «Скопировать отчёт».</p>
     <textarea id="telegramDiagnosticCopyText" hidden readonly rows="12" aria-label="Безопасный отчёт для ручного копирования"></textarea>
-  </details>
+  </section>
 
   <section id="adminPanel" class="screen admin-panel" hidden><div class="icon">🔐</div><h2>Панель администратора</h2><p class="help">Статистика проекта, заявки Pro и ручное управление доступом</p><div id="adminStats" class="admin-stats"></div><div class="admin-tools"><b>Управление Pro по Telegram ID</b><input id="adminUserId" inputmode="numeric" placeholder="Например: 123456789"><div class="nav"><button type="button" id="adminGrantPro" class="btn-next">Выдать Pro</button><button type="button" id="adminRevokePro" class="btn-back">Забрать Pro</button></div><div id="adminUserStatus" class="small-note"></div></div><div class="nav"><button type="button" id="adminRefresh" class="btn-next">Обновить данные</button></div><div id="adminRequests"></div><div id="adminStatus" class="small-note"></div></section>
   <div class="ornament" aria-hidden="true">
@@ -743,7 +742,7 @@
 
   <p class="footer-note">may your dreams come true</p>
   <p class="year-note">✦ 2027 ✦</p>
-  <p class="year-note" id="appVersion" style="letter-spacing:1px">v2026-12-30 · Telegram diagnostics · admin panel · 305</p>
+  <p class="year-note" id="appVersion" style="letter-spacing:1px">v2026-12-30 · Telegram diagnostics · admin panel · 306</p>
 
   <canvas id="boardCanvas" width="1080" height="1920"></canvas>
 </div>
@@ -783,7 +782,7 @@
       });
     } catch (ignored) {}
     return {
-      build: '2026-12-30-diagnostics-305',
+      build: '2026-12-30-diagnostics-visible-306',
       sdk: {
         loaded: !!app,
         scriptState: boot.sdkState || 'неизвестно',
@@ -2088,7 +2087,7 @@ function adminSetProFromUi(active){
 document.getElementById('adminGrantPro').addEventListener('click',function(){adminSetProFromUi(true);});
 document.getElementById('adminRevokePro').addEventListener('click',function(){adminSetProFromUi(false);});
 document.getElementById('adminRefresh').addEventListener('click',loadAdminPanel);
-if(tg&&tg.initData&&isGasConfigured()){adminCall('admin_dashboard').then(function(d){if(d&&d.ok){document.querySelector('.wrap').classList.add('is-admin');adminPanel.hidden=false;adminPanel.classList.add('show');adminPanel.scrollIntoView({block:'start'});renderAdminStats(d.stats);loadAdminPanel();}else{refreshProStatus();}}).catch(refreshProStatus);}else refreshProStatus();
+if(tg&&tg.initData&&isGasConfigured()){adminCall('admin_dashboard').then(function(d){if(d&&d.ok){document.querySelector('.wrap').classList.add('is-admin');adminPanel.hidden=false;adminPanel.classList.add('show');renderAdminStats(d.stats);loadAdminPanel();}else{refreshProStatus();}}).catch(refreshProStatus);}else refreshProStatus();
 fetch(GAS_URL+'?action=config').then(function(r){return r.json();}).then(function(c){if(c&&c.botLink){state.botLink=c.botLink;document.getElementById('shareBotBtn').disabled=false;}else proStatusEl.textContent='Администратору нужно добавить BOT_USERNAME в свойства Apps Script.';}).catch(function(){});
 
 showStep();
