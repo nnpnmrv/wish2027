@@ -273,7 +273,7 @@
   .choice-card .cc-desc{display:block;font-size:12.5px;line-height:1.5;color:var(--muted)}
 
 
-  /* Dreams 317 — праздничная главная и выразительный выбор режима */
+  /* Dreams 318 — улучшенный подбор фото и типографика цитат */
   .home-eyebrow{display:flex;align-items:center;justify-content:center;gap:9px;color:#a77b3d;letter-spacing:.18em}
   .home-eyebrow:before,.home-eyebrow:after{content:"✦";font-size:13px;color:#b58a4b}
   .home-visual{height:225px!important;position:relative;background-image:linear-gradient(180deg,rgba(26,20,14,.02) 35%,rgba(26,20,14,.30)),url('https://images.unsplash.com/photo-1766422646106-ed7e4b288fd8?auto=format&fit=crop&fm=jpg&q=85&w=1600')!important;background-position:center 52%!important;background-size:cover!important;border:1px solid rgba(181,138,75,.22);box-shadow:0 12px 30px rgba(62,42,24,.13),inset 0 0 0 1px rgba(255,255,255,.25)!important}
@@ -423,7 +423,19 @@
   .personalization-panel h3{margin:0 0 8px;font:700 22px Georgia,serif;color:var(--burgundy)}
   .personalization-panel select{display:block;width:100%;min-height:48px;margin:6px 0 14px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#302821;font:inherit}
   .pro-badge[hidden]{display:none!important}\n  .pro-badge{display:inline-block;margin:12px auto 0;padding:8px 14px;border-radius:999px;background:#f4e7c8;color:#76551c;font-size:12px;font-weight:800;letter-spacing:1px}
-  .collage-delete-btn{margin:8px auto 0;padding:10px 14px;min-height:42px;border:1px solid #b65b5b;border-radius:12px;background:#fff;color:#9b3030;font:600 14px inherit;cursor:pointer}
+  .collage-history-item{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:20px;background:#fffdf8;box-shadow:0 8px 22px rgba(80,50,30,.06)}
+  .collage-history-title{font:700 17px Georgia,serif;color:var(--burgundy);text-align:left}
+  .collage-history-item img{border-radius:14px!important;box-shadow:0 8px 20px rgba(45,30,20,.12)}
+  .collage-download-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin:10px auto 0;padding:14px 18px;border:1px solid var(--gold);border-radius:15px;background:#fff7e7;color:var(--burgundy);font:800 15px Manrope,sans-serif;text-decoration:none}
+  .collage-delete-btn{display:block;width:100%;margin:10px auto 0;padding:14px 18px;min-height:52px;border:1px solid #b65b5b;border-radius:15px;background:#fff;color:#9b3030;font:700 15px Manrope,sans-serif;cursor:pointer}
+  .dream-ai-retry{display:block!important;width:100%!important;min-height:58px!important;padding:16px 20px!important;border-radius:16px!important;font:800 16px Manrope,sans-serif!important;box-shadow:0 10px 22px rgba(110,20,35,.22)!important}
+  .dream-ai-helper{padding:14px!important;border-radius:16px!important}
+  .dream-ai-helper p{line-height:1.55;margin:0 0 8px}
+  #downloadBtn,#downloadFileBtn{width:100%;max-width:360px;min-height:56px;border-radius:17px;font-size:16px;letter-spacing:.1px}
+  #downloadFileBtn{background:#fffaf0;color:var(--burgundy);border:1.5px solid var(--gold);box-shadow:0 8px 18px rgba(110,20,35,.10)}
+  .btn-go-dreams{width:100%;min-height:58px;padding:16px 20px;border-radius:18px;background:linear-gradient(135deg,#8f2638,#641a2a);color:#fff;border:1px solid #d5b16b;box-shadow:0 10px 24px rgba(100,26,42,.18);font:800 16px Manrope,sans-serif;letter-spacing:.1px}
+  .btn-go-dreams:active{transform:translateY(1px);filter:brightness(.96)}
+  .dream-ai-choice{min-height:58px;padding:15px 17px;border-radius:16px;background:#fffaf0;border:1.5px solid #d8bd83;box-shadow:0 5px 14px rgba(80,50,30,.07);font-weight:700}
 </style>
 </head>
 <body>
@@ -653,7 +665,7 @@
           <button type="button" class="chip" data-target="past_admired" data-text="Я восхищалась близким человеком за доброту и поддержку. ">🤍 добротой</button>
           <button type="button" class="chip" data-target="past_admired" data-text="Я восхищалась собой за то, что выдержала и продолжила. ">🌟 собой</button>
         </div>
-        <div class="nav"><button type="button" class="btn-back nav-prev arrow-btn" aria-label="Назад">←</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next arrow-btn" aria-label="Далее">→</button></div>
+        <div class="nav"><button type="button" class="btn-back nav-prev arrow-btn" aria-label="Назад">←</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next btn-action btn-go-dreams">✨ Перейти к желаниям</button></div>
       </section>
     </div>
 
@@ -805,7 +817,7 @@
         <label class="field-label" for="travel">Мои мечты о путешествиях</label>
         <textarea id="travel" rows="5" placeholder="Например: я путешествую к морю, открываю новые города и создаю яркие воспоминания…"></textarea>
         <div class="chips"><button type="button" class="chip" data-target="travel" data-text="Я путешествую туда, куда давно хотела/хотел, и чувствую свободу. ">✈️ свобода путешествий</button><button type="button" class="chip" data-target="travel" data-text="Я открываю новые места и привожу домой тёплые воспоминания. ">🌅 новые впечатления</button></div>
-        <div class="nav"><button type="button" class="btn-back nav-prev arrow-btn" aria-label="Назад">←</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next arrow-btn" aria-label="Далее">→</button></div>
+        <div class="nav"><button type="button" class="btn-back nav-prev arrow-btn" aria-label="Назад">←</button><button type="button" class="btn-skip nav-skip">Пропустить</button><button type="button" class="btn-next nav-next btn-action btn-go-dreams">✨ Перейти к желаниям</button></div>
       </section>
     </div>
 
@@ -870,7 +882,7 @@
 
   <p class="footer-note">may your dreams come true</p>
   <p class="year-note">✦ 2027 ✦</p>
-  <p class="year-note" id="appVersion" style="letter-spacing:1px">v2026-12-30 · Dreams New Year Edition · 317</p>
+  <p class="year-note" id="appVersion" style="letter-spacing:1px">v2026-12-30 · Dreams New Year Edition · 318</p>
 
   <canvas id="boardCanvas" width="1080" height="1920"></canvas>
 </div>
@@ -1132,9 +1144,9 @@ function showDreamAIError(field, message, retry, proceed) {
   if (old) old.remove();
   var box = document.createElement('div'); box.className = 'dream-ai-helper hint-box'; box.setAttribute('role','alert');
   var p = document.createElement('p'); p.textContent = 'ИИ не смог проверить желание: ' + message; box.appendChild(p);
-  var retryBtn = document.createElement('button'); retryBtn.type='button'; retryBtn.className='btn-next'; retryBtn.textContent='Повторить проверку'; retryBtn.style.margin='6px 6px 0 0';
+  var retryBtn = document.createElement('button'); retryBtn.type='button'; retryBtn.className='btn-next dream-ai-retry'; retryBtn.textContent='↻  Проверить ещё раз'; retryBtn.style.margin='10px 0 8px';
   retryBtn.addEventListener('click', retry); box.appendChild(retryBtn);
-  var skipBtn = document.createElement('button'); skipBtn.type='button'; skipBtn.textContent='Продолжить без ИИ'; skipBtn.style.cssText='margin:6px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fffdf8;color:var(--ink)';
+  var skipBtn = document.createElement('button'); skipBtn.type='button'; skipBtn.textContent='Продолжить без ИИ'; skipBtn.style.cssText='display:block;width:100%;min-height:50px;margin:6px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:#fffdf8;color:var(--ink);font:700 15px Manrope,sans-serif';
   skipBtn.addEventListener('click', proceed); box.appendChild(skipBtn);
   field.parentNode.insertBefore(box, field.nextSibling);
 }
@@ -1158,9 +1170,10 @@ function addDreamAssistant(textarea, label, data, onContinue) {
       textarea.value = original.replace(/\s+$/, '') + '\n' + suggestion;
     }
     textarea.dispatchEvent(new Event('input',{bubbles:true}));
-    // Do not mark the entire list as checked: on the next Continue click the
-    // assistant should inspect the remaining items and clarify the next vague one.
-    box.textContent='✅ Обновили только это желание. Остальные пункты сохранены. Перед переходом ИИ проверит, не осталось ли других общих формулировок.';
+    // Пользователь выбрал готовую формулировку, предложенную ИИ.
+    // Не отправляем её повторно на ту же проверку при нажатии «Далее».
+    aiCheckedDreams[dreamFieldKey(label, textarea.value)] = true;
+    box.textContent='✓ Готово! Выбранная формулировка добавлена. Повторная проверка этого варианта не потребуется.';
   }
   function showSuggestions(reply) {
     targetText = String(reply.targetText || targetText || textarea.value.trim());
@@ -1249,6 +1262,13 @@ document.querySelectorAll('.chip').forEach(function (chip) {
     var add = chip.getAttribute('data-text') || '';
     if (field.value && !/\s$/.test(field.value)) field.value += ' ';
     field.value += add;
+    // Готовые примеры Dreams — редакционно подготовленные варианты.
+    // Не заставляем пользователя прогонять их через ИИ ещё раз.
+    var screen = field.closest('.screen');
+    if (screen && (screen.id === 'screenFree' || screen.hasAttribute('data-sphere'))) {
+      var label = screen.id === 'screenFree' ? 'Мои мечты' : ((screen.querySelector('h2') || {}).textContent || 'Желание').replace(/\s*English.*$/i, '');
+      aiCheckedDreams[dreamFieldKey(label, field.value)] = true;
+    }
     field.focus();
   });
 });
@@ -1385,11 +1405,13 @@ var QUOTES = [
   'The best is yet to come.',
   'Small steps, big dreams.'
 ];
+var lastAutoQuoteIndex = -1;
 function pickQuote(text) {
-  var s = String(text || '');
-  var h = 0;
-  for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
-  return QUOTES[h % QUOTES.length];
+  if (!QUOTES.length) return 'Мой год — время воплощать мечты.';
+  var next = Math.floor(Math.random() * QUOTES.length);
+  if (QUOTES.length > 1 && next === lastAutoQuoteIndex) next = (next + 1 + Math.floor(Math.random() * (QUOTES.length - 1))) % QUOTES.length;
+  lastAutoQuoteIndex = next;
+  return QUOTES[next];
 }
 
 /* заполняем выпадающий список готовыми цитатами (пользователь выбирает сам) */
@@ -1495,7 +1517,7 @@ var THEME_KEYWORDS = [
   ['study',     /уч[её]б|учеб|университет|институт|школ|экзамен|диплом|язык|английск|курс|обучени|диссертац|поступ/i],
   ['career',    /карьер|работ|бизнес|проект|профес|повышени|клиент|зарплат|доход|дело жизни/i],
   ['gifts',     /подар|купить|покупк|автомобил|машин|ноутбук|телефон|вещ|гардероб|украшени|материал/i],
-  ['travel',    /путешеств|поездк|море|океан|страна|город|отдых|отпуск|тур|впечатлен|итал|рим|венеци|амальф/i],
+  ['travel',    /путешеств|поездк|море|океан|страна|город|отдых|отпуск|тур|впечатлен|итал|рим|венеци|амальф|кита|china|шанха|пекин|hong kong/i],
   ['wedding',   /свадьб|венчани|невест|жених|брак/i],
   ['luxury',    /birkin|биркин|hermes|эрмес|cartier|картье|люкс|роскош|брендов|designer/i]
 ];
@@ -1520,18 +1542,18 @@ var THEME_QUERIES = {
 function exactThemeQuery(theme, dreamsText) {
   var t = String(dreamsText || '').toLowerCase();
   // Сначала точные сущности: бренд/модель/страна важнее общей категории.
-  if (/cartier|картье/i.test(t)) {
+  if ((theme === 'gifts' || theme === 'luxury') && /cartier|картье/i.test(t)) {
     var collection = t.match(/(?:cartier|картье)\s+(love|любовь|panth[eè]re|пантера|tank|танк)/i);
     return 'Cartier ' + (collection ? collection[1] : 'jewelry');
   }
-  if (/итал|italy|italia|италия|италии|италией/i.test(t)) {
+  if (theme === 'travel' && /итал|italy|italia|италия|италии|италией/i.test(t)) {
     if (/амальфи|amalfi/i.test(t)) return 'Amalfi Coast Italy Positano';
     if (/рим|rome/i.test(t)) return 'Rome Italy landmarks';
     if (/венеци|venice/i.test(t)) return 'Venice Italy canals architecture';
     if (/флоренц|florence/i.test(t)) return 'Florence Italy architecture';
     return 'Italy iconic destinations architecture coast';
   }
-  if (/\b(?:часы|watch|watches)\b/i.test(t)) {
+  if ((theme === 'gifts' || theme === 'luxury') && /\b(?:часы|watch|watches)\b/i.test(t)) {
     if (/cartier|картье/i.test(t)) return 'Cartier watch';
     return 'wristwatch product photography';
   }
@@ -1542,6 +1564,12 @@ function exactThemeQuery(theme, dreamsText) {
     if (/ноутбук|laptop/i.test(t)) return 'laptop product photography';
     return '';
   }
+  if (theme === 'travel' && /кита|china|chinese|шанха|пекин|hong kong/i.test(t)) {
+    if (/шанха|shanghai/i.test(t)) return 'Shanghai China skyline architecture';
+    if (/пекин|beijing/i.test(t)) return 'Beijing China landmarks architecture';
+    return 'China iconic landmarks architecture travel';
+  }
+  if (theme === 'home' && /квартир|апартамент|дом|interior|apartment/i.test(t)) return 'spacious luxury apartment interior architecture photography';
   if (theme === 'car') {
     var brands = [
       ['bmw|бмв', 'BMW car'], ['mercedes|мерседес', 'Mercedes car'],
@@ -1613,7 +1641,7 @@ function fetchOpenverseUrls(query, want) {
       var ranked = results.filter(function (r) {
         return r.url && (!r.width || r.width >= 500) && okLicenses[String(r.license || '').toLowerCase()] === 1;
       }).map(function (r) {
-        var hay = String(r.title || '').toLowerCase();
+        var hay = [r.title || '', r.creator || '', r.source || ''].join(' ').toLowerCase();
         var score = 0;
         terms.forEach(function (term) { if (hay.indexOf(term) >= 0) score += term.length >= 5 ? 3 : 1; });
         return { result:r, score:score };
@@ -1651,7 +1679,7 @@ function fetchCollageImages(count, dreamsText, aiPlan) {
     if (u && !seen[u]) { seen[u] = true; urls.push(u); }
   }
   var themes = detectThemes(dreamsText);
-  var aiQueries = aiPlan && Array.isArray(aiPlan.searchQueries) ? aiPlan.searchQueries.slice(0, 8).map(function(q){ return String(q || '').trim(); }).filter(Boolean) : [];
+  var aiQueries = aiPlan && Array.isArray(aiPlan.searchQueries) ? aiPlan.searchQueries.slice(0, 12).map(function(q){ return String(q || '').trim(); }).filter(Boolean) : [];
   // Точный запрос из текста пользователя имеет приоритет над общими стоковыми темами.
   var exactBmw = dreamsText.match(/(?:BMW|БМВ)\s*\d{1,2}\s*(?:Series|серии|серия|серий)?/i);
   if (exactBmw) aiQueries.unshift(exactBmw[0] + ' car');
@@ -1670,6 +1698,10 @@ function fetchCollageImages(count, dreamsText, aiPlan) {
   themes.map(function (theme) { return exactThemeQuery(theme, dreamsText); }).filter(Boolean).forEach(function (q) {
     if (searchQueries.indexOf(q) === -1) searchQueries.push(q);
   });
+  // Если человек назвал несколько стран, каждая получает свой отдельный запрос.
+  if (/итал|italy|italia|италия|италии/i.test(dreamsText)) searchQueries.push('Italy iconic architecture travel photography');
+  if (/кита|china|chinese|шанха|пекин|hong kong/i.test(dreamsText)) searchQueries.push('China iconic architecture travel photography');
+  searchQueries = searchQueries.filter(function(q, i, a){ return q && a.indexOf(q) === i; });
   var hasExactBrandOrPlace = /cartier|картье|\b(?:bmw|бмв|mercedes|мерседес|audi|ауди|porsche|порше|tesla|тесла|toyota|тойота)\b|итал|italy|italia|амальфи|amalfi|рим|rome|венеци|venice|флоренц|florence/i.test(dreamsText);
   aiQueries.forEach(function (q) {
     // При явно названном бренде/месте не добавляем в выдачу свободные общие запросы ИИ.
@@ -1678,7 +1710,7 @@ function fetchCollageImages(count, dreamsText, aiPlan) {
   searchQueries = searchQueries.slice(0, 8);
   var openversePromises = searchQueries.map(function (q) {
     if (!q) return Promise.resolve();
-    return fetchOpenverseUrls(q, 2).then(function (list) {
+    return fetchOpenverseUrls(q, 4).then(function (list) {
       list.forEach(pushUrl);
     });
   });
@@ -1804,12 +1836,19 @@ function generateCollage(payload, fetchedImgs, userImgs) {
   var aiBackground = aiPalette.length ? String(aiPalette[0]) : '';
   // Принимаем только безопасные CSS-цвета; изображения остаются исходными.
   if (!/^#[0-9a-f]{3,8}$/i.test(aiBackground) && !/^(?:ivory|beige|white|black|navy|sage|lavender|cream)$/i.test(aiBackground)) aiBackground = '';
-  ctx.fillStyle = aiBackground || '#f3ead8';
+  var profileBackgrounds = {
+    'cream, beige, champagne, gold':'#f3ead8',
+    'white, silver, pearl grey':'#f1f1ef',
+    'chocolate, burgundy, warm brown':'#eadfd5',
+    'sage, olive, sand':'#e9eadf'
+  };
+  ctx.fillStyle = profileBackgrounds[String(payload.palette || '')] || aiBackground || '#f3ead8';
   ctx.fillRect(0, 0, W, H);
 
   /* Свои фото человека — в приоритет, дальше стоковые по желаниям.
      Сохраняем до 20 фактических изображений: количество карточек теперь
      определяется фото пользователя и найденными релевантными желаниями. */
+  var styleVariant = ({'Quiet Luxury':0,'Old Money':1,'Modern Luxury':2,'Dark Elegance':3}[String(payload.style || 'Quiet Luxury')] || 0);
   var tiles = userImgs.concat(fetchedImgs).slice(0, 20);
   if (state.collageVariant % 2 === 1 && tiles.length > 2) {
     var ownCount = Math.min(userImgs.length, tiles.length);
@@ -1817,7 +1856,7 @@ function generateCollage(payload, fetchedImgs, userImgs) {
     tiles = tiles.slice(0, ownCount).concat(stockPart);
   }
   window.__lastCollageData = { payload: payload, fetchedImgs: fetchedImgs, userImgs: userImgs };
-  var mosaic = buildMosaicTiles(tiles.length, state.collageVariant);
+  var mosaic = buildMosaicTiles(tiles.length, (Number(state.collageVariant || 0) + styleVariant) % 8);
   var gap = 2;
   for (var i = 0; i < mosaic.length; i++) {
     var t = mosaic[i];
@@ -1829,27 +1868,31 @@ function generateCollage(payload, fetchedImgs, userImgs) {
   /* Цитата получает отдельный типографический шаблон в каждом варианте. */
   var quoteText = String(payload.quote || '').trim();
   if (quoteText) {
-    var quoteVariant = Math.abs(Number(state.collageVariant) || 0) % 4;
-    var cardW = quoteVariant === 1 ? Math.round(W * 0.82) : (quoteVariant === 3 ? Math.round(W * 0.58) : Math.round(W * 0.64));
-    var cardH = quoteVariant === 2 ? Math.round(H * 0.14) : Math.round(H * 0.19);
+    var styleKey = String(payload.style || 'Quiet Luxury');
+    var styleOffset = ({'Quiet Luxury':0,'Old Money':2,'Modern Luxury':4,'Dark Elegance':6}[styleKey] || 0);
+    var quoteVariant = (Math.abs(Number(state.collageVariant) || 0) + styleOffset) % 8;
+    var cardW = [0.64,0.82,0.72,0.58,0.76,0.68,0.84,0.62][quoteVariant] * W;
+    var cardH = [0.19,0.17,0.14,0.21,0.16,0.20,0.15,0.18][quoteVariant] * H;
     var cardX = Math.round((W - cardW) / 2);
-    var cardY = quoteVariant === 1 ? Math.round(H * 0.055) : (quoteVariant === 2 ? Math.round(H * 0.80) : Math.round(H * 0.41));
+    var cardY = [0.41,0.055,0.80,0.36,0.10,0.72,0.43,0.23][quoteVariant] * H;
     ctx.save();
     ctx.shadowColor = 'rgba(0,0,0,0.24)'; ctx.shadowBlur = quoteVariant === 3 ? 12 : 30; ctx.shadowOffsetY = 8;
-    ctx.fillStyle = quoteVariant === 1 ? 'rgba(255,250,240,0.93)' : (quoteVariant === 2 ? '#fffaf0' : '#ffffff');
-    if (quoteVariant === 3) {
+    ctx.fillStyle = quoteVariant % 3 === 0 ? 'rgba(255,250,240,0.94)' : (quoteVariant % 3 === 1 ? '#fffaf0' : 'rgba(255,255,255,0.96)');
+    if (quoteVariant === 3 || quoteVariant === 6) {
       ctx.strokeStyle = '#6e1423'; ctx.lineWidth = 5;
       roundRectPath(ctx, cardX, cardY, cardW, cardH, 18); ctx.fill(); ctx.stroke();
     } else { roundRectPath(ctx, cardX, cardY, cardW, cardH, quoteVariant === 2 ? 4 : 14); ctx.fill(); }
     ctx.restore();
 
     ctx.textAlign = 'center';
-    var quoteColor = '#6e1423';
-    var qSize = quoteText.length > 90 ? 34 : (quoteText.length > 55 ? 42 : 50);
+    var quoteColor = quoteVariant >= 6 ? '#4a3027' : (quoteVariant === 4 ? '#76551c' : '#6e1423');
+    var qSize = quoteText.length > 90 ? 32 : (quoteText.length > 55 ? 40 : 48);
     ctx.fillStyle = quoteColor;
-    ctx.font = quoteVariant === 2 ? 'italic 700 ' + qSize + 'px Georgia, serif' : (quoteVariant === 3 ? '600 ' + qSize + 'px Georgia, serif' : '700 ' + qSize + 'px Georgia, serif');
-    wrapText(ctx, quoteText, cardX + cardW / 2, cardY + (quoteVariant === 2 ? 70 : 92), cardW - 86, qSize + 14, cardY + cardH - 42);
-    if (quoteVariant !== 2) {
+    var quoteFonts = ['700','italic 700','600','italic 600','700','italic 700','600','700'];
+    var quoteFamilies = ['Georgia, serif','Georgia, serif','Cormorant Garamond, Georgia, serif','Georgia, serif','Playfair Display, Georgia, serif','Cormorant Garamond, Georgia, serif','Cinzel, Georgia, serif','Georgia, serif'];
+    ctx.font = quoteFonts[quoteVariant] + ' ' + qSize + 'px ' + quoteFamilies[quoteVariant];
+    wrapText(ctx, quoteText, cardX + cardW / 2, cardY + (quoteVariant === 2 || quoteVariant === 6 ? 64 : 88), cardW - 86, qSize + 14, cardY + cardH - 42);
+    if (quoteVariant !== 2 && quoteVariant !== 6) {
       ctx.fillStyle = '#b8912f'; ctx.font = 'italic 600 28px Georgia, serif';
       ctx.fillText('Dreams 2027', cardX + cardW / 2, cardY + cardH - 25);
     }
@@ -1890,10 +1933,10 @@ function loadCollageHistory() {
     els.collageHistory.innerHTML = '';
     if (!data.collages.length) { els.collageHistory.textContent = 'Пока нет сохранённых PNG. Создайте коллаж — он появится здесь.'; return; }
     data.collages.forEach(function (item) {
-      var wrap = document.createElement('div'); wrap.style.margin = '12px 0';
-      var heading = document.createElement('div'); heading.textContent = 'Вариант №' + item.number; heading.style.fontWeight = '700';
+      var wrap = document.createElement('div'); wrap.className = 'collage-history-item';
+      var heading = document.createElement('div'); heading.className = 'collage-history-title'; heading.textContent = 'Вариант №' + item.number;
       var img = document.createElement('img'); img.src = URL.createObjectURL(base64ToBlob(item.image_b64)); img.alt = 'Сохранённый коллаж №' + item.number; img.style.width = '100%'; img.style.maxWidth = '320px'; img.style.display = 'block'; img.style.margin = '8px auto'; img.style.borderRadius = '0';
-      var link = document.createElement('a'); link.href = img.src; link.download = 'dreams-2027-variant-' + item.number + '.png'; link.textContent = 'Скачать вариант №' + item.number;
+      var link = document.createElement('a'); link.className = 'collage-download-btn'; link.href = img.src; link.download = 'dreams-2027-variant-' + item.number + '.png'; link.textContent = '↓  Скачать коллаж';
       var del = document.createElement('button'); del.type = 'button'; del.className = 'collage-delete-btn'; del.textContent = 'Удалить коллаж';
       del.addEventListener('click', function () {
         if (!window.confirm('Удалить коллаж №' + item.number + '? Это действие нельзя отменить.')) return;
@@ -1948,6 +1991,7 @@ document.getElementById('dreamsForm').addEventListener('submit', function (ev) {
     if (!results) return;
     var loadedPhotoCount = results[0].filter(Boolean).length + results[1].filter(Boolean).length;
     if (!loadedPhotoCount) throw new Error('Не удалось загрузить фото по вашим темам. Заявка и email сохранены; попробуйте собрать коллаж позже или добавьте свои фото.');
+    state.collageVariant = Math.floor(Math.random() * 8);
     var canvas = generateCollage(payload, results[0], results[1].filter(Boolean));
     canvas.toBlob(function (blob) {
       if (!blob) {
