@@ -219,14 +219,27 @@
 
   .nav{display:flex;gap:10px;margin-top:20px;align-items:center}
   .nav button{flex:1;padding:12px 10px;border-radius:14px;cursor:pointer;font-size:14.5px;font-weight:800;font-family:inherit;min-height:46px}
-  /* на телефоне кнопки компактнее: аппка смотрят именно с телефона */
+  /* На телефоне все интерактивные элементы имеют удобную область нажатия. */
   @media (max-width:480px){
-    .nav button{padding:9px 6px!important;font-size:13px!important;min-height:40px!important}
-    .btn-action{flex-basis:138px!important;max-width:138px!important;font-size:13px!important;min-height:40px!important}
-    .arrow-btn{width:44px!important;height:44px!important;flex-basis:44px!important}
-    #toPastBtn,#skipPastBtn{font-size:13px!important;padding:9px 4px!important;min-height:40px!important;white-space:nowrap}
-    #submitBtn{padding:14px!important;font-size:16px!important}
-    #downloadBtn{padding:13px 20px!important;font-size:15px!important}
+    .nav{gap:8px}
+    .nav button{padding:12px 10px!important;font-size:14px!important;min-height:48px!important}
+    .btn-action{flex-basis:150px!important;max-width:150px!important;font-size:14px!important;min-height:48px!important}
+    .arrow-btn{width:48px!important;height:48px!important;flex-basis:48px!important}
+    #toPastBtn,#skipPastBtn{font-size:14px!important;padding:11px 8px!important;min-height:48px!important;white-space:normal}
+    #submitBtn{padding:15px!important;font-size:16px!important;min-height:52px!important}
+    #downloadBtn{padding:14px 20px!important;font-size:16px!important;min-height:50px!important}
+    .chip{min-height:42px;padding:10px 14px;font-size:13.5px}
+  }
+  .dream-ai-choice{display:block;width:100%;margin:8px 0;padding:14px 15px;text-align:left;border:1px solid var(--line);border-radius:14px;background:#fffdf8;color:var(--ink);font:600 15px/1.45 inherit;min-height:50px;cursor:pointer}
+  .dream-ai-answer{width:100%;min-height:84px;margin:10px 0;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit}
+  .dream-ai-send{margin-top:4px;min-height:48px;padding:12px 18px;font-size:15px}
+  .nav button,.choice-card,.photo-drop,#restoreCollagesBtn,#downloadFileBtn,#downloadBtn,#submitProBtn{min-height:48px}
+  .chip{min-height:42px}
+  .dream-ai-choice{font-family:inherit;font-size:15px;line-height:1.45;font-weight:600}
+  @media (max-width:480px){
+    .choice-card{padding:16px 13px}
+    .photo-drop{padding:18px 14px}
+    #restoreCollagesBtn,#downloadFileBtn,#downloadBtn,#submitProBtn{font-size:15px;padding:13px 15px}
   }
   /* круглые кнопки-стрелки */
   .arrow-btn{
@@ -341,7 +354,7 @@
     </div>
     <div class="sparkles" aria-hidden="true"><span>✦</span><span>✦</span><span>✦</span></div>
     <p class="full-name">Wish Your Dreams Come True</p>
-    <p class="subtitle">Запишите свои мечты на 2027 год и получите красивый коллаж-обои для телефона. Если укажете email — 31 декабря 2027 пришлём письмо с этими мечтами 💌</p>
+    <p class="subtitle">Запишите мечты на 2027 год и получите красивый коллаж, который можно установить на обои телефона. Если укажете email, 31 декабря 2027 года мы пришлём вам письмо с вашими мечтами 💌</p>
     <p class="journey">✨ Правила &nbsp;·&nbsp; 🌿 Прошлый год &nbsp;·&nbsp; 💭 Мечты &nbsp;·&nbsp; 🧭 Сферы &nbsp;·&nbsp; 💌 Письмо и коллаж</p>
   </div>
 
@@ -513,12 +526,12 @@
         <button type="button" class="choice-card" id="choiceFreeBtn">
           <span class="cc-icon">🌊</span>
           <span class="cc-title">Свободный текст</span>
-          <span class="cc-desc">Одно большое поле «Мои мечты» — пишите потоком, как чувствуете.</span>
+          <span class="cc-desc">Одно большое поле для всех желаний — пишите свободно, в любом порядке.</span>
         </button>
         <button type="button" class="choice-card" id="choiceSpheresBtn">
           <span class="cc-icon">🧭</span>
           <span class="cc-title">По сферам</span>
-          <span class="cc-desc">Пройдём по важным сферам жизни: любовь, здоровье, финансы, карьера, дом, подарки, семья и путешествия.</span>
+          <span class="cc-desc">Последовательно заполним важные сферы жизни: любовь, здоровье, финансы, дом, семья, карьера, материальные желания и путешествия.</span>
         </button>
       </div>
       <div class="nav"><button type="button" class="btn-back nav-prev arrow-btn" aria-label="Назад">←</button></div>
@@ -662,17 +675,17 @@
       <h2>Письмо и коллаж<span class="en">A Letter &amp; Your Collage</span></h2>
       <p class="help">Хотите получить свои мечты письмом <b>31 декабря 2027 года</b>? Укажите email ниже. Это необязательно: без email вы всё равно получите коллаж, просто письмо не придёт.</p>
 
-      <span class="field-label" id="photoLabel">📸 Свои фотокарточки для коллажа</span>
+      <span class="field-label" id="photoLabel">📸 Ваши фотографии для коллажа</span>
       <button type="button" class="photo-drop" id="photoDropBtn">
         <span class="pd-icon">🖼️</span>
         <span class="pd-title">Нажмите, чтобы выбрать фото</span>
-        <span class="pd-sub">Можно несколько (до 20, можно добавлять по одному). Фото останутся только на вашем телефоне и используются только для вашего коллажа — на сервер они не отправляются.</span>
+        <span class="pd-sub">Можно выбрать до 20 фотографий и добавлять их по одной или все сразу. Они останутся на вашем устройстве и будут использованы только для создания коллажа — на сервер мы их не отправляем.</span>
       </button>
       <input type="file" id="photoInput" accept="image/*" multiple style="display:none">
       <div id="photoPreview"></div>
 
       <span class="field-label" style="margin-top:20px">✦ Фраза для коллажа</span>
-      <div class="optional-note" style="margin:0 0 8px">Выберите цитату из списка или напишите свою — она встанет белой карточкой в центр коллажа.</div>
+      <div class="optional-note" style="margin:0 0 8px">Выберите цитату из списка или напишите свою — она появится на отдельной карточке поверх коллажа.</div>
       <select id="quoteSelect" style="width:100%;border-radius:14px;border:1.5px solid var(--line);background:#fffdf8;color:var(--ink);padding:13px;font-size:15px;font-family:inherit">
         <option value="__NONE__">🚫 Без цитаты — только фото</option>
         <option value="">— своя фраза (впишите ниже) —</option>
@@ -704,7 +717,7 @@
     <br>
     <button type="button" id="downloadFileBtn">⬇️ Сохранить PNG на устройство</button>
     <button type="button" id="downloadBtn">📩 Отправить коллаж в чат с ботом</button>
-    <div class="small-note" id="aiPlanNote">✨ ИИ Dreams 2027 анализирует желания и подбирает визуальное направление.</div>
+    <div class="small-note" id="aiPlanNote">✨ ИИ Dreams 2027 подбирает визуальную тему и фотографии по вашим желаниям.</div>
     <div class="small-note" id="saveNote">Если Telegram не показывает системное меню сохранения, нажмите на изображение и удерживайте его, затем выберите «Сохранить изображение».</div>
   </div>
 
@@ -722,7 +735,7 @@
 
   <p class="footer-note">may your dreams come true</p>
   <p class="year-note">✦ 2027 ✦</p>
-  <p class="year-note" id="appVersion" style="letter-spacing:1px">v2026-12-30 · admin panel · 310</p>
+  <p class="year-note" id="appVersion" style="letter-spacing:1px">v2026-12-30 · collage & AI improvements · 311</p>
 
   <canvas id="boardCanvas" width="1080" height="1920"></canvas>
 </div>
@@ -963,27 +976,57 @@ function addDreamAssistant(textarea, label, data, onContinue) {
   if (old) old.remove();
   var box = document.createElement('div'); box.className='dream-ai-helper hint-box'; box.setAttribute('role','status');
   textarea.parentNode.insertBefore(box, textarea.nextSibling);
+  var targetText = String(data && data.targetText || textarea.value.trim());
+  function applySuggestion(suggestion) {
+    var original = textarea.value;
+    var target = targetText.trim();
+    var at = target ? original.indexOf(target) : -1;
+    if (at >= 0) {
+      textarea.value = original.slice(0, at) + suggestion + original.slice(at + target.length);
+    } else if (original.trim() === target || !original.trim()) {
+      textarea.value = suggestion;
+    } else {
+      // If the original phrase is no longer an exact substring, preserve the
+      // complete list and append the clarified item instead of replacing it.
+      textarea.value = original.replace(/\s+$/, '') + '\n' + suggestion;
+    }
+    textarea.dispatchEvent(new Event('input',{bubbles:true}));
+    // Do not mark the entire list as checked: on the next Continue click the
+    // assistant should inspect the remaining items and clarify the next vague one.
+    box.textContent='✅ Обновили только это желание. Остальные пункты сохранены. Перед переходом ИИ проверит, не осталось ли других общих формулировок.';
+  }
+  function showSuggestions(reply) {
+    targetText = String(reply.targetText || targetText || textarea.value.trim());
+    box.innerHTML='';
+    var title=document.createElement('p'); title.textContent='Выберите формулировку для этого желания:'; title.style.fontWeight='800'; box.appendChild(title);
+    reply.suggestions.forEach(function(suggestion){
+      var choice=document.createElement('button'); choice.type='button'; choice.textContent=suggestion;
+      choice.className='dream-ai-choice';
+      choice.addEventListener('click',function(){applySuggestion(suggestion);});
+      box.appendChild(choice);
+    });
+  }
   function showQuestion(question) {
     box.innerHTML='';
-    var q=document.createElement('p'); q.textContent=question||'Что именно вы хотите изменить или получить?'; q.style.fontWeight='800'; box.appendChild(q);
-    var answer=document.createElement('textarea'); answer.rows=2; answer.placeholder='Добавьте конкретику: результат, срок, место или важную деталь'; box.appendChild(answer);
-    var send=document.createElement('button'); send.type='button'; send.className='btn-next'; send.textContent='Ответить ИИ'; send.style.marginTop='8px'; box.appendChild(send);
+    var q=document.createElement('p'); q.textContent=question||'Какой конкретный результат вы хотите получить?'; q.style.fontWeight='800'; box.appendChild(q);
+    var answer=document.createElement('textarea'); answer.rows=3; answer.placeholder='Опишите желаемый результат своими словами…'; answer.className='dream-ai-answer'; box.appendChild(answer);
+    var send=document.createElement('button'); send.type='button'; send.className='btn-next dream-ai-send'; send.textContent='Ответить ИИ'; box.appendChild(send);
     function submitAnswer() {
       if(!answer.value.trim()){answer.focus();return;}
-      send.disabled=true; send.textContent='⏳ ИИ подбирает формулировки…';
-      postGas({action:'gemini_formulate_dream',initData:tg&&tg.initData||'',dream:textarea.value.trim(),sphere:label,clarification:answer.value.trim()})
+      send.disabled=true; send.textContent='⏳ Подбираю формулировки…';
+      postGas({action:'gemini_formulate_dream',initData:tg&&tg.initData||'',dream:textarea.value.trim(),sphere:label,targetText:targetText,clarification:answer.value.trim()})
         .then(function(reply){
           if(!reply||!reply.ok) throw new Error(reply&&reply.error||'ИИ не ответил.');
-          if(reply.needsClarification){showQuestion(reply.question);return;}
+          if(reply.needsClarification){targetText=String(reply.targetText||targetText);showQuestion(reply.question);return;}
           if(!Array.isArray(reply.suggestions)||!reply.suggestions.length) throw new Error('ИИ не вернул варианты.');
-          box.innerHTML=''; var title=document.createElement('p'); title.textContent='Выберите более конкретную формулировку:'; title.style.fontWeight='800'; box.appendChild(title);
-          reply.suggestions.forEach(function(suggestion){var choice=document.createElement('button');choice.type='button';choice.textContent=suggestion;choice.style.cssText='display:block;width:100%;margin:6px 0;padding:10px 12px;text-align:left;border:1px solid var(--line);border-radius:12px;background:#fffdf8;color:var(--ink)';choice.addEventListener('click',function(){textarea.value=suggestion;textarea.dispatchEvent(new Event('input',{bubbles:true}));aiCheckedDreams[dreamFieldKey(label,suggestion)]=true;box.textContent='✅ Добавили конкретную формулировку. Проверьте её и нажмите стрелку, чтобы продолжить.';});box.appendChild(choice);});
+          showSuggestions(reply);
         }).catch(function(err){showDreamAIError(textarea,err.message||'сетевая ошибка',submitAnswer,onContinue);})
         .finally(function(){send.disabled=false;send.textContent='Ответить ИИ';});
     }
     send.addEventListener('click',submitAnswer);
   }
   if(data&&data.needsClarification) showQuestion(data.question);
+  else if(data&&Array.isArray(data.suggestions)) showSuggestions(data);
 }
 function checkDreamBeforeContinue(screen, btn, proceed) {
   var field=screen&&screen.querySelector('textarea');
@@ -1268,7 +1311,7 @@ var THEME_KEYWORDS = [
   ['gifts',     /подар|купить|покупк|автомобил|машин|ноутбук|телефон|вещ|гардероб|украшени|материал/i],
   ['travel',    /путешеств|поездк|море|океан|страна|город|отдых|отпуск|тур|впечатлен|итал|рим|венеци|амальф/i],
   ['wedding',   /свадьб|венчани|невест|жених|брак/i],
-  ['luxury',    /birkin|биркин|hermes|эрмес|люкс|роскош|брендов|designer/i]
+  ['luxury',    /birkin|биркин|hermes|эрмес|cartier|картье|люкс|роскош|брендов|designer/i]
 ];
 function detectThemes(text) {
   var t = String(text || '').toLowerCase();
@@ -1284,12 +1327,35 @@ var THEME_QUERIES = {
   finance: 'personal finance savings money planning', beauty: 'beauty skincare woman', home: 'cozy home interior',
   love: 'couple in love', family: 'happy family', pets: 'cute dog cat',
   study: 'student studying books', career: 'professional working at laptop office',
-  gifts: 'watch shopping luxury gift', travel: 'travel landscape destination', wedding: 'elegant wedding ceremony bride groom', luxury: 'Hermes Birkin bag elegant luxury fashion'
+  travel: 'travel destination landmark', wedding: 'elegant wedding ceremony bride groom', luxury: 'Hermes Birkin bag elegant luxury fashion'
 };
 /* Точный запрос под конкретную марку/тему из текста человека:
    написал «BMW» — ищем именно BMW, а не случайную красивую машину. */
 function exactThemeQuery(theme, dreamsText) {
   var t = String(dreamsText || '').toLowerCase();
+  // Сначала точные сущности: бренд/модель/страна важнее общей категории.
+  if (/cartier|картье/i.test(t)) {
+    var collection = t.match(/(?:cartier|картье)\s+(love|любовь|panth[eè]re|пантера|tank|танк)/i);
+    return 'Cartier ' + (collection ? collection[1] : 'jewelry');
+  }
+  if (/итал|italy|italia|италия|италии|италией/i.test(t)) {
+    if (/амальфи|amalfi/i.test(t)) return 'Amalfi Coast Italy Positano';
+    if (/рим|rome/i.test(t)) return 'Rome Italy landmarks';
+    if (/венеци|venice/i.test(t)) return 'Venice Italy canals architecture';
+    if (/флоренц|florence/i.test(t)) return 'Florence Italy architecture';
+    return 'Italy iconic destinations architecture coast';
+  }
+  if (/\b(?:часы|watch|watches)\b/i.test(t)) {
+    if (/cartier|картье/i.test(t)) return 'Cartier watch';
+    return 'wristwatch product photography';
+  }
+  if (theme === 'gifts') {
+    if (/украшени|кольцо|браслет|серьг|necklace|bracelet|ring|jewelry/i.test(t)) return 'fine jewelry product photography';
+    if (/сумк|bag|birkin|биркин|hermes|эрмес/i.test(t)) return 'Hermes Birkin handbag product photography';
+    if (/телефон|iphone/i.test(t)) return 'iPhone product photography';
+    if (/ноутбук|laptop/i.test(t)) return 'laptop product photography';
+    return '';
+  }
   if (theme === 'car') {
     var brands = [
       ['bmw|бмв', 'BMW car'], ['mercedes|мерседес', 'Mercedes car'],
@@ -1348,16 +1414,25 @@ function shuffleArr(arr) {
    которую можно использовать: cc0, pdm, by, by-sa. */
 function fetchOpenverseUrls(query, want) {
   var url = 'https://api.openverse.org/v1/images/?q=' + encodeURIComponent(query) +
-    '&page_size=12&fields=url,license,width,height';
+    '&page_size=20&fields=url,license,width,height,title,creator,source';
   return fetch(url)
     .then(function (r) { return r.json(); })
     .then(function (data) {
       var okLicenses = { 'cc0': 1, 'pdm': 1, 'by': 1, 'by-sa': 1 };
-      var results = (data && data.results) || [];
-      var good = results.filter(function (r) {
-        return r.url && (!r.width || r.width >= 500) && okLicenses[String(r.license || '').toLowerCase()] === 1;
+      var stop = { the:1, and:1, for:1, with:1, from:1, photo:1, image:1, of:1, in:1, on:1, a:1, an:1 };
+      var terms = String(query || '').toLowerCase().replace(/[^a-zа-яё0-9 ]/gi, ' ').split(/\s+/).filter(function (w) {
+        return w.length >= 3 && !stop[w];
       });
-      return shuffleArr(good).slice(0, want).map(function (r) { return r.url; });
+      var results = (data && data.results) || [];
+      var ranked = results.filter(function (r) {
+        return r.url && (!r.width || r.width >= 500) && okLicenses[String(r.license || '').toLowerCase()] === 1;
+      }).map(function (r) {
+        var hay = [r.title, r.creator, r.source].join(' ').toLowerCase();
+        var score = 0;
+        terms.forEach(function (term) { if (hay.indexOf(term) >= 0) score += term.length >= 5 ? 3 : 1; });
+        return { result:r, score:score };
+      }).filter(function (item) { return item.score > 0; }).sort(function (a,b) { return b.score-a.score; });
+      return ranked.slice(0, want).map(function (item) { return item.result.url; });
     })
     .catch(function () { return []; });
 }
@@ -1400,16 +1475,25 @@ function fetchCollageImages(count, dreamsText, aiPlan) {
   // Если Gemini вернул конкретные запросы, не забиваем выдачу случайными
   // встроенными стоковыми фото: сначала используем результаты точного поиска.
   themes.forEach(function (theme) {
-    var specificCar = theme === 'car' && /(?:bmw|бмв)\s*(?:\d{1,2}\s*(?:series|серии|серия|серий))/i.test(dreamsText);
-    if (!specificCar) shuffleArr(THEME_PHOTOS[theme] || []).slice(0, 1).forEach(pushUrl);
+    var hasNamedCar = theme === 'car' && /(?:bmw|бмв|mercedes|мерседес|audi|ауди|porsche|порше|tesla|тесла|toyota|тойота)/i.test(dreamsText);
+    var hasNamedDestination = theme === 'travel' && /итал|italy|italia|рим|rome|венеци|venice|флоренц|florence|амальфи|amalfi/i.test(dreamsText);
+    var hasNamedProduct = theme === 'gifts' && /cartier|картье|часы|watch|birkin|биркин|hermes|эрмес/i.test(dreamsText);
+    // Не подмешиваем общие стоковые фото, если пользователь назвал точный объект.
+    if (!hasNamedCar && !hasNamedDestination && !hasNamedProduct) {
+      if (theme !== 'gifts') shuffleArr(THEME_PHOTOS[theme] || []).slice(0, 1).forEach(pushUrl);
+    }
   });
   /* По каждому распознанному желанию выполняется отдельный тематический запрос.
      ИИ может уточнить формулировку, но не подменяет темы несвязанными поисками. */
   var searchQueries = [];
-  // Сначала используем точные запросы Gemini: раньше они вычислялись, но затем фактически игнорировались.
-  aiQueries.forEach(function (q) { if (searchQueries.indexOf(q) === -1) searchQueries.push(q); });
+  // Точные бренды, модели и места из исходного текста всегда выше свободных подсказок ИИ.
   themes.map(function (theme) { return exactThemeQuery(theme, dreamsText); }).filter(Boolean).forEach(function (q) {
     if (searchQueries.indexOf(q) === -1) searchQueries.push(q);
+  });
+  var hasExactBrandOrPlace = /cartier|картье|\b(?:bmw|бмв|mercedes|мерседес|audi|ауди|porsche|порше|tesla|тесла|toyota|тойота)\b|итал|italy|italia|амальфи|amalfi|рим|rome|венеци|venice|флоренц|florence/i.test(dreamsText);
+  aiQueries.forEach(function (q) {
+    // При явно названном бренде/месте не добавляем в выдачу свободные общие запросы ИИ.
+    if (!hasExactBrandOrPlace && q && searchQueries.indexOf(q) === -1) searchQueries.push(q);
   });
   searchQueries = searchQueries.slice(0, 8);
   var openversePromises = searchQueries.map(function (q) {
@@ -1491,57 +1575,42 @@ function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxY) {
    Координаты — доли ширины/высоты, пробелы между плитками минимальные, около 2–4px. */
 function buildMosaicTiles(n, variant) {
   if (n <= 0) return [];
-  if (n === 1) return [{x:0, y:0, w:1, h:1}];
-  if (n === 2) return [
-    {x:0.0015, y:0.0015, w:0.997, h:0.496},
-    {x:0.0015, y:0.502, w:0.997, h:0.496}
-  ];
-  if (n === 3) return [
-    {x:0.0015, y:0.0015, w:0.997, h:0.397},
-    {x:0.0015, y:0.402, w:0.517, h:0.596},
-    {x:0.522, y:0.402, w:0.476, h:0.596}
-  ];
-  if (n === 4) return [
-    {x:0.0015, y:0.0015, w:0.547, h:0.397}, {x:0.552, y:0.0015, w:0.446, h:0.397},
-    {x:0.0015, y:0.402, w:0.446, h:0.596}, {x:0.452, y:0.402, w:0.546, h:0.596}
-  ];
-  if (n === 5) return [
-    {x:0.0015, y:0.0015, w:0.547, h:0.496}, {x:0.552, y:0.0015, w:0.446, h:0.496},
-    {x:0.0015, y:0.502, w:0.33, h:0.496}, {x:0.336, y:0.502, w:0.33, h:0.496}, {x:0.671, y:0.502, w:0.327, h:0.496}
-  ];
-  if (n === 6) return [
-    {x:0.0015, y:0.0015, w:0.547, h:0.326}, {x:0.552, y:0.0015, w:0.446, h:0.326},
-    {x:0.0015, y:0.332, w:0.33, h:0.326}, {x:0.336, y:0.332, w:0.33, h:0.326}, {x:0.671, y:0.332, w:0.327, h:0.326},
-    {x:0.0015, y:0.662, w:0.997, h:0.336}
-  ];
-  /* Для большого количества фото используем разные шаблоны:
-     0 — две колонки, 1 — три, 2 — четыре, 3 — чередование 2/3.
-     Поэтому 20 фото действительно попадают в коллаж, но каждый вариант
-     выглядит по-разному, а не является только сменой цвета. */
-  var mode = Math.abs(Number(variant) || 0) % 4;
-  var columns = mode === 0 ? 2 : (mode === 1 ? 3 : (mode === 2 ? 4 : 3));
-  var rowCounts = [];
-  if (mode === 3) {
-    var left = n;
-    while (left > 0) { var count = rowCounts.length % 2 === 0 ? 2 : 3; count = Math.min(count, left); rowCounts.push(count); left -= count; }
-  } else {
-    var rowsForGrid = Math.ceil(n / columns);
-    for (var g = 0; g < rowsForGrid; g++) rowCounts.push(Math.min(columns, n - g * columns));
-  }
-  var rows = rowCounts.length;
-  var rowH = 1 / rows;
+  if (n === 1) return [{x:0.012,y:0.012,w:0.976,h:0.976}];
+  // Editorial layout: one large hero image, then an intentional rhythm of
+  // paired and triptych rows. Avoids the spreadsheet-like uniform grid.
   var tiles = [];
-  for (var r = 0; r < rows; r++) {
-    var y = r * rowH;
-    var firstIdx = rowCounts.slice(0, r).reduce(function (sum, value) { return sum + value; }, 0);
-    if (firstIdx >= n) break;
-    var count = rowCounts[r];
+  var gap = 0.012;
+  var heroH = n <= 3 ? 0.48 : (n <= 6 ? 0.34 : 0.27);
+  tiles.push({x:gap,y:gap,w:0.976,h:heroH-gap});
+  var remaining = n - 1;
+  var y = heroH;
+  var rowIndex = 0;
+  while (remaining > 0 && y < 0.99) {
+    var count;
+    if (remaining === 1) count = 1;
+    else if (remaining === 2) count = 2;
+    else count = ((rowIndex + Number(variant || 0)) % 2 === 0) ? 3 : 2;
+    count = Math.min(count, remaining);
+    var rowsLeft = Math.ceil(remaining / 3);
+    var availableH = (1 - y) / Math.max(1, rowsLeft);
+    var rowH = Math.min(availableH, n <= 3 ? 0.25 : 0.22);
+    // Last row stretches to the bottom edge.
+    if (count === remaining) rowH = 1 - y;
+    var widths;
+    if (count === 1) widths = [1];
+    else if (count === 2) widths = (rowIndex % 2 === 0) ? [0.58,0.42] : [0.42,0.58];
+    else widths = [0.34,0.33,0.33];
+    var x = 0;
     for (var c = 0; c < count; c++) {
-      var colW = 1 / count;
-      tiles.push({x:c * colW + 0.0015, y:y + 0.0015, w:colW - 0.003, h:rowH - 0.003});
+      var w = widths[c];
+      tiles.push({x:x+gap/2,y:y+gap/2,w:w-gap,h:rowH-gap});
+      x += w;
     }
+    y += rowH;
+    remaining -= count;
+    rowIndex++;
   }
-  return tiles;
+  return tiles.slice(0,n);
 }
 
 function generateCollage(payload, fetchedImgs, userImgs) {
