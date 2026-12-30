@@ -336,7 +336,7 @@
 <div class="snow" id="snow" aria-hidden="true"></div>
 <div class="wrap">
   <section id="telegramDiagnostics" class="telegram-diagnostics" data-state="info" aria-labelledby="telegramDiagnosticsTitle">
-    <h2 id="telegramDiagnosticsTitle">Диагностика Telegram · 306</h2>
+    <h2 id="telegramDiagnosticsTitle">Диагностика Telegram · 308</h2>
     <div class="diagnostic-actions">
       <button type="button" id="telegramDiagnosticServer" class="btn-next">Проверить сервер</button>
       <button type="button" id="telegramDiagnosticCopy" class="btn-back">Скопировать отчёт</button>
@@ -782,7 +782,7 @@
       });
     } catch (ignored) {}
     return {
-      build: '2026-12-30-diagnostics-visible-307',
+      build: '2026-12-30-diagnostics-visible-308',
       sdk: {
         loaded: !!app,
         scriptState: boot.sdkState || 'неизвестно',
@@ -932,7 +932,7 @@
         server.authHttp = authDiagnostic.status;
         var diag = authDiagnostic.data || {};
         server.authAccepted = diag.accepted === true;
-        server.authResult = server.authAccepted ? 'Вход подтверждён сервером.' : ('Сервер отклонил вход. Код причины: ' + String(diag.reason || 'unknown') + '. Полей: ' + ((diag.fields || []).length) + ', длина hash: ' + Number(diag.hashLength || 0) + ', signature: ' + (diag.hasSignature ? 'да' : 'нет') + '.');
+        server.authResult = server.authAccepted ? 'Вход подтверждён сервером.' : ('Сервер отклонил вход. Код причины: ' + String(diag.reason || 'unknown') + ' (этап: ' + String(diag.stage || 'unknown') + '). Полей: ' + ((diag.fields || []).length) + ', длина hash: ' + Number(diag.hashLength || 0) + ', signature: ' + (diag.hasSignature ? 'да' : 'нет') + '.');
         if (!server.authAccepted) { server.state = 'Сервер ответил, но отклонил вход. Точная причина указана в отчёте.'; return; }
         server.state = 'Вход подтверждён. Проверяем админские права…'; refresh();
         return post('admin_dashboard', raw).then(function (admin) {
