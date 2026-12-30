@@ -36,7 +36,7 @@
 <script id="telegramWebAppSdk" src="https://telegram.org/js/telegram-web-app.js" onload="window.__dreamsTelegramBoot.sdkState='скрипт загружен'" onerror="window.__dreamsTelegramBoot.sdkState='ошибка загрузки'"></script>
 <style>
   :root{
-    --cream:#f7f0e1; --ink:#33241a;
+    --cream:#f7f0e1; --ink:#33241a; --card:#fffdf8;
     --burgundy:#6e1423; --burgundy2:#8a2432; --gold:#b8912f; --gold-light:#d9b45b;
     --muted:#7d6a58; --line:#e0cfab; --error:#a4133c;
   }
@@ -346,6 +346,30 @@
   .dreams-global-nav .home-action{background:var(--burgundy);color:#fff;border-color:var(--burgundy)}
   .dreams-global-nav [hidden]{display:none!important}
   @media(max-width:480px){.dreams-global-nav{gap:8px}.dreams-global-nav button{flex:1;padding:12px 10px;font-size:13px}}
+
+  /* Dreams editorial home + accessible light/dark themes */
+  .dreams-home{background:var(--card,#fffdf8);border:1px solid var(--line);border-radius:28px;padding:26px 22px 22px;box-shadow:0 18px 48px rgba(62,42,24,.10);overflow:hidden}
+  .home-eyebrow{font-size:10px;letter-spacing:.22em;font-weight:800;color:var(--gold);text-align:center;margin:3px 0 16px}
+  .home-title{font-family:Georgia,serif!important;font-size:clamp(34px,9vw,49px)!important;line-height:1.04!important;text-align:center;margin:0 0 12px!important;letter-spacing:-.04em}
+  .home-title span{color:var(--burgundy);font-style:italic}
+  .home-lead{max-width:390px;margin:0 auto 20px;text-align:center;color:var(--muted);font-size:14px;line-height:1.65}
+  .home-visual{height:205px;border-radius:20px;background:linear-gradient(180deg,rgba(34,28,21,.02),rgba(34,28,21,.12)),url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85') center 54%/cover;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+  .home-highlights{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 20px}
+  .home-highlights div{display:flex;flex-direction:column;gap:5px;padding:10px 8px;border-top:1px solid var(--line);text-align:center}
+  .home-highlights b{font:600 11px Georgia,serif;color:var(--gold);letter-spacing:.12em}
+  .home-highlights span{font-size:11px;color:var(--muted);font-weight:700}
+  .home-start{width:100%;min-height:54px;border-radius:16px!important;font-size:15px!important;letter-spacing:.01em}
+  .home-start span{float:right;font-size:20px;margin-top:-3px}
+  .home-footnote{text-align:center;color:var(--muted);font-size:11px;line-height:1.5;margin:12px 0 20px}
+  .home-theme-row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:12px}
+  #themeToggle{border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);padding:8px 12px;font:700 12px inherit;min-height:38px}
+  #proSection{margin:18px 0 0!important;background:var(--card)!important;border-color:var(--line)!important}
+  body[data-theme="dark"]{--cream:#171615;--ink:#f2eadc;--burgundy:#c58b72;--burgundy2:#d5a18a;--gold:#d8b56e;--gold-light:#e4c98b;--muted:#b9aa98;--line:#494039;--card:#25221f;background:radial-gradient(circle,rgba(216,181,110,.07) 1px,transparent 1.4px) 0 0/22px 22px,linear-gradient(180deg,#171615 0%,#211d1a 100%);color:var(--ink)}
+  body[data-theme="dark"] .dreams-home,body[data-theme="dark"] .screen,body[data-theme="dark"] .card{background:var(--card);color:var(--ink)}
+  body[data-theme="dark"] .home-title span{color:#d8a28b}
+  body[data-theme="dark"] input,body[data-theme="dark"] textarea,body[data-theme="dark"] select{background:#302b27;color:var(--ink);border-color:var(--line)}
+  @media(max-width:480px){.dreams-home{padding:22px 16px 18px}.home-visual{height:178px}.home-highlights span{font-size:10px}}
+
 </style>
 </head>
 <body>
@@ -400,10 +424,33 @@
     <div id="periodBanner" class="banner"></div>
   <div id="statusBox" class="status"></div>
 
-  <div class="progress-head"><span id="stepLabel">Правила желаний</span><span id="stepHint">✨ с чего начнём</span></div>
+  <div class="progress-head"><span id="stepLabel">Dreams · Главная</span><span id="stepHint">✨ твоя история начинается здесь</span></div>
   <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
 
   <form id="dreamsForm" novalidate>
+
+    <!-- Главная страница Dreams -->
+    <section class="screen dreams-home" id="screenHome">
+      <div class="home-eyebrow">DREAMS · YOUR VISION FOR 2027</div>
+      <h2 class="home-title">Твоя жизнь.<br><span>Твои мечты.</span></h2>
+      <p class="home-lead">Собери желания в красивую историю, выбери важное и создай личный vision board на 2027 год.</p>
+      <div class="home-visual" role="img" aria-label="Эстетичный коллаж желаний"></div>
+      <div class="home-highlights">
+        <div><b>01</b><span>Запиши мечты</span></div>
+        <div><b>02</b><span>Подбери образы</span></div>
+        <div><b>03</b><span>Создай коллаж</span></div>
+      </div>
+      <button type="button" class="btn-next home-start" id="startDreamsBtn">Создать мой vision board <span>→</span></button>
+      <p class="home-footnote">Несколько минут для себя. Место для всего, что хочется воплотить.</p>
+      <section id="proSection" style="margin:18px 0;padding:20px;background:rgba(255,253,247,.96);border:1px solid var(--line);border-radius:24px">
+    <h2>⭐ Получить Pro</h2><p class="help">Опубликуйте ссылку на бота в соцсети — в сторис или посте. Сделайте скриншот именно этой публикации и загрузите его ниже. Администратор проверит заявку и выдаст Pro или откажет. Pro позволяет создавать дополнительные варианты коллажа без обычного лимита в три варианта.</p>
+    <button type="button" id="shareBotBtn" class="btn-next btn-wide" disabled>Поделиться ссылкой на бота</button><p id="proStatus" class="small-note">Загрузка статуса…</p>
+    <label class="field-label" for="proProofInput">Скриншот сторис или поста</label><input type="file" id="proProofInput" accept="image/jpeg,image/png,image/webp">
+    <img id="proProofPreview" alt="Предпросмотр скриншота" style="display:none;max-width:100%;margin:12px auto;border-radius:14px">
+    <button type="button" id="submitProBtn" class="btn-next btn-wide">📨 Отправить заявку на Pro</button>
+  </section>
+      <div class="home-theme-row"><span>Внешний вид</span><button type="button" id="themeToggle" aria-label="Переключить светлую и тёмную тему">☾ Тёмная тема</button></div>
+    </section>
 
     <!-- 0. ПРАВИЛА ЖЕЛАНИЙ (первый экран, кнопка OK) -->
     <section class="screen rules" id="screenRules">
@@ -423,14 +470,6 @@
         <button type="button" class="btn-next" id="skipPastBtn">💭 Сразу к мечтам</button>
       </div>
       <div class="optional-note" style="text-align:center">🌿 «Вспомним 2026» — короткий приятный тест про прошлый год. Не хочется? Нажмите «Сразу к мечтам» — это нормально.</div>
-    
-      <section id="proSection" style="margin:18px 0;padding:20px;background:rgba(255,253,247,.96);border:1px solid var(--line);border-radius:24px">
-    <h2>⭐ Получить Pro</h2><p class="help">Опубликуйте ссылку на бота в соцсети — в сторис или посте. Сделайте скриншот именно этой публикации и загрузите его ниже. Администратор проверит заявку и выдаст Pro или откажет. Pro позволяет создавать дополнительные варианты коллажа без обычного лимита в три варианта.</p>
-    <button type="button" id="shareBotBtn" class="btn-next btn-wide" disabled>Поделиться ссылкой на бота</button><p id="proStatus" class="small-note">Загрузка статуса…</p>
-    <label class="field-label" for="proProofInput">Скриншот сторис или поста</label><input type="file" id="proProofInput" accept="image/jpeg,image/png,image/webp">
-    <img id="proProofPreview" alt="Предпросмотр скриншота" style="display:none;max-width:100%;margin:12px auto;border-radius:14px">
-    <button type="button" id="submitProBtn" class="btn-next btn-wide">📨 Отправить заявку на Pro</button>
-  </section>
     </section>
 
     <!-- ТЕСТ ПО ПРОШЛОМУ ГОДУ -->
@@ -875,8 +914,7 @@ var els = {
     state.step = 0;
     var result = document.getElementById('result');
     if (result) result.classList.remove('show');
-    var form = document.getElementById('dreamForm');
-    if (form) form.scrollIntoView({behavior:'smooth', block:'start'});
+    window.scrollTo({top:0, behavior:'smooth'});
     if (typeof showStep === 'function') showStep();
     else document.getElementById('screenRules').classList.add('show');
   });
@@ -886,11 +924,25 @@ var els = {
   });
 })();
 
-/* Порядок экранов: Правила → (по желанию) Прошлый год (5) → Выбор способа мечт →
-   (свободный текст ИЛИ сферы по выбранному режиму) → Письмо/коллаж.
-   Режимы взаимоисключающие: при выборе сфер свободный текст очищается и не отправляется. */
+(function bindThemeToggle() {
+  var button = document.getElementById('themeToggle');
+  if (!button) return;
+  var saved = '';
+  try { saved = localStorage.getItem('dreams-theme') || ''; } catch (e) {}
+  function apply(theme) {
+    document.body.setAttribute('data-theme', theme);
+    button.textContent = theme === 'dark' ? '☀ Светлая тема' : '☾ Тёмная тема';
+    try { localStorage.setItem('dreams-theme', theme); } catch (e) {}
+  }
+  apply(saved === 'dark' ? 'dark' : 'light');
+  button.addEventListener('click', function () {
+    apply(document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+})();
+
+/* Порядок экранов: Главная → Правила → Прошлый год → Мечты → Коллаж. */
 function screensList() {
-  var list = [document.getElementById('screenRules')];
+  var list = [document.getElementById('screenHome'), document.getElementById('screenRules')];
   if (!state.skipPast) {
     list = list.concat(Array.prototype.slice.call(document.querySelectorAll('#pastScreens .screen')));
   }
@@ -950,15 +1002,19 @@ function showStep() {
   if (state.step < 0) state.step = 0;
   if (state.step > list.length - 1) state.step = list.length - 1;
   list.forEach(function (s, i) { s.classList.toggle('show', i === state.step); });
-  var onHome = state.step === 0;
+  var current = list[state.step];
+  var onHome = !!current && current.id === 'screenHome';
   var proSectionEl = document.getElementById('proSection');
   if (proSectionEl) proSectionEl.hidden = !onHome;
   if (els.openProHomeBtn) els.openProHomeBtn.hidden = !onHome;
 
   /* после первого экрана (Правила) шапка с ёлочкой скрывается — сразу идёт продолжение */
-  document.querySelector('.wrap').classList.toggle('hide-header', state.step > 0);
+  document.querySelector('.wrap').classList.toggle('hide-header', state.step > 1);
+  var progressHead = document.querySelector('.progress-head');
+  var progressBar = document.querySelector('.progress-bar');
+  if (progressHead) progressHead.hidden = onHome;
+  if (progressBar) progressBar.hidden = onHome;
   els.progressFill.style.width = ((state.step + 1) / list.length * 100) + '%';
-  var current = list[state.step];
   els.stepLabel.textContent = screenTitle(current);
   els.stepHint.textContent = 'шаг ' + (state.step + 1) + ' из ' + list.length;
   if (current.id === 'screenEmail') updateRecap();
@@ -988,6 +1044,7 @@ function chooseMode(mode) {
   state.step++;
   showStep();
 }
+document.getElementById('startDreamsBtn').addEventListener('click', function () { state.step = 1; showStep(); });
 document.getElementById('choiceFreeBtn').addEventListener('click', function () { chooseMode('free'); });
 document.getElementById('choiceSpheresBtn').addEventListener('click', function () { chooseMode('spheres'); });
 
