@@ -370,6 +370,72 @@
   body[data-theme="dark"] input,body[data-theme="dark"] textarea,body[data-theme="dark"] select{background:#302b27;color:var(--ink);border-color:var(--line)}
   @media(max-width:480px){.dreams-home{padding:22px 16px 18px}.home-visual{height:178px}.home-highlights span{font-size:10px}}
 
+
+/* UX refinement 314: clearer home action, stronger CTA and visible progress */
+.dreams-global-nav .home-action{
+  min-height:50px!important;padding:0 18px!important;border-radius:16px!important;
+  font-size:14px!important;font-weight:750!important;letter-spacing:.01em;
+  display:inline-flex;align-items:center;gap:9px;
+}
+.dreams-global-nav .home-action:before{content:"✦";font-size:17px;color:var(--gold,#b58a4b)}
+.home-start,.home-start.btn-next{
+  width:100%!important;min-height:64px!important;padding:17px 24px!important;
+  border-radius:19px!important;font-size:17px!important;font-weight:800!important;
+  box-shadow:0 10px 24px rgba(111,70,42,.18);display:flex;align-items:center;justify-content:center;gap:12px;
+}
+.home-start span{font-size:23px}
+#statusBox.info,#statusBox.ok,#statusBox.err{
+  min-height:48px;padding:13px 15px 13px 43px;position:relative;
+  border-radius:15px;font-size:13px;line-height:1.45;
+}
+#statusBox.info:before{
+  content:"";position:absolute;left:15px;top:15px;width:16px;height:16px;
+  border:2px solid currentColor;border-right-color:transparent;border-radius:50%;
+  animation:dreamsSpin .8s linear infinite;
+}
+@keyframes dreamsSpin{to{transform:rotate(360deg)}}
+#submitBtn:disabled,#downloadBtn:disabled{opacity:.78;cursor:progress}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --cream:#171614;--ink:#f4eee7;--muted:#c4b8aa;--line:#4b4037;
+  --burgundy:#d29b83;--burgundy2:#e1b09a;--gold:#d8b66b;--gold-light:#e9d29b;
+  --card:#25211e;--surface:#211e1a;
+}
+html[data-theme="dark"] body{
+  background:radial-gradient(circle,rgba(216,182,107,.055) 1px,transparent 1.5px) 0 0/24px 24px,
+  linear-gradient(160deg,#171614 0%,#211d19 55%,#191715 100%)!important;
+  color:var(--ink)!important;
+}
+html[data-theme="dark"] .wrap,
+html[data-theme="dark"] .screen,
+html[data-theme="dark"] .dreams-home,
+html[data-theme="dark"] #proSection{
+  background:linear-gradient(145deg,#29241f,#211e1a)!important;
+  color:var(--ink)!important;border-color:#514438!important;
+}
+html[data-theme="dark"] .home-title,
+html[data-theme="dark"] .screen h2,
+html[data-theme="dark"] .screen h3,
+html[data-theme="dark"] label{color:var(--ink)!important}
+html[data-theme="dark"] .home-lead,
+html[data-theme="dark"] .home-footnote,
+html[data-theme="dark"] .help,
+html[data-theme="dark"] .small-note,
+html[data-theme="dark"] .field-hint{color:#c4b8aa!important}
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select{
+  background:#171512!important;color:#f4eee7!important;border:1px solid #55483c!important;
+}
+html[data-theme="dark"] .home-highlights>div,
+html[data-theme="dark"] .upload-status,
+html[data-theme="dark"] .status{
+  background:#302922!important;color:#f4eee7!important;border-color:#55483c!important;
+}
+html[data-theme="dark"] .dreams-global-nav button{
+  background:#302922!important;color:#f4eee7!important;border:1px solid #66513d!important;
+}
+
 </style>
 </head>
 <body>
@@ -418,7 +484,7 @@
   <div class="torn">happy new year · 2027</div>
 
   <nav class="dreams-global-nav" aria-label="Навигация Dreams">
-      <button type="button" class="home-action" id="goHomeBtn">⌂ На главную</button>
+      <button type="button" class="home-action" id="goHomeBtn">✧ На главную</button>
       <button type="button" id="openProHomeBtn" hidden>⭐ Dreams Pro</button>
     </nav>
     <div id="periodBanner" class="banner"></div>
@@ -440,7 +506,7 @@
         <div><b>02</b><span>Подбери образы</span></div>
         <div><b>03</b><span>Создай коллаж</span></div>
       </div>
-      <button type="button" class="btn-next home-start" id="startDreamsBtn">Создать мой vision board <span>→</span></button>
+      <button type="button" class="btn-next home-start" id="startDreamsBtn">✨ Создать мой коллаж <span>→</span></button>
       <p class="home-footnote">Несколько минут для себя. Место для всего, что хочется воплотить.</p>
       <section id="proSection" style="margin:18px 0;padding:20px;background:rgba(255,253,247,.96);border:1px solid var(--line);border-radius:24px">
     <h2>⭐ Получить Pro</h2><p class="help">Опубликуйте ссылку на бота в соцсети — в сторис или посте. Сделайте скриншот именно этой публикации и загрузите его ниже. Администратор проверит заявку и выдаст Pro или откажет. Pro позволяет создавать дополнительные варианты коллажа без обычного лимита в три варианта.</p>
