@@ -820,14 +820,14 @@
       <button type="button" class="photo-drop" id="photoDropBtn">
         <span class="pd-icon">🖼️</span>
         <span class="pd-title">Нажмите, чтобы выбрать фото</span>
-        <span class="pd-sub">Необязательно: до 20 фото; можно добавить позже. Исходные файлы читаются на устройстве, а готовый PNG коллажа сохраняется в закрытой папке Google Drive. Без ваших фото мы подберём изображения по желаниям.</span>
+        <span class="pd-sub">Необязательно: до 20 фото; можно добавить позже. Исходные файлы читаются на устройстве, а готовый PNG сохраняется в закрытой папке Google Drive. Самый надёжный способ получить подходящие кадры — загрузить свои фотографии; автоматический поиск может не найти точную тему.</span>
       </button>
       <input type="file" id="photoInput" accept="image/*" multiple style="display:none">
       <div id="photoPreview"></div>
 
 
       <span class="field-label" style="margin-top:20px">✦ Фраза для коллажа</span>
-      <div class="optional-note" style="margin:0 0 8px">Выберите цитату из списка или напишите свою — она появится на отдельной карточке в свободной полосе между фотографиями и не закроет их.</div>
+      <div class="optional-note" style="margin:0 0 8px">Цитата появится небольшим текстом в свободной полосе между фотографиями — без крупной карточки и без перекрытия снимков.</div>
       <select id="quoteSelect" style="width:100%;border-radius:14px;border:1.5px solid var(--line);background:#fffdf8;color:var(--ink);padding:13px;font-size:15px;font-family:inherit">
         <option value="__NONE__">🚫 Без цитаты — только фото</option>
         <option value="">— своя фраза (впишите ниже) —</option>
@@ -850,7 +850,7 @@
       </div>
       <section class="personalization-panel" aria-label="Выбор дизайна коллажа">
         <h3>🎨 Выберите дизайн коллажа</h3>
-        <p class="help">Стиль меняет оформление карточки с цитатой и визуальный ритм. Фото ищутся по вашим желаниям, а не по стилю.</p>
+        <p class="help">Макеты отличаются только раскладкой и полями. Ни один вариант не накладывает и не поворачивает фотографии. Точность поиска зависит от названий фотографий в открытых каталогах.</p>
         <label class="field-label" for="profileStyle">Стиль</label>
         <select id="profileStyle">
           <option value="Quiet Luxury">Quiet Luxury — сдержанный</option>
@@ -861,11 +861,11 @@
         <div class="optional-note">Стиль задаёт характер цитаты: сдержанный, классический, современный или тёмный.</div>
         <label class="field-label" for="profileLayout">Макет фотографий</label>
         <select id="profileLayout">
-          <option value="magazine">Журнальные вырезки с наложением</option>
-          <option value="grid">Ровная сетка</option>
-          <option value="cutouts">Отдельные карточки с полями</option>
+          <option value="grid">Ровная сетка — спокойный вариант</option>
+          <option value="magazine">Редакционная раскладка — без наложения</option>
+          <option value="cutouts">Карточки с белыми полями — без наклона</option>
         </select>
-        <div class="optional-note">Журнальный макет — бумажные фото-вырезки слегка накладываются; сетка — ровные ряды; карточки — отдельные рамки.</div>
+        <div class="optional-note">Все фотографии стоят отдельно. Сетка симметричная; редакционный вариант меняет ширину рядов; карточки добавляют одинаковые белые поля.</div>
         <label class="field-label" for="profilePalette">Цветовая палитра</label>
         <select id="profilePalette">
           <option value="cream, beige, champagne, gold">Кремовый, бежевый, шампань, золото</option>
@@ -907,7 +907,7 @@
 
   <p class="footer-note">may your dreams come true</p>
   <p class="year-note">✦ 2027 ✦</p>
-  <p class="year-note" id="appVersion" style="letter-spacing:1px">v2026-12-30 · Dreams New Year Edition · 322</p>
+  <p class="year-note" id="appVersion" style="letter-spacing:1px">v2026-12-30 · Dreams New Year Edition · 323</p>
 
   <canvas id="boardCanvas" width="1080" height="1920"></canvas>
 </div>
@@ -1495,7 +1495,7 @@ function collectPayload() {
     quote: chosenQuote,
     gender: document.getElementById('profileGender') ? document.getElementById('profileGender').value : 'не указан',
     style: document.getElementById('profileStyle') ? document.getElementById('profileStyle').value : 'Quiet Luxury',
-    layout: document.getElementById('profileLayout') ? document.getElementById('profileLayout').value : 'magazine',
+    layout: document.getElementById('profileLayout') ? document.getElementById('profileLayout').value : 'grid',
     palette: document.getElementById('profilePalette') ? document.getElementById('profilePalette').value : 'cream, beige, champagne, gold',
     email: els.email.value.trim(),
     consent: !!els.consent.checked
@@ -1652,6 +1652,17 @@ function shuffleArr(arr) {
    миллионы фото с открытой лицензией (Flickr, Wikimedia и др.), CORS открыт.
    Берём только приличные по размеру (ширина от 500px) и с лицензией,
    которую можно использовать: cc0, pdm, by, by-sa. */
+function openverseTitleMatchesExactPlace(query, title) {
+  var rules = [
+    [/\bitaly\b|\bitalia\b/i, /\bitaly\b|\bitalia\b|\brome\b|\broma\b|\bvenice\b|\bvenezia\b|\bflorence\b|\bfirenze\b|\bamalfi\b|\bpositano\b/i],
+    [/\bchina\b/i, /\bchina\b|\bbeijing\b|\bpeking\b|\bshanghai\b|\bhong kong\b|\bxian\b|\bxi'an\b|中国|北京|上海/i],
+    [/\biran\b/i, /\biran\b|\btehran\b|\bisfahan\b|\bpersia\b|\bpersian\b|ایران|تهران/i]
+  ];
+  for (var i = 0; i < rules.length; i++) {
+    if (rules[i][0].test(query) && !rules[i][1].test(title)) return false;
+  }
+  return true;
+}
 function fetchOpenverseUrls(query, want) {
   var url = 'https://api.openverse.org/v1/images/?q=' + encodeURIComponent(query) +
     '&page_size=20&fields=url,license,width,height,title,creator,source';
@@ -1675,6 +1686,7 @@ function fetchOpenverseUrls(query, want) {
         terms.forEach(function (term) {
           if (title.indexOf(term) >= 0) score += term.length >= 5 ? 6 : 3;
         });
+        if (score < 6 || !openverseTitleMatchesExactPlace(query, title)) score = 0;
         if (/\bbmw\b|бмв/i.test(query) && !/\bbmw\b|бмв/i.test(title)) score = 0;
         var bmwModel = String(query || '').match(/\bbmw\s*(\d{1,2})\s*series\b/i);
         if (score > 0 && bmwModel && !new RegExp('\\b' + bmwModel[1] + '\\b|m' + bmwModel[1] + '\\b', 'i').test(title)) score = 0;
@@ -1786,6 +1798,7 @@ function fetchImageForWish(item) {
     lists.forEach(function (list) { list.forEach(function (url) { if (url && !seen[url]) { seen[url] = true; candidates.push(url); } }); });
     return loadFirstUsableImage(candidates).then(function (img) {
       if (img) return img;
+      if (item.exact) return null;
       return fetchPhotoUrl(item.query).then(function (url) { return loadImage(url); });
     });
   });
@@ -1828,9 +1841,8 @@ function fetchCollageImages(count, dreamsText, aiPlan, onProgress) {
   });
 }
 
-/* ---------- Мудборд-КОЛЛАЖ 1080×1920 (умная вёрстка, без ИИ) ----------
-   Плотная мозаика фото разных размеров на весь экран (как Pinterest-мудборд),
-   в центре — белая карточка с цитатой, выбранной пользователем.
+/* ---------- Коллаж 1080×1920: чистые ряды, без наложения фото ----------
+   Фото занимают отдельные плитки; цитата набирается в пустой полосе между ними.
    Заголовка сверху и текста мечт словами НЕТ — только фото и фраза. */
 function roundRectPath(ctx, x, y, w, h, r) {
   ctx.beginPath();
@@ -1899,16 +1911,14 @@ function countWrappedLines(ctx, text, maxWidth) {
   return lines + (line ? 1 : 0);
 }
 
-/* Адаптивная мозаика: сетка строится ПОД фактическое число фото.
-   Сколько есть фото — из стольких и состоит коллаж на весь экран 1080×1920.
-   Пустых плиток нет вообще: мало фото → крупные плитки, много → мельче.
-   Координаты — доли ширины/высоты, пробелы между плитками минимальные, около 2–4px. */
+/* Адаптивная мозаика без перекрытий: геометрия строится под число фото.
+   Пустых плиток нет; между соседними кадрами всегда остаются чистые поля. */
 function buildRegionTiles(n, region, variant, gridMode) {
   if (n <= 0) return [];
   var gap = gridMode ? 0.008 : 0.012;
   var rows = [];
   if (gridMode) {
-    var cols = Math.max(1, Math.min(4, Math.ceil(Math.sqrt(n * region.h / region.w))));
+    var cols = Math.max(1, Math.min(4, Math.ceil(Math.sqrt(n * region.w / region.h))));
     for (var start = 0; start < n; start += cols) rows.push(Math.min(cols, n - start));
   } else if (n <= 2) rows = [n];
   else {
@@ -1924,7 +1934,7 @@ function buildRegionTiles(n, region, variant, gridMode) {
     var rowH = remainingH / (rows.length - rowIndex);
     var widths;
     if (count === 1) widths = [1];
-    else if (count === 2) widths = !gridMode && rowIndex % 2 ? [0.42, 0.58] : [0.58, 0.42];
+    else if (count === 2) widths = gridMode ? [0.5, 0.5] : (rowIndex % 2 ? [0.42, 0.58] : [0.58, 0.42]);
     else if (count === 3) widths = [0.34, 0.33, 0.33];
     else widths = [0.25, 0.25, 0.25, 0.25];
     var x = region.x;
@@ -1940,51 +1950,28 @@ function buildRegionTiles(n, region, variant, gridMode) {
 
 function buildMosaicTiles(n, variant, layout, hasQuote) {
   if (n <= 0) return [];
-  if (n === 4 && hasQuote && layout === 'magazine') {
-    return [
-      {x:0.030,y:0.045,w:0.700,h:0.290,index:0},
-      {x:0.410,y:0.110,w:0.560,h:0.255,index:1},
-      {x:0.030,y:0.635,w:0.600,h:0.320,index:2},
-      {x:0.410,y:0.680,w:0.560,h:0.280,index:3}
-    ];
-  }
   var mode = layout === 'grid' ? 'grid' : 'magazine';
   var regions = [];
   if (hasQuote) {
     var topCount = Math.ceil(n / 2);
-    regions.push({ count: topCount, rect:{x:0.012,y:0.012,w:0.976,h:0.385} });
-    if (n - topCount > 0) regions.push({ count:n-topCount, rect:{x:0.012,y:0.603,w:0.976,h:0.385} });
+    regions.push({ count: topCount, rect:{x:0.012,y:0.030,w:0.976,h:0.320} });
+    if (n - topCount > 0) regions.push({ count:n-topCount, rect:{x:0.012,y:0.650,w:0.976,h:0.320} });
   } else regions.push({count:n,rect:{x:0.012,y:0.012,w:0.976,h:0.976}});
   var tiles = [];
   regions.forEach(function (region, i) {
     var regionTiles = buildRegionTiles(region.count, region.rect, Number(variant || 0) + i, mode === 'grid');
-    if (layout === 'magazine') {
-      var lastByRow = {};
-      regionTiles.forEach(function (tile) {
-        var rowKey = tile.y.toFixed(4);
-        if (lastByRow[rowKey]) { tile.x -= 0.018; tile.w += 0.018; }
-        lastByRow[rowKey] = tile;
-      });
-    }
     tiles = tiles.concat(regionTiles);
   });
   return tiles.slice(0,n);
 }
 
-function drawCutoutTile(ctx, img, x, y, w, h, index) {
+function drawCutoutTile(ctx, img, x, y, w, h) {
   if (!img) return;
   ctx.save();
-  var angle = (index % 2 ? 1 : -1) * (0.006 + (index % 3) * 0.002);
-  ctx.translate(x + w / 2, y + h / 2); ctx.rotate(angle);
-  var pad = Math.max(6, Math.min(18, Math.min(w, h) * 0.035));
-  var captionSpace = Math.max(8, pad * 1.25);
-  ctx.shadowColor = 'rgba(40,28,20,.22)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 7;
+  var pad = Math.max(8, Math.min(18, Math.round(Math.min(w, h) * 0.018)));
   ctx.fillStyle = '#fffdf7';
-  roundRectPath(ctx, -w/2, -h/2, w, h, 4); ctx.fill();
-  ctx.shadowColor = 'transparent';
-  drawTile(ctx, img, -w/2 + pad, -h/2 + pad, w - pad*2, h - pad*2 - captionSpace);
-  ctx.fillStyle = '#c0a16a';
-  ctx.fillRect(-w/2 + pad, h/2 - pad - captionSpace/2, Math.max(12, Math.min(w * .18, 46)), 2);
+  roundRectPath(ctx, x, y, w, h, 2); ctx.fill();
+  drawTile(ctx, img, x + pad, y + pad, w - pad*2, h - pad*2);
   ctx.restore();
 }
 
@@ -2015,7 +2002,7 @@ function generateCollage(payload, fetchedImgs, userImgs) {
   var styleVariant = ({'Quiet Luxury':0,'Old Money':1,'Modern Luxury':2,'Dark Elegance':3}[String(payload.style || 'Quiet Luxury')] || 0);
   var tiles = userImgs.concat(fetchedImgs).slice(0, 20);
   var quoteText = String(payload.quote || '').trim();
-  var collageLayout = ['magazine','grid','cutouts'].indexOf(payload.layout) >= 0 ? payload.layout : 'magazine';
+  var collageLayout = ['magazine','grid','cutouts'].indexOf(payload.layout) >= 0 ? payload.layout : 'grid';
   if (state.collageVariant % 2 === 1 && tiles.length > 2) {
     var ownCount = Math.min(userImgs.length, tiles.length);
     var stockPart = tiles.slice(ownCount).reverse();
@@ -2030,7 +2017,7 @@ function generateCollage(payload, fetchedImgs, userImgs) {
   var mosaic = buildMosaicTiles(tiles.length, (Number(state.collageVariant || 0) + styleVariant) % 8, collageLayout, !!quoteText);
   for (var i = 0; i < mosaic.length; i++) {
     var t = mosaic[i], x = t.x * W, y = t.y * H, w = t.w * W, h = t.h * H;
-    if (collageLayout === 'cutouts' || collageLayout === 'magazine') drawCutoutTile(ctx, tiles[i] || null, x, y, w, h, i);
+    if (collageLayout === 'cutouts') drawCutoutTile(ctx, tiles[i] || null, x, y, w, h);
     else drawTile(ctx, tiles[i] || null, x, y, w, h);
   }
 
@@ -2039,33 +2026,30 @@ function generateCollage(payload, fetchedImgs, userImgs) {
     var styleKey = String(payload.style || 'Quiet Luxury');
     var styleOffset = ({'Quiet Luxury':0,'Old Money':2,'Modern Luxury':4,'Dark Elegance':6}[styleKey] || 0);
     var quoteVariant = (Math.abs(Number(state.collageVariant) || 0) + styleOffset) % 8;
-    var cardW = 0.90 * W;
     var quoteStyles = {
-      'Quiet Luxury': { paper:'#fffdf7', border:'#b8912f', ink:'#6e1423', family:'Georgia, serif' },
-      'Old Money': { paper:'#f3ead8', border:'#8f7446', ink:'#493521', family:'Cormorant Garamond, Georgia, serif' },
-      'Modern Luxury': { paper:'#ffffff', border:'#71828a', ink:'#26343b', family:'Playfair Display, Georgia, serif' },
-      'Dark Elegance': { paper:'#3d3033', border:'#d9b45b', ink:'#fff4d5', family:'Georgia, serif' }
+      'Quiet Luxury': { border:'#b8912f', ink:'#6e1423', family:'Georgia, serif' },
+      'Old Money': { border:'#8f7446', ink:'#493521', family:'Cormorant Garamond, Georgia, serif' },
+      'Modern Luxury': { border:'#71828a', ink:'#26343b', family:'Playfair Display, Georgia, serif' },
+      'Dark Elegance': { border:'#b8912f', ink:'#47303a', family:'Georgia, serif' }
     };
     var quoteStyle = quoteStyles[styleKey] || quoteStyles['Quiet Luxury'];
-    var qSize = quoteText.length > 140 ? 30 : (quoteText.length > 75 ? 36 : 46);
-    var quoteMaxWidth = cardW - 96;
-    var lineHeight = qSize + 10;
+    var qSize = quoteText.length > 140 ? 26 : (quoteText.length > 75 ? 32 : 40);
+    var quoteMaxWidth = 0.84 * W;
+    var lineHeight = qSize + 8;
     ctx.font = (quoteVariant % 2 ? 'italic 600 ' : '600 ') + qSize + 'px ' + quoteStyle.family;
     var quoteLines = Math.max(1, countWrappedLines(ctx, quoteText, quoteMaxWidth));
     var textBlockHeight = qSize + (quoteLines - 1) * lineHeight;
-    var cardH = Math.min(0.18 * H, Math.max(0.082 * H, textBlockHeight + 64));
-    var cardX = Math.round((W - cardW) / 2), cardY = Math.round(0.5 * H - cardH / 2);
-    ctx.save();
-    ctx.shadowColor = 'rgba(0,0,0,.08)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 2;
-    ctx.fillStyle = quoteStyle.paper;
-    roundRectPath(ctx, cardX, cardY, cardW, cardH, 12); ctx.fill();
-    ctx.shadowColor = 'transparent'; ctx.strokeStyle = quoteStyle.border; ctx.lineWidth = 1.5;
-    roundRectPath(ctx, cardX, cardY, cardW, cardH, 12); ctx.stroke();
-    ctx.restore();
+    var centerY = H / 2;
+    var textTop = centerY - textBlockHeight / 2;
     ctx.save();
     ctx.textAlign = 'center'; ctx.fillStyle = quoteStyle.ink;
-    var firstBaseline = cardY + (cardH - textBlockHeight) / 2 + qSize;
-    wrapText(ctx, quoteText, cardX + cardW/2, firstBaseline, quoteMaxWidth, lineHeight, cardY + cardH - 18);
+    var firstBaseline = textTop + qSize;
+    wrapText(ctx, quoteText, W / 2, firstBaseline, quoteMaxWidth, lineHeight, centerY + textBlockHeight / 2 + 4);
+    ctx.strokeStyle = quoteStyle.border; ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(W / 2 - 22, textTop - 24); ctx.lineTo(W / 2 + 22, textTop - 24);
+    ctx.moveTo(W / 2 - 22, centerY + textBlockHeight / 2 + 24); ctx.lineTo(W / 2 + 22, centerY + textBlockHeight / 2 + 24);
+    ctx.stroke();
     ctx.restore();
   }
 
@@ -2232,7 +2216,7 @@ document.getElementById('dreamsForm').addEventListener('submit', function (ev) {
 
   function reserveAndSaveCollage(blob, results, sendCollageToBot) {
     showCollageProgress(92, 'Регистрируем и сохраняем готовый коллаж…');
-    fetch(GAS_URL, {method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'reserve_collage',initData:payload.initData,photo_count:Math.min(20,results[1].filter(Boolean).length+results[0].length),theme:state.collageTheme||'light',layout:payload.layout||'magazine'})})
+    fetch(GAS_URL, {method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'reserve_collage',initData:payload.initData,photo_count:Math.min(20,results[1].filter(Boolean).length+results[0].length),theme:state.collageTheme||'light',layout:payload.layout||'grid'})})
       .then(function (r) { return r.json(); })
       .then(function (reserve) {
         if (!reserve || !reserve.ok) throw new Error(reserve && reserve.error || 'Заявка сохранена, но коллаж не зарегистрирован.');
