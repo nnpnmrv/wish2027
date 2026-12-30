@@ -443,8 +443,11 @@
   .dream-ai-helper p{line-height:1.55;margin:0 0 8px}
   #downloadBtn,#downloadFileBtn{width:100%;max-width:360px;min-height:56px;border-radius:17px;font-size:16px;letter-spacing:.1px}
   #downloadFileBtn{background:#fffaf0;color:var(--burgundy);border:1.5px solid var(--gold);box-shadow:0 8px 18px rgba(110,20,35,.10)}
-  .btn-go-dreams{width:100%;min-height:58px;padding:16px 20px;border-radius:18px;background:linear-gradient(135deg,#8f2638,#641a2a);color:#fff;border:1px solid #d5b16b;box-shadow:0 10px 24px rgba(100,26,42,.18);font:800 16px Manrope,sans-serif;letter-spacing:.1px}
+  .btn-go-dreams{width:auto!important;flex:1 1 auto!important;max-width:none!important;min-width:0!important;min-height:58px;padding:14px 16px!important;border-radius:18px;background:linear-gradient(135deg,#8f2638,#641a2a);color:#fff;border:1px solid #d5b16b;box-shadow:0 10px 24px rgba(100,26,42,.18);font:800 16px/1.2 Manrope,sans-serif;letter-spacing:.1px;white-space:normal!important;text-align:center}
   .btn-go-dreams:active{transform:translateY(1px);filter:brightness(.96)}
+  @media (max-width:480px){
+    .btn-go-dreams{flex:1 1 auto!important;max-width:none!important;width:auto!important;padding:13px 12px!important;font-size:15px!important;line-height:1.2!important;white-space:normal!important}
+  }
   .dream-ai-choice{min-height:58px;padding:15px 17px;border-radius:16px;background:#fffaf0;border:1.5px solid #d8bd83;box-shadow:0 5px 14px rgba(80,50,30,.07);font-weight:700}
 </style>
 </head>
@@ -654,7 +657,7 @@
           <button type="button" class="chip" data-target="past_admired" data-text="Я восхищалась близким человеком за доброту и поддержку. ">🤍 добротой</button>
           <button type="button" class="chip" data-target="past_admired" data-text="Я восхищалась собой за то, что выдержала и продолжила. ">🌟 собой</button>
         </div>
-        <div class="nav"><button type="button" class="btn-back nav-prev arrow-btn" aria-label="Назад">←</button><button type="button" id="pastToDreamsBtn" class="btn-next nav-next btn-action btn-go-dreams">✨ Перейти к желаниям</button></div>
+        <div class="nav"><button type="button" class="btn-back nav-prev arrow-btn" aria-label="Назад">←</button><button type="button" id="pastToDreamsBtn" class="btn-next nav-next btn-action btn-go-dreams">✨ К мечтам</button></div>
       </section>
     </div>
 
@@ -850,7 +853,7 @@
       </div>
       <section class="personalization-panel" aria-label="Выбор дизайна коллажа">
         <h3>🎨 Выберите дизайн коллажа</h3>
-        <p class="help">Макеты отличаются только раскладкой и полями. Ни один вариант не накладывает и не поворачивает фотографии. Точность поиска зависит от названий фотографий в открытых каталогах.</p>
+        <p class="help">Для 4–20 фото предусмотрено несколько раздельных шаблонов: сетка, мозаика, крупный главный кадр, колонки и ленты. Ни один вариант не накладывает и не поворачивает фотографии.</p>
         <label class="field-label" for="profileStyle">Стиль</label>
         <select id="profileStyle">
           <option value="Quiet Luxury">Quiet Luxury — сдержанный</option>
@@ -859,13 +862,17 @@
           <option value="Dark Elegance">Dark Elegance — тёмный</option>
         </select>
         <div class="optional-note">Стиль задаёт характер цитаты: сдержанный, классический, современный или тёмный.</div>
-        <label class="field-label" for="profileLayout">Макет фотографий</label>
+        <label class="field-label" for="profileLayout">Шаблон коллажа</label>
         <select id="profileLayout">
-          <option value="grid">Ровная сетка — спокойный вариант</option>
-          <option value="magazine">Редакционная раскладка — без наложения</option>
-          <option value="cutouts">Карточки с белыми полями — без наклона</option>
+          <option value="auto">Авто — подобрать раскладку</option>
+          <option value="grid">Ровная сетка</option>
+          <option value="mosaic">Мозаика — крупные и малые кадры</option>
+          <option value="hero">Главный кадр</option>
+          <option value="columns">Колонки</option>
+          <option value="strip">Лента</option>
+          <option value="cutouts">Сетка в белых карточках</option>
         </select>
-        <div class="optional-note">Все фотографии стоят отдельно. Сетка симметричная; редакционный вариант меняет ширину рядов; карточки добавляют одинаковые белые поля.</div>
+        <div class="optional-note">«Авто» выбирает один из нескольких вариантов под фактическое число фото. В каждом семействе есть несколько раскладок; цитата остаётся маленькой и занимает отдельную узкую полосу.</div>
         <label class="field-label" for="profilePalette">Цветовая палитра</label>
         <select id="profilePalette">
           <option value="cream, beige, champagne, gold">Кремовый, бежевый, шампань, золото</option>
@@ -907,7 +914,7 @@
 
   <p class="footer-note">may your dreams come true</p>
   <p class="year-note">✦ 2027 ✦</p>
-  <p class="year-note" id="appVersion" style="letter-spacing:1px">v2026-12-30 · Dreams New Year Edition · 323</p>
+  <p class="year-note" id="appVersion" style="letter-spacing:1px">v2026-12-30 · Dreams New Year Edition · 324</p>
 
   <canvas id="boardCanvas" width="1080" height="1920"></canvas>
 </div>
@@ -1495,7 +1502,7 @@ function collectPayload() {
     quote: chosenQuote,
     gender: document.getElementById('profileGender') ? document.getElementById('profileGender').value : 'не указан',
     style: document.getElementById('profileStyle') ? document.getElementById('profileStyle').value : 'Quiet Luxury',
-    layout: document.getElementById('profileLayout') ? document.getElementById('profileLayout').value : 'grid',
+    layout: document.getElementById('profileLayout') ? document.getElementById('profileLayout').value : 'auto',
     palette: document.getElementById('profilePalette') ? document.getElementById('profilePalette').value : 'cream, beige, champagne, gold',
     email: els.email.value.trim(),
     consent: !!els.consent.checked
@@ -1911,58 +1918,223 @@ function countWrappedLines(ctx, text, maxWidth) {
   return lines + (line ? 1 : 0);
 }
 
-/* Адаптивная мозаика без перекрытий: геометрия строится под число фото.
-   Пустых плиток нет; между соседними кадрами всегда остаются чистые поля. */
-function buildRegionTiles(n, region, variant, gridMode) {
-  if (n <= 0) return [];
-  var gap = gridMode ? 0.008 : 0.012;
-  var rows = [];
-  if (gridMode) {
-    var cols = Math.max(1, Math.min(4, Math.ceil(Math.sqrt(n * region.w / region.h))));
-    for (var start = 0; start < n; start += cols) rows.push(Math.min(cols, n - start));
-  } else if (n <= 2) rows = [n];
-  else {
-    rows = [1];
-    var remaining = n - 1, rowIndex = 0;
-    while (remaining > 0) {
-      var count = remaining === 1 ? 1 : Math.min(remaining, (rowIndex + Number(variant || 0)) % 2 ? 2 : 3);
-      rows.push(count); remaining -= count; rowIndex++;
-    }
+/* ---------- Библиотека раздельных шаблонов для 4–20 фото ----------
+   Каждый шаблон разбивает область на прямоугольные плитки без перекрытий.
+   Семейства: сетка, мозаика, главный кадр, колонки, лента; внутри каждого
+   семейства несколько вариантов, выбираемых seed. Цитата занимает узкую
+   горизонтальную полосу по центру, поэтому снимки остаются крупными. */
+var COLLAGE_MARGIN = 0.022;
+var COLLAGE_QUOTE_BAND = 0.096;
+var COLLAGE_GAP = 0.009;
+var COLLAGE_FAMILY_NAMES = {
+  grid: 'Ровная сетка',
+  mosaic: 'Мозаика',
+  hero: 'Главный кадр',
+  columns: 'Колонки',
+  strip: 'Лента',
+  cutouts: 'Карточки с белыми полями'
+};
+
+function splitCollageRect(rect, axis, weights) {
+  var total = 0;
+  weights.forEach(function (w) { total += Math.max(0.0001, Number(w) || 0); });
+  var out = [], pos = axis === 'row' ? rect.x : rect.y;
+  var size = axis === 'row' ? rect.w : rect.h;
+  for (var i = 0; i < weights.length; i++) {
+    var part = size * Math.max(0.0001, Number(weights[i]) || 0) / total;
+    if (i === weights.length - 1) part = (axis === 'row' ? rect.x + rect.w : rect.y + rect.h) - pos;
+    out.push(axis === 'row' ? {x:pos,y:rect.y,w:part,h:rect.h} : {x:rect.x,y:pos,w:rect.w,h:part});
+    pos += part;
   }
-  var tiles = [], y = region.y, remainingH = region.h, index = 0;
-  rows.forEach(function (count, rowIndex) {
-    var rowH = remainingH / (rows.length - rowIndex);
-    var widths;
-    if (count === 1) widths = [1];
-    else if (count === 2) widths = gridMode ? [0.5, 0.5] : (rowIndex % 2 ? [0.42, 0.58] : [0.58, 0.42]);
-    else if (count === 3) widths = [0.34, 0.33, 0.33];
-    else widths = [0.25, 0.25, 0.25, 0.25];
-    var x = region.x;
-    for (var c = 0; c < count; c++) {
-      var w = region.w * widths[c];
-      tiles.push({x:x+gap/2,y:y+gap/2,w:w-gap,h:rowH-gap,index:index++});
-      x += w;
-    }
-    y += rowH; remainingH -= rowH;
-  });
-  return tiles;
+  return out;
+}
+
+function rowWidthWeights(count, mode, seed) {
+  if (count <= 1) return [1];
+  var patterns = null;
+  if (mode === 'strip') {
+    if (count === 2) patterns = [[0.56, 0.44], [0.46, 0.54]];
+    else if (count === 3) patterns = [[0.40, 0.34, 0.26], [0.34, 0.40, 0.26]];
+    else if (count === 4) patterns = [[0.30, 0.26, 0.24, 0.20], [0.24, 0.30, 0.26, 0.20]];
+  } else if (mode === 'mosaic') {
+    if (count === 2) patterns = [[0.58, 0.42], [0.42, 0.58]];
+    else if (count === 3) patterns = [[0.42, 0.33, 0.25], [0.26, 0.42, 0.32], [0.32, 0.26, 0.42]];
+    else if (count === 4) patterns = [[0.32, 0.25, 0.23, 0.20], [0.22, 0.32, 0.24, 0.22], [0.26, 0.22, 0.30, 0.22]];
+    else if (count === 5) patterns = [[0.24, 0.21, 0.20, 0.19, 0.16]];
+  }
+  if (!patterns) {
+    var equal = [];
+    for (var e = 0; e < count; e++) equal.push(1 / count);
+    return equal;
+  }
+  return patterns[Math.abs(seed) % patterns.length];
+}
+
+function rowsFromCounts(rowCounts, rowWeights, rect, mode, seed) {
+  var rowRects = splitCollageRect(rect, 'col', rowWeights);
+  var out = [];
+  for (var r = 0; r < rowCounts.length; r++) {
+    var widths = rowWidthWeights(rowCounts[r], mode, seed + r * 3);
+    out = out.concat(splitCollageRect(rowRects[r], 'row', widths));
+  }
+  return out;
+}
+
+function gridRegionTiles(count, rect, variant, maxCols) {
+  if (count <= 0) return [];
+  if (count === 1) return [rect];
+  var cols = Math.round(Math.sqrt(count * rect.w / rect.h));
+  cols = Math.max(1, Math.min(maxCols || 4, count, cols));
+  if (count >= 4) cols = Math.max(2, cols);
+  var rows = Math.ceil(count / cols);
+  var base = Math.floor(count / rows), rem = count % rows;
+  var rowCounts = [], rowWeights = [];
+  for (var i = 0; i < rows; i++) {
+    rowCounts.push(base + (i < rem ? 1 : 0));
+    rowWeights.push(1);
+  }
+  return rowsFromCounts(rowCounts, rowWeights, rect, 'equal', variant);
+}
+
+function mosaicRowCounts(count, seed) {
+  if (count <= 3) return [count];
+  var rows = count <= 5 ? 2 : (count <= 10 ? 3 : (count <= 15 ? 4 : 5));
+  rows = Math.min(rows, count);
+  var base = Math.floor(count / rows), rem = count % rows, arr = [];
+  for (var i = 0; i < rows; i++) arr.push(base + (i < rem ? 1 : 0));
+  if (rows >= 2) {
+    var from = Math.abs(seed) % rows;
+    var to = (from + 1 + (Math.abs(seed) % Math.max(1, rows - 1))) % rows;
+    if (from === to) to = (from + 1) % rows;
+    if (arr[from] > 1 && arr[to] < 5) { arr[from]--; arr[to]++; }
+  }
+  return arr;
+}
+
+function mosaicRegionTiles(count, rect, seed) {
+  var counts = mosaicRowCounts(count, seed), weights = [], pattern = [1.18, 0.92, 1.06, 0.88, 1.0];
+  for (var i = 0; i < counts.length; i++) weights.push(pattern[(i + Math.abs(seed)) % pattern.length]);
+  return rowsFromCounts(counts, weights, rect, 'mosaic', seed);
+}
+
+function stripRowCounts(count, seed) {
+  if (count <= 3) return [count];
+  var rows = count <= 7 ? 2 : (count <= 12 ? 3 : 4);
+  rows = Math.min(rows, count);
+  var base = Math.floor(count / rows), rem = count % rows, arr = [];
+  for (var i = 0; i < rows; i++) arr.push(base + (i < rem ? 1 : 0));
+  if (rows >= 2) {
+    var from = Math.abs(seed) % rows;
+    var to = (from + 1 + (Math.abs(seed) % Math.max(1, rows - 1))) % rows;
+    if (from === to) to = (from + 1) % rows;
+    if (arr[from] > 1 && arr[to] < 4) { arr[from]--; arr[to]++; }
+  }
+  return arr;
+}
+
+function stripRegionTiles(count, rect, seed) {
+  var counts = stripRowCounts(count, seed), weights = [], pattern = [1.16, 0.88, 1.0, 0.92];
+  for (var i = 0; i < counts.length; i++) weights.push(pattern[(i + Math.abs(seed)) % pattern.length]);
+  return rowsFromCounts(counts, weights, rect, 'strip', seed);
+}
+
+function columnsRegionTiles(count, rect, seed) {
+  if (count <= 0) return [];
+  if (count === 1) return [rect];
+  var cols;
+  if (count <= 3) cols = Math.min(2, count);
+  else if (count <= 5) cols = 2 + (Math.abs(seed) % 2);
+  else if (count <= 9) cols = 3;
+  else cols = 3 + (Math.abs(seed) % 2);
+  cols = Math.max(1, Math.min(4, cols, count));
+  var patterns = {
+    2: [[0.58, 0.42], [0.44, 0.56]],
+    3: [[0.38, 0.34, 0.28], [0.30, 0.40, 0.30]],
+    4: [[0.28, 0.25, 0.25, 0.22], [0.24, 0.28, 0.24, 0.24]]
+  };
+  var widths = patterns[cols][Math.abs(seed) % patterns[cols].length];
+  var colRects = splitCollageRect(rect, 'row', widths);
+  var base = Math.floor(count / cols), rem = count % cols, out = [];
+  for (var c = 0; c < cols; c++) {
+    var n = base + (c < rem ? 1 : 0);
+    if (n === 1) { out.push(colRects[c]); continue; }
+    var weights = [], pattern = [1.0, 1.12, 0.9, 1.0];
+    for (var r = 0; r < n; r++) weights.push(pattern[(r + c + Math.abs(seed)) % pattern.length]);
+    out = out.concat(splitCollageRect(colRects[c], 'col', weights));
+  }
+  return out;
+}
+
+function heroRegionTiles(count, rect, seed) {
+  if (count <= 0) return [];
+  if (count === 1) return [rect];
+  var s = Math.abs(seed);
+  var share = count >= 9 ? 0.48 : (count >= 6 ? 0.54 : 0.60);
+  if (count <= 3) share = 0.64;
+  share += ((s % 3) - 1) * 0.025;
+  share = Math.max(0.44, Math.min(0.68, share));
+  if (s % 2 === 0) {
+    var parts = splitCollageRect(rect, 'col', [share, 1 - share]);
+    return [parts[0]].concat(gridRegionTiles(count - 1, parts[1], s + 1, 4));
+  }
+  var side = splitCollageRect(rect, 'row', [share, 1 - share]);
+  return [side[0]].concat(gridRegionTiles(count - 1, side[1], s + 1, 4));
+}
+
+function autoTemplateFamily(n, seed) {
+  var pool;
+  if (n <= 5) pool = ['mosaic', 'hero', 'columns'];
+  else if (n <= 9) pool = ['mosaic', 'columns', 'strip', 'hero'];
+  else pool = ['strip', 'columns', 'mosaic', 'grid'];
+  return pool[Math.abs(seed) % pool.length];
+}
+
+function familyRegionTiles(family, count, rect, seed) {
+  if (family === 'mosaic') return mosaicRegionTiles(count, rect, seed);
+  if (family === 'hero') return heroRegionTiles(count, rect, seed);
+  if (family === 'columns') return columnsRegionTiles(count, rect, seed);
+  if (family === 'strip') return stripRegionTiles(count, rect, seed);
+  return gridRegionTiles(count, rect, seed, 4);
 }
 
 function buildMosaicTiles(n, variant, layout, hasQuote) {
   if (n <= 0) return [];
-  var mode = layout === 'grid' ? 'grid' : 'magazine';
-  var regions = [];
+  var seed = Math.abs(Math.floor(Number(variant) || 0));
+  var key = String(layout || 'auto').toLowerCase();
+  if (key === 'magazine') key = 'mosaic';
+  if (['auto', 'grid', 'mosaic', 'hero', 'columns', 'strip', 'cutouts'].indexOf(key) < 0) key = 'auto';
+  var family = key === 'cutouts' ? 'grid' : (key === 'auto' ? autoTemplateFamily(n, seed) : key);
+  var margin = COLLAGE_MARGIN;
+  var full = {x:margin, y:margin, w:1 - margin * 2, h:1 - margin * 2};
+  var raw = [];
   if (hasQuote) {
-    var topCount = Math.ceil(n / 2);
-    regions.push({ count: topCount, rect:{x:0.012,y:0.030,w:0.976,h:0.320} });
-    if (n - topCount > 0) regions.push({ count:n-topCount, rect:{x:0.012,y:0.650,w:0.976,h:0.320} });
-  } else regions.push({count:n,rect:{x:0.012,y:0.012,w:0.976,h:0.976}});
+    var band = COLLAGE_QUOTE_BAND;
+    var topH = 0.5 - band / 2 - margin;
+    var topRect = {x:margin, y:margin, w:1 - margin * 2, h:topH};
+    var bottomRect = {x:margin, y:0.5 + band / 2, w:1 - margin * 2, h:topH};
+    var topCount = Math.ceil(n / 2), bottomCount = n - topCount;
+    if (family === 'hero') {
+      var heroTop = seed % 2 === 0;
+      var topTiles = heroTop ? heroRegionTiles(topCount, topRect, seed) : gridRegionTiles(topCount, topRect, seed + 1, 4);
+      var bottomTiles = heroTop ? gridRegionTiles(bottomCount, bottomRect, seed + 2, 4) : heroRegionTiles(bottomCount, bottomRect, seed);
+      raw = topTiles.concat(bottomTiles);
+    } else {
+      raw = familyRegionTiles(family, topCount, topRect, seed)
+        .concat(familyRegionTiles(family, bottomCount, bottomRect, seed + 1));
+    }
+  } else {
+    raw = familyRegionTiles(family, n, full, seed);
+  }
+  var gap = key === 'cutouts' ? 0.008 : COLLAGE_GAP;
   var tiles = [];
-  regions.forEach(function (region, i) {
-    var regionTiles = buildRegionTiles(region.count, region.rect, Number(variant || 0) + i, mode === 'grid');
-    tiles = tiles.concat(regionTiles);
-  });
-  return tiles.slice(0,n);
+  for (var i = 0; i < Math.min(n, raw.length); i++) {
+    var r = raw[i];
+    tiles.push({x:r.x + gap / 2, y:r.y + gap / 2, w:r.w - gap, h:r.h - gap, index:i});
+  }
+  if (tiles.length < n) return buildMosaicTiles(n, seed, 'grid', hasQuote);
+  var nameKey = key === 'cutouts' ? 'cutouts' : family;
+  window.__dreamsLastTemplate = {family:family, name:COLLAGE_FAMILY_NAMES[nameKey] || family, variant:seed, count:n, hasQuote:!!hasQuote};
+  return tiles;
 }
 
 function drawCutoutTile(ctx, img, x, y, w, h) {
@@ -2002,19 +2174,26 @@ function generateCollage(payload, fetchedImgs, userImgs) {
   var styleVariant = ({'Quiet Luxury':0,'Old Money':1,'Modern Luxury':2,'Dark Elegance':3}[String(payload.style || 'Quiet Luxury')] || 0);
   var tiles = userImgs.concat(fetchedImgs).slice(0, 20);
   var quoteText = String(payload.quote || '').trim();
-  var collageLayout = ['magazine','grid','cutouts'].indexOf(payload.layout) >= 0 ? payload.layout : 'grid';
+  var collageLayout = ['auto','grid','mosaic','magazine','hero','columns','strip','cutouts'].indexOf(payload.layout) >= 0 ? payload.layout : 'auto';
   if (state.collageVariant % 2 === 1 && tiles.length > 2) {
     var ownCount = Math.min(userImgs.length, tiles.length);
     var stockPart = tiles.slice(ownCount).reverse();
     tiles = tiles.slice(0, ownCount).concat(stockPart);
   }
-  if (collageLayout === 'magazine' && quoteText && tiles.length === 4 && userImgs.length === 0) {
+  window.__lastCollageData = { payload: payload, fetchedImgs: fetchedImgs, userImgs: userImgs };
+  var mosaic = buildMosaicTiles(tiles.length, (Number(state.collageVariant || 0) + styleVariant) % 24, collageLayout, !!quoteText);
+  /* Автомобиль без личных фото ставим в самый крупный кадр, чтобы кузов не терялся. */
+  if (userImgs.length === 0 && tiles.length > 1) {
     var carIndex = -1;
     for (var ci = 0; ci < tiles.length; ci++) if (tiles[ci] && tiles[ci].__dreamsTheme === 'car') { carIndex = ci; break; }
-    if (carIndex > 0) tiles.unshift(tiles.splice(carIndex, 1)[0]);
+    if (carIndex >= 0) {
+      var largest = 0;
+      for (var ti = 1; ti < mosaic.length; ti++) {
+        if (mosaic[ti].w * mosaic[ti].h > mosaic[largest].w * mosaic[largest].h) largest = ti;
+      }
+      if (largest !== carIndex) { var swap = tiles[carIndex]; tiles[carIndex] = tiles[largest]; tiles[largest] = swap; }
+    }
   }
-  window.__lastCollageData = { payload: payload, fetchedImgs: fetchedImgs, userImgs: userImgs };
-  var mosaic = buildMosaicTiles(tiles.length, (Number(state.collageVariant || 0) + styleVariant) % 8, collageLayout, !!quoteText);
   for (var i = 0; i < mosaic.length; i++) {
     var t = mosaic[i], x = t.x * W, y = t.y * H, w = t.w * W, h = t.h * H;
     if (collageLayout === 'cutouts') drawCutoutTile(ctx, tiles[i] || null, x, y, w, h);
@@ -2033,11 +2212,17 @@ function generateCollage(payload, fetchedImgs, userImgs) {
       'Dark Elegance': { border:'#b8912f', ink:'#47303a', family:'Georgia, serif' }
     };
     var quoteStyle = quoteStyles[styleKey] || quoteStyles['Quiet Luxury'];
-    var qSize = quoteText.length > 140 ? 26 : (quoteText.length > 75 ? 32 : 40);
-    var quoteMaxWidth = 0.84 * W;
-    var lineHeight = qSize + 8;
+    var qSize = quoteText.length > 110 ? 20 : (quoteText.length > 55 ? 24 : 28);
+    var quoteMaxWidth = 0.74 * W;
+    var lineHeight = qSize + 7;
     ctx.font = (quoteVariant % 2 ? 'italic 600 ' : '600 ') + qSize + 'px ' + quoteStyle.family;
     var quoteLines = Math.max(1, countWrappedLines(ctx, quoteText, quoteMaxWidth));
+    var maxQuoteHeight = COLLAGE_QUOTE_BAND * H - 42;
+    while (qSize > 16 && (qSize + (quoteLines - 1) * lineHeight) > maxQuoteHeight) {
+      qSize -= 2; lineHeight = qSize + 6;
+      ctx.font = (quoteVariant % 2 ? 'italic 600 ' : '600 ') + qSize + 'px ' + quoteStyle.family;
+      quoteLines = Math.max(1, countWrappedLines(ctx, quoteText, quoteMaxWidth));
+    }
     var textBlockHeight = qSize + (quoteLines - 1) * lineHeight;
     var centerY = H / 2;
     var textTop = centerY - textBlockHeight / 2;
@@ -2045,10 +2230,10 @@ function generateCollage(payload, fetchedImgs, userImgs) {
     ctx.textAlign = 'center'; ctx.fillStyle = quoteStyle.ink;
     var firstBaseline = textTop + qSize;
     wrapText(ctx, quoteText, W / 2, firstBaseline, quoteMaxWidth, lineHeight, centerY + textBlockHeight / 2 + 4);
-    ctx.strokeStyle = quoteStyle.border; ctx.lineWidth = 2;
+    ctx.strokeStyle = quoteStyle.border; ctx.lineWidth = 1.5;
     ctx.beginPath();
-    ctx.moveTo(W / 2 - 22, textTop - 24); ctx.lineTo(W / 2 + 22, textTop - 24);
-    ctx.moveTo(W / 2 - 22, centerY + textBlockHeight / 2 + 24); ctx.lineTo(W / 2 + 22, centerY + textBlockHeight / 2 + 24);
+    ctx.moveTo(W / 2 - 18, textTop - 18); ctx.lineTo(W / 2 + 18, textTop - 18);
+    ctx.moveTo(W / 2 - 18, centerY + textBlockHeight / 2 + 18); ctx.lineTo(W / 2 + 18, centerY + textBlockHeight / 2 + 18);
     ctx.stroke();
     ctx.restore();
   }
@@ -2150,9 +2335,11 @@ document.getElementById('dreamsForm').addEventListener('submit', function (ev) {
     if (!results) return;
     var loadedPhotoCount = results[0].filter(Boolean).length + results[1].filter(Boolean).length;
     if (!loadedPhotoCount) throw new Error('Не удалось загрузить фото по вашим темам. Заявка и email сохранены; попробуйте собрать коллаж позже или добавьте свои фото.');
-    state.collageVariant = Math.floor(Math.random() * 8);
+    state.collageVariant = Math.floor(Math.random() * 24);
     showCollageProgress(78, 'Собираем макет и размещаем фотографии…');
     var canvas = generateCollage(payload, results[0], results[1].filter(Boolean));
+    var tplInfo = window.__dreamsLastTemplate, planNote = document.getElementById('aiPlanNote');
+    if (tplInfo && planNote) planNote.textContent = 'Шаблон: «' + tplInfo.name + '» · ' + tplInfo.count + ' фото. Цитата остаётся в отдельной узкой полосе; при желании загрузите свои фото для более точного кадра.';
     canvas.toBlob(function (blob) {
       if (!blob) {
         showStatus('err', 'Заявка и email уже сохранены, но файл коллажа собрать не удалось.');
@@ -2216,7 +2403,7 @@ document.getElementById('dreamsForm').addEventListener('submit', function (ev) {
 
   function reserveAndSaveCollage(blob, results, sendCollageToBot) {
     showCollageProgress(92, 'Регистрируем и сохраняем готовый коллаж…');
-    fetch(GAS_URL, {method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'reserve_collage',initData:payload.initData,photo_count:Math.min(20,results[1].filter(Boolean).length+results[0].length),theme:state.collageTheme||'light',layout:payload.layout||'grid'})})
+    fetch(GAS_URL, {method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'reserve_collage',initData:payload.initData,photo_count:Math.min(20,results[1].filter(Boolean).length+results[0].length),theme:state.collageTheme||'light',layout:payload.layout||'auto'})})
       .then(function (r) { return r.json(); })
       .then(function (reserve) {
         if (!reserve || !reserve.ok) throw new Error(reserve && reserve.error || 'Заявка сохранена, но коллаж не зарегистрирован.');
